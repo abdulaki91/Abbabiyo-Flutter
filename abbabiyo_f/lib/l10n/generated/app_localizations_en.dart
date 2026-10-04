@@ -556,4 +556,273 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weatherOpenDetails => 'Open weather details';
+
+  @override
+  String get diagnosisTitle => 'Crop doctor';
+
+  @override
+  String get diagnosisSubtitle => 'Detect crop diseases from a photo';
+
+  @override
+  String get diagnosisSupportedCrops =>
+      'Currently supports maize (corn) leaves. Results are only reliable for clear photos of a single leaf.';
+
+  @override
+  String get diagnosisPickTitle => 'Photograph the affected leaf';
+
+  @override
+  String get diagnosisPickMessage =>
+      'Take a clear close-up photo in daylight, or choose one from your gallery.';
+
+  @override
+  String get diagnosisRetake => 'Retake';
+
+  @override
+  String get diagnosisAnalyze => 'Analyze photo';
+
+  @override
+  String get diagnosisAnalyzingTitle => 'Analyzing your crop…';
+
+  @override
+  String get diagnosisStepUploading => 'Uploading photo';
+
+  @override
+  String get diagnosisStepDetecting => 'Detecting disease';
+
+  @override
+  String get diagnosisStepAdvice => 'Preparing treatment advice';
+
+  @override
+  String get diagnosisFailed => 'Analysis failed';
+
+  @override
+  String get diagnosisTipsTitle => 'Tips for a good photo';
+
+  @override
+  String get diagnosisTipLight => 'Use good daylight and avoid strong shadows';
+
+  @override
+  String get diagnosisTipCloseUp => 'Fill the frame with one affected leaf';
+
+  @override
+  String get diagnosisTipFocus => 'Hold the phone steady so the photo is sharp';
+
+  @override
+  String get diagnosisTipSymptoms =>
+      'Show the spots, lesions or discoloration clearly';
+
+  @override
+  String get diagnosisHistoryTitle => 'Diagnosis history';
+
+  @override
+  String get diagnosisRecent => 'Recent diagnoses';
+
+  @override
+  String get diagnosisHistoryEmptyTitle => 'No diagnoses yet';
+
+  @override
+  String get diagnosisHistoryEmptyMessage =>
+      'Your crop checks will appear here.';
+
+  @override
+  String get diagnosisStart => 'Diagnose a crop';
+
+  @override
+  String get diagnosisClearHistory => 'Clear history';
+
+  @override
+  String get diagnosisClearHistoryConfirm => 'Delete all saved diagnoses?';
+
+  @override
+  String get diagnosisDeleteConfirm => 'Delete this diagnosis?';
+
+  @override
+  String get diagnosisDeleted => 'Diagnosis deleted';
+
+  @override
+  String get diagnosisHealthyTitle => 'Your crop looks healthy';
+
+  @override
+  String get diagnosisDiseaseDetected => 'Disease detected';
+
+  @override
+  String get diagnosisConfidence => 'Confidence';
+
+  @override
+  String diagnosisConfidenceValue(String percent) {
+    return '$percent confidence';
+  }
+
+  @override
+  String get diagnosisLowConfidence =>
+      'Low confidence. Retake a clear photo of a single affected leaf to confirm.';
+
+  @override
+  String get diagnosisAbout => 'About this disease';
+
+  @override
+  String get diagnosisAboutHealthy => 'About your crop';
+
+  @override
+  String get diagnosisTreatments => 'Recommended treatments';
+
+  @override
+  String get diagnosisNoTreatmentHealthy =>
+      'No treatment is needed. Keep monitoring your crop.';
+
+  @override
+  String get diagnosisNoTreatment =>
+      'No medicines were suggested. Ask the AI assistant or an extension officer.';
+
+  @override
+  String get diagnosisAdvice => 'Prevention & farming advice';
+
+  @override
+  String get diagnosisSafetyNotice =>
+      'Always read the product label and wear protective equipment. Confirm treatments with an extension officer or a licensed agro-dealer.';
+
+  @override
+  String get diagnosisAskAi => 'Ask AI about this';
+
+  @override
+  String diagnosisAskAiPrompt(String crop, String disease) {
+    return 'My $crop has $disease. How can I treat it and stop it from spreading?';
+  }
+
+  @override
+  String diagnosisAskAiHealthyPrompt(String crop) {
+    return 'My $crop looks healthy. What should I do to keep it healthy this season?';
+  }
+
+  @override
+  String get diagnosisDiagnoseAnother => 'Diagnose another crop';
+
+  @override
+  String get diagnosisNotFound => 'This diagnosis was not found.';
+
+  @override
+  String get diagnosisCropMaize => 'Maize';
+
+  @override
+  String get diagnosisHealthy => 'Healthy';
+
+  @override
+  String get diagnosisCommonRust => 'Common rust';
+
+  @override
+  String get diagnosisGrayLeafSpot => 'Gray leaf spot';
+
+  @override
+  String get diagnosisNorthernLeafBlight => 'Northern leaf blight';
+
+  @override
+  String get diagnosisCameraError =>
+      'Couldn\'t open the camera or gallery. Please check the app\'s permissions.';
+
+  @override
+  String diagnosisCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count diagnoses',
+      one: '1 diagnosis',
+      zero: 'No diagnoses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diagnosisPhotoSemantic => 'Photo of the analyzed crop';
+
+  @override
+  String get treatmentsTitle => 'Treatments';
+
+  @override
+  String get treatmentsEmptyTitle => 'No treatment plans yet';
+
+  @override
+  String get treatmentsEmptyMessage =>
+      'Diagnose a crop to get recommended medicines and advice.';
+
+  @override
+  String get treatmentsSafetyTitle => 'Use pesticides safely';
+
+  @override
+  String get treatmentsSafetySummary =>
+      'Wear protective clothing, follow the label dose, and keep chemicals away from children, animals and water.';
+
+  @override
+  String treatmentsMedicineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medicines',
+      one: '1 medicine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get treatmentsHowToUse => 'How to use';
+
+  @override
+  String get treatmentsNoInstructions =>
+      'No dosage details were provided. Follow the product label.';
+
+  @override
+  String get treatmentsRelatedDisease => 'Related disease';
+
+  @override
+  String get treatmentsAdvice => 'Farming advice';
+
+  @override
+  String get treatmentsWarnings => 'Safety warnings';
+
+  @override
+  String get treatmentsWarningPpe =>
+      'Wear gloves, a mask and long sleeves when mixing and spraying.';
+
+  @override
+  String get treatmentsWarningLabel =>
+      'Follow the dose and interval on the product label. Never use more than recommended.';
+
+  @override
+  String get treatmentsWarningHarvest =>
+      'Respect the waiting period before harvesting or grazing animals.';
+
+  @override
+  String get treatmentsWarningChildren =>
+      'Store chemicals locked away from children, animals and food.';
+
+  @override
+  String get treatmentsWarningWater =>
+      'Do not spray near wells, rivers or ponds, and never wash sprayers in them.';
+
+  @override
+  String get treatmentsWarningWind =>
+      'Do not spray in strong wind or just before rain.';
+
+  @override
+  String get treatmentsWarningExpert =>
+      'Confirm the product with an extension officer or a licensed agro-dealer.';
+
+  @override
+  String get treatmentsAiNotice =>
+      'Dosage text comes from the AI assistant and may be incomplete. Always check the product label.';
+
+  @override
+  String get treatmentsAskAi => 'Ask AI about this medicine';
+
+  @override
+  String treatmentsAskAiPrompt(String medicine, String disease) {
+    return 'How do I use $medicine safely against $disease? What dose and spraying interval are recommended?';
+  }
+
+  @override
+  String get treatmentsNotFound => 'This treatment was not found.';
+
+  @override
+  String treatmentsFor(String disease) {
+    return 'For $disease';
+  }
 }

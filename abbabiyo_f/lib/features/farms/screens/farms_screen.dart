@@ -132,15 +132,18 @@ class _FarmsSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageBody(
-      child: SkeletonScope(
-        child: Column(
-          children: [
-            for (var i = 0; i < 3; i++)
-              const Padding(
-                padding: EdgeInsets.only(top: AppSpacing.md),
-                child: Skeleton(height: 112, radius: AppRadius.lg),
-              ),
-          ],
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: SkeletonScope(
+          child: Column(
+            children: [
+              for (var i = 0; i < 3; i++)
+                const Padding(
+                  padding: EdgeInsets.only(top: AppSpacing.md),
+                  child: Skeleton(height: 112, radius: AppRadius.lg),
+                ),
+            ],
+          ),
         ),
       ),
     );

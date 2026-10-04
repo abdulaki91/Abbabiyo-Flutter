@@ -87,8 +87,14 @@ void main() {
           maxTemperature: 34,
           minTemperature: 15,
         ),
+        DailyForecast(
+          date: DateTime(2026, 10, 6),
+          condition: WeatherCondition.clear,
+          maxTemperature: 26,
+          minTemperature: 12,
+        ),
         // Beyond the 3-day look-ahead: ignored.
-        for (var i = 6; i < 9; i++)
+        for (var i = 7; i < 10; i++)
           DailyForecast(
             date: DateTime(2026, 10, i),
             condition: WeatherCondition.clear,

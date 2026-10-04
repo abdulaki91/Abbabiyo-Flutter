@@ -217,22 +217,25 @@ class _WeatherSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageBody(
-      child: SkeletonScope(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SizedBox(height: AppSpacing.md),
-            const Skeleton(height: 260, radius: AppRadius.xl),
-            const SizedBox(height: AppSpacing.xxl),
-            const Skeleton(height: 18, width: 160),
-            const SizedBox(height: AppSpacing.md),
-            const Skeleton(height: 110, radius: AppRadius.lg),
-            const SizedBox(height: AppSpacing.xxl),
-            for (var i = 0; i < 4; i++) ...[
-              const Skeleton(height: 40),
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: SkeletonScope(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               const SizedBox(height: AppSpacing.md),
+              const Skeleton(height: 260, radius: AppRadius.xl),
+              const SizedBox(height: AppSpacing.xxl),
+              const Skeleton(height: 18, width: 160),
+              const SizedBox(height: AppSpacing.md),
+              const Skeleton(height: 110, radius: AppRadius.lg),
+              const SizedBox(height: AppSpacing.xxl),
+              for (var i = 0; i < 4; i++) ...[
+                const Skeleton(height: 40),
+                const SizedBox(height: AppSpacing.md),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

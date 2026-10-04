@@ -546,4 +546,266 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get weatherOpenDetails => 'የአየር ሁኔታ ዝርዝር ክፈት';
+
+  @override
+  String get diagnosisTitle => 'የሰብል ሐኪም';
+
+  @override
+  String get diagnosisSubtitle => 'የሰብል በሽታዎችን ከፎቶ ይለዩ';
+
+  @override
+  String get diagnosisSupportedCrops =>
+      'በአሁኑ ጊዜ የበቆሎ ቅጠሎችን ብቻ ይደግፋል። ውጤቶቹ አስተማማኝ የሚሆኑት የአንድ ቅጠል ጥርት ያለ ፎቶ ሲሆን ብቻ ነው።';
+
+  @override
+  String get diagnosisPickTitle => 'የተጎዳውን ቅጠል ፎቶ ያንሱ';
+
+  @override
+  String get diagnosisPickMessage =>
+      'በቀን ብርሃን ጥርት ያለ የቅርብ ፎቶ ያንሱ ወይም ከፎቶዎችዎ ይምረጡ።';
+
+  @override
+  String get diagnosisRetake => 'እንደገና አንሳ';
+
+  @override
+  String get diagnosisAnalyze => 'ፎቶውን መርምር';
+
+  @override
+  String get diagnosisAnalyzingTitle => 'ሰብልዎን በመመርመር ላይ…';
+
+  @override
+  String get diagnosisStepUploading => 'ፎቶ በመላክ ላይ';
+
+  @override
+  String get diagnosisStepDetecting => 'በሽታውን በመለየት ላይ';
+
+  @override
+  String get diagnosisStepAdvice => 'የሕክምና ምክር በማዘጋጀት ላይ';
+
+  @override
+  String get diagnosisFailed => 'ምርመራው አልተሳካም';
+
+  @override
+  String get diagnosisTipsTitle => 'ለጥሩ ፎቶ ምክሮች';
+
+  @override
+  String get diagnosisTipLight => 'ጥሩ የቀን ብርሃን ይጠቀሙ፤ ጠንካራ ጥላን ያስወግዱ';
+
+  @override
+  String get diagnosisTipCloseUp => 'አንድ የተጎዳ ቅጠል ፎቶውን እንዲሞላ ያድርጉ';
+
+  @override
+  String get diagnosisTipFocus => 'ፎቶው ጥርት እንዲል ስልኩን አይነቅንቁ';
+
+  @override
+  String get diagnosisTipSymptoms => 'ነጠብጣቦቹን፣ ቁስሎቹን ወይም የቀለም ለውጡን በግልጽ ያሳዩ';
+
+  @override
+  String get diagnosisHistoryTitle => 'የምርመራ ታሪክ';
+
+  @override
+  String get diagnosisRecent => 'የቅርብ ጊዜ ምርመራዎች';
+
+  @override
+  String get diagnosisHistoryEmptyTitle => 'እስካሁን ምርመራ የለም';
+
+  @override
+  String get diagnosisHistoryEmptyMessage => 'የሰብል ምርመራዎችዎ እዚህ ይታያሉ።';
+
+  @override
+  String get diagnosisStart => 'ሰብል መርምር';
+
+  @override
+  String get diagnosisClearHistory => 'ታሪኩን አጽዳ';
+
+  @override
+  String get diagnosisClearHistoryConfirm => 'ሁሉንም የተቀመጡ ምርመራዎች ይሰርዙ?';
+
+  @override
+  String get diagnosisDeleteConfirm => 'ይህን ምርመራ ይሰርዙ?';
+
+  @override
+  String get diagnosisDeleted => 'ምርመራው ተሰርዟል';
+
+  @override
+  String get diagnosisHealthyTitle => 'ሰብልዎ ጤናማ ይመስላል';
+
+  @override
+  String get diagnosisDiseaseDetected => 'በሽታ ተገኝቷል';
+
+  @override
+  String get diagnosisConfidence => 'የእርግጠኝነት መጠን';
+
+  @override
+  String diagnosisConfidenceValue(String percent) {
+    return '$percent እርግጠኝነት';
+  }
+
+  @override
+  String get diagnosisLowConfidence =>
+      'ዝቅተኛ እርግጠኝነት። ለማረጋገጥ የአንድ የተጎዳ ቅጠል ጥርት ያለ ፎቶ እንደገና ያንሱ።';
+
+  @override
+  String get diagnosisAbout => 'ስለዚህ በሽታ';
+
+  @override
+  String get diagnosisAboutHealthy => 'ስለ ሰብልዎ';
+
+  @override
+  String get diagnosisTreatments => 'የሚመከሩ ሕክምናዎች';
+
+  @override
+  String get diagnosisNoTreatmentHealthy => 'ሕክምና አያስፈልግም። ሰብልዎን መከታተልዎን ይቀጥሉ።';
+
+  @override
+  String get diagnosisNoTreatment =>
+      'ምንም መድሃኒት አልተጠቆመም። የAI ረዳቱን ወይም የግብርና ባለሙያን ይጠይቁ።';
+
+  @override
+  String get diagnosisAdvice => 'መከላከያና የእርሻ ምክር';
+
+  @override
+  String get diagnosisSafetyNotice =>
+      'ሁልጊዜ የምርቱን መለያ ያንብቡና መከላከያ ይልበሱ። ሕክምናዎችን በግብርና ባለሙያ ወይም ፈቃድ ባለው የግብርና ግብዓት አቅራቢ ያረጋግጡ።';
+
+  @override
+  String get diagnosisAskAi => 'ስለዚህ AIን ጠይቅ';
+
+  @override
+  String diagnosisAskAiPrompt(String crop, String disease) {
+    return 'የእኔ $crop $disease አለበት። እንዴት ላክመውና እንዳይስፋፋ ልከላከል እችላለሁ?';
+  }
+
+  @override
+  String diagnosisAskAiHealthyPrompt(String crop) {
+    return 'የእኔ $crop ጤናማ ይመስላል። በዚህ ወቅት ጤናማ ሆኖ እንዲቆይ ምን ማድረግ አለብኝ?';
+  }
+
+  @override
+  String get diagnosisDiagnoseAnother => 'ሌላ ሰብል መርምር';
+
+  @override
+  String get diagnosisNotFound => 'ይህ ምርመራ አልተገኘም።';
+
+  @override
+  String get diagnosisCropMaize => 'በቆሎ';
+
+  @override
+  String get diagnosisHealthy => 'ጤናማ';
+
+  @override
+  String get diagnosisCommonRust => 'የበቆሎ ዋግ';
+
+  @override
+  String get diagnosisGrayLeafSpot => 'ግራጫ የቅጠል ነጠብጣብ';
+
+  @override
+  String get diagnosisNorthernLeafBlight => 'የሰሜን ቅጠል ጠውልግ';
+
+  @override
+  String get diagnosisCameraError =>
+      'ካሜራውን ወይም ፎቶዎቹን መክፈት አልተቻለም። እባክዎ የመተግበሪያውን ፈቃዶች ያረጋግጡ።';
+
+  @override
+  String diagnosisCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ምርመራዎች',
+      one: '1 ምርመራ',
+      zero: 'ምንም ምርመራ የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diagnosisPhotoSemantic => 'የተመረመረው ሰብል ፎቶ';
+
+  @override
+  String get treatmentsTitle => 'ሕክምናዎች';
+
+  @override
+  String get treatmentsEmptyTitle => 'እስካሁን የሕክምና ዕቅድ የለም';
+
+  @override
+  String get treatmentsEmptyMessage => 'የሚመከሩ መድሃኒቶችንና ምክሮችን ለማግኘት ሰብል ይመርምሩ።';
+
+  @override
+  String get treatmentsSafetyTitle => 'ፀረ-ተባይ መድሃኒቶችን በጥንቃቄ ይጠቀሙ';
+
+  @override
+  String get treatmentsSafetySummary =>
+      'መከላከያ ልብስ ይልበሱ፣ በመለያው ላይ ያለውን መጠን ይከተሉ፣ ኬሚካሎችን ከልጆች፣ ከእንስሳትና ከውሃ ያርቁ።';
+
+  @override
+  String treatmentsMedicineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count መድሃኒቶች',
+      one: '1 መድሃኒት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get treatmentsHowToUse => 'አጠቃቀም';
+
+  @override
+  String get treatmentsNoInstructions => 'የመጠን ዝርዝር አልተሰጠም። የምርቱን መለያ ይከተሉ።';
+
+  @override
+  String get treatmentsRelatedDisease => 'ተዛማጅ በሽታ';
+
+  @override
+  String get treatmentsAdvice => 'የእርሻ ምክር';
+
+  @override
+  String get treatmentsWarnings => 'የደህንነት ማስጠንቀቂያዎች';
+
+  @override
+  String get treatmentsWarningPpe => 'ሲቀላቅሉና ሲረጩ ጓንት፣ ማስክና ረጅም እጅጌ ይልበሱ።';
+
+  @override
+  String get treatmentsWarningLabel =>
+      'በምርቱ መለያ ላይ ያለውን መጠንና የጊዜ ልዩነት ይከተሉ። ከሚመከረው በላይ በፍጹም አይጠቀሙ።';
+
+  @override
+  String get treatmentsWarningHarvest =>
+      'ከመሰብሰብ ወይም እንስሳትን ከማሰማራት በፊት የሚጠበቀውን ጊዜ ያክብሩ።';
+
+  @override
+  String get treatmentsWarningChildren =>
+      'ኬሚካሎችን ከልጆች፣ ከእንስሳትና ከምግብ ርቀው በተቆለፈ ቦታ ያስቀምጡ።';
+
+  @override
+  String get treatmentsWarningWater =>
+      'በጉድጓድ፣ በወንዝ ወይም በኩሬ አጠገብ አይርጩ፤ መርጫዎችንም በውስጣቸው አያጥቡ።';
+
+  @override
+  String get treatmentsWarningWind => 'በኃይለኛ ንፋስ ወይም ዝናብ ከመዝነቡ ቀደም ብሎ አይርጩ።';
+
+  @override
+  String get treatmentsWarningExpert =>
+      'ምርቱን በግብርና ባለሙያ ወይም ፈቃድ ባለው የግብዓት አቅራቢ ያረጋግጡ።';
+
+  @override
+  String get treatmentsAiNotice =>
+      'የመጠን መረጃው ከAI ረዳቱ የመጣ ስለሆነ ያልተሟላ ሊሆን ይችላል። ሁልጊዜ የምርቱን መለያ ያረጋግጡ።';
+
+  @override
+  String get treatmentsAskAi => 'ስለዚህ መድሃኒት AIን ጠይቅ';
+
+  @override
+  String treatmentsAskAiPrompt(String medicine, String disease) {
+    return '$medicineን በ$disease ላይ በደህንነት እንዴት ልጠቀም? የሚመከረው መጠንና የመርጨት የጊዜ ልዩነት ምንድን ነው?';
+  }
+
+  @override
+  String get treatmentsNotFound => 'ይህ ሕክምና አልተገኘም።';
+
+  @override
+  String treatmentsFor(String disease) {
+    return 'ለ$disease';
+  }
 }

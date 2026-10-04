@@ -1017,6 +1017,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open weather details'**
   String get weatherOpenDetails;
+
+  /// No description provided for @diagnosisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop doctor'**
+  String get diagnosisTitle;
+
+  /// No description provided for @diagnosisSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect crop diseases from a photo'**
+  String get diagnosisSubtitle;
+
+  /// No description provided for @diagnosisSupportedCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently supports maize (corn) leaves. Results are only reliable for clear photos of a single leaf.'**
+  String get diagnosisSupportedCrops;
+
+  /// No description provided for @diagnosisPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph the affected leaf'**
+  String get diagnosisPickTitle;
+
+  /// No description provided for @diagnosisPickMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a clear close-up photo in daylight, or choose one from your gallery.'**
+  String get diagnosisPickMessage;
+
+  /// No description provided for @diagnosisRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get diagnosisRetake;
+
+  /// No description provided for @diagnosisAnalyze.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze photo'**
+  String get diagnosisAnalyze;
+
+  /// No description provided for @diagnosisAnalyzingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing your crop…'**
+  String get diagnosisAnalyzingTitle;
+
+  /// No description provided for @diagnosisStepUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading photo'**
+  String get diagnosisStepUploading;
+
+  /// No description provided for @diagnosisStepDetecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Detecting disease'**
+  String get diagnosisStepDetecting;
+
+  /// No description provided for @diagnosisStepAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing treatment advice'**
+  String get diagnosisStepAdvice;
+
+  /// No description provided for @diagnosisFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis failed'**
+  String get diagnosisFailed;
+
+  /// No description provided for @diagnosisTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips for a good photo'**
+  String get diagnosisTipsTitle;
+
+  /// No description provided for @diagnosisTipLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Use good daylight and avoid strong shadows'**
+  String get diagnosisTipLight;
+
+  /// No description provided for @diagnosisTipCloseUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the frame with one affected leaf'**
+  String get diagnosisTipCloseUp;
+
+  /// No description provided for @diagnosisTipFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone steady so the photo is sharp'**
+  String get diagnosisTipFocus;
+
+  /// No description provided for @diagnosisTipSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the spots, lesions or discoloration clearly'**
+  String get diagnosisTipSymptoms;
+
+  /// No description provided for @diagnosisHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis history'**
+  String get diagnosisHistoryTitle;
+
+  /// No description provided for @diagnosisRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent diagnoses'**
+  String get diagnosisRecent;
+
+  /// No description provided for @diagnosisHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No diagnoses yet'**
+  String get diagnosisHistoryEmptyTitle;
+
+  /// No description provided for @diagnosisHistoryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop checks will appear here.'**
+  String get diagnosisHistoryEmptyMessage;
+
+  /// No description provided for @diagnosisStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnose a crop'**
+  String get diagnosisStart;
+
+  /// No description provided for @diagnosisClearHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get diagnosisClearHistory;
+
+  /// No description provided for @diagnosisClearHistoryConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all saved diagnoses?'**
+  String get diagnosisClearHistoryConfirm;
+
+  /// No description provided for @diagnosisDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this diagnosis?'**
+  String get diagnosisDeleteConfirm;
+
+  /// No description provided for @diagnosisDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis deleted'**
+  String get diagnosisDeleted;
+
+  /// No description provided for @diagnosisHealthyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop looks healthy'**
+  String get diagnosisHealthyTitle;
+
+  /// No description provided for @diagnosisDiseaseDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disease detected'**
+  String get diagnosisDiseaseDetected;
+
+  /// No description provided for @diagnosisConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence'**
+  String get diagnosisConfidence;
+
+  /// No description provided for @diagnosisConfidenceValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} confidence'**
+  String diagnosisConfidenceValue(String percent);
+
+  /// No description provided for @diagnosisLowConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Low confidence. Retake a clear photo of a single affected leaf to confirm.'**
+  String get diagnosisLowConfidence;
+
+  /// No description provided for @diagnosisAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this disease'**
+  String get diagnosisAbout;
+
+  /// No description provided for @diagnosisAboutHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'About your crop'**
+  String get diagnosisAboutHealthy;
+
+  /// No description provided for @diagnosisTreatments.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended treatments'**
+  String get diagnosisTreatments;
+
+  /// No description provided for @diagnosisNoTreatmentHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'No treatment is needed. Keep monitoring your crop.'**
+  String get diagnosisNoTreatmentHealthy;
+
+  /// No description provided for @diagnosisNoTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines were suggested. Ask the AI assistant or an extension officer.'**
+  String get diagnosisNoTreatment;
+
+  /// No description provided for @diagnosisAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevention & farming advice'**
+  String get diagnosisAdvice;
+
+  /// No description provided for @diagnosisSafetyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Always read the product label and wear protective equipment. Confirm treatments with an extension officer or a licensed agro-dealer.'**
+  String get diagnosisSafetyNotice;
+
+  /// No description provided for @diagnosisAskAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AI about this'**
+  String get diagnosisAskAi;
+
+  /// No description provided for @diagnosisAskAiPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My {crop} has {disease}. How can I treat it and stop it from spreading?'**
+  String diagnosisAskAiPrompt(String crop, String disease);
+
+  /// No description provided for @diagnosisAskAiHealthyPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My {crop} looks healthy. What should I do to keep it healthy this season?'**
+  String diagnosisAskAiHealthyPrompt(String crop);
+
+  /// No description provided for @diagnosisDiagnoseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnose another crop'**
+  String get diagnosisDiagnoseAnother;
+
+  /// No description provided for @diagnosisNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This diagnosis was not found.'**
+  String get diagnosisNotFound;
+
+  /// No description provided for @diagnosisCropMaize.
+  ///
+  /// In en, this message translates to:
+  /// **'Maize'**
+  String get diagnosisCropMaize;
+
+  /// No description provided for @diagnosisHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get diagnosisHealthy;
+
+  /// No description provided for @diagnosisCommonRust.
+  ///
+  /// In en, this message translates to:
+  /// **'Common rust'**
+  String get diagnosisCommonRust;
+
+  /// No description provided for @diagnosisGrayLeafSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray leaf spot'**
+  String get diagnosisGrayLeafSpot;
+
+  /// No description provided for @diagnosisNorthernLeafBlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Northern leaf blight'**
+  String get diagnosisNorthernLeafBlight;
+
+  /// No description provided for @diagnosisCameraError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the camera or gallery. Please check the app\'s permissions.'**
+  String get diagnosisCameraError;
+
+  /// No description provided for @diagnosisCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No diagnoses} =1{1 diagnosis} other{{count} diagnoses}}'**
+  String diagnosisCount(int count);
+
+  /// No description provided for @diagnosisPhotoSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the analyzed crop'**
+  String get diagnosisPhotoSemantic;
+
+  /// No description provided for @treatmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatments'**
+  String get treatmentsTitle;
+
+  /// No description provided for @treatmentsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No treatment plans yet'**
+  String get treatmentsEmptyTitle;
+
+  /// No description provided for @treatmentsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnose a crop to get recommended medicines and advice.'**
+  String get treatmentsEmptyMessage;
+
+  /// No description provided for @treatmentsSafetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use pesticides safely'**
+  String get treatmentsSafetyTitle;
+
+  /// No description provided for @treatmentsSafetySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear protective clothing, follow the label dose, and keep chemicals away from children, animals and water.'**
+  String get treatmentsSafetySummary;
+
+  /// No description provided for @treatmentsMedicineCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 medicine} other{{count} medicines}}'**
+  String treatmentsMedicineCount(int count);
+
+  /// No description provided for @treatmentsHowToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use'**
+  String get treatmentsHowToUse;
+
+  /// No description provided for @treatmentsNoInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'No dosage details were provided. Follow the product label.'**
+  String get treatmentsNoInstructions;
+
+  /// No description provided for @treatmentsRelatedDisease.
+  ///
+  /// In en, this message translates to:
+  /// **'Related disease'**
+  String get treatmentsRelatedDisease;
+
+  /// No description provided for @treatmentsAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Farming advice'**
+  String get treatmentsAdvice;
+
+  /// No description provided for @treatmentsWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety warnings'**
+  String get treatmentsWarnings;
+
+  /// No description provided for @treatmentsWarningPpe.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear gloves, a mask and long sleeves when mixing and spraying.'**
+  String get treatmentsWarningPpe;
+
+  /// No description provided for @treatmentsWarningLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the dose and interval on the product label. Never use more than recommended.'**
+  String get treatmentsWarningLabel;
+
+  /// No description provided for @treatmentsWarningHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Respect the waiting period before harvesting or grazing animals.'**
+  String get treatmentsWarningHarvest;
+
+  /// No description provided for @treatmentsWarningChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Store chemicals locked away from children, animals and food.'**
+  String get treatmentsWarningChildren;
+
+  /// No description provided for @treatmentsWarningWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not spray near wells, rivers or ponds, and never wash sprayers in them.'**
+  String get treatmentsWarningWater;
+
+  /// No description provided for @treatmentsWarningWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not spray in strong wind or just before rain.'**
+  String get treatmentsWarningWind;
+
+  /// No description provided for @treatmentsWarningExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the product with an extension officer or a licensed agro-dealer.'**
+  String get treatmentsWarningExpert;
+
+  /// No description provided for @treatmentsAiNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage text comes from the AI assistant and may be incomplete. Always check the product label.'**
+  String get treatmentsAiNotice;
+
+  /// No description provided for @treatmentsAskAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AI about this medicine'**
+  String get treatmentsAskAi;
+
+  /// No description provided for @treatmentsAskAiPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I use {medicine} safely against {disease}? What dose and spraying interval are recommended?'**
+  String treatmentsAskAiPrompt(String medicine, String disease);
+
+  /// No description provided for @treatmentsNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This treatment was not found.'**
+  String get treatmentsNotFound;
+
+  /// No description provided for @treatmentsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {disease}'**
+  String treatmentsFor(String disease);
 }
 
 class _AppLocalizationsDelegate

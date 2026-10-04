@@ -329,5 +329,134 @@
       }
     }
   },
-  "weatherOpenDetails": "Open weather details"
+  "weatherOpenDetails": "Open weather details",
+  "diagnosisTitle": "Crop doctor",
+  "diagnosisSubtitle": "Detect crop diseases from a photo",
+  "diagnosisSupportedCrops": "Currently supports maize (corn) leaves. Results are only reliable for clear photos of a single leaf.",
+  "diagnosisPickTitle": "Photograph the affected leaf",
+  "diagnosisPickMessage": "Take a clear close-up photo in daylight, or choose one from your gallery.",
+  "diagnosisRetake": "Retake",
+  "diagnosisAnalyze": "Analyze photo",
+  "diagnosisAnalyzingTitle": "Analyzing your crop…",
+  "diagnosisStepUploading": "Uploading photo",
+  "diagnosisStepDetecting": "Detecting disease",
+  "diagnosisStepAdvice": "Preparing treatment advice",
+  "diagnosisFailed": "Analysis failed",
+  "diagnosisTipsTitle": "Tips for a good photo",
+  "diagnosisTipLight": "Use good daylight and avoid strong shadows",
+  "diagnosisTipCloseUp": "Fill the frame with one affected leaf",
+  "diagnosisTipFocus": "Hold the phone steady so the photo is sharp",
+  "diagnosisTipSymptoms": "Show the spots, lesions or discoloration clearly",
+  "diagnosisHistoryTitle": "Diagnosis history",
+  "diagnosisRecent": "Recent diagnoses",
+  "diagnosisHistoryEmptyTitle": "No diagnoses yet",
+  "diagnosisHistoryEmptyMessage": "Your crop checks will appear here.",
+  "diagnosisStart": "Diagnose a crop",
+  "diagnosisClearHistory": "Clear history",
+  "diagnosisClearHistoryConfirm": "Delete all saved diagnoses?",
+  "diagnosisDeleteConfirm": "Delete this diagnosis?",
+  "diagnosisDeleted": "Diagnosis deleted",
+  "diagnosisHealthyTitle": "Your crop looks healthy",
+  "diagnosisDiseaseDetected": "Disease detected",
+  "diagnosisConfidence": "Confidence",
+  "diagnosisConfidenceValue": "{percent} confidence",
+  "@diagnosisConfidenceValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosisLowConfidence": "Low confidence. Retake a clear photo of a single affected leaf to confirm.",
+  "diagnosisAbout": "About this disease",
+  "diagnosisAboutHealthy": "About your crop",
+  "diagnosisTreatments": "Recommended treatments",
+  "diagnosisNoTreatmentHealthy": "No treatment is needed. Keep monitoring your crop.",
+  "diagnosisNoTreatment": "No medicines were suggested. Ask the AI assistant or an extension officer.",
+  "diagnosisAdvice": "Prevention & farming advice",
+  "diagnosisSafetyNotice": "Always read the product label and wear protective equipment. Confirm treatments with an extension officer or a licensed agro-dealer.",
+  "diagnosisAskAi": "Ask AI about this",
+  "diagnosisAskAiPrompt": "My {crop} has {disease}. How can I treat it and stop it from spreading?",
+  "@diagnosisAskAiPrompt": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "disease": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosisAskAiHealthyPrompt": "My {crop} looks healthy. What should I do to keep it healthy this season?",
+  "@diagnosisAskAiHealthyPrompt": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosisDiagnoseAnother": "Diagnose another crop",
+  "diagnosisNotFound": "This diagnosis was not found.",
+  "diagnosisCropMaize": "Maize",
+  "diagnosisHealthy": "Healthy",
+  "diagnosisCommonRust": "Common rust",
+  "diagnosisGrayLeafSpot": "Gray leaf spot",
+  "diagnosisNorthernLeafBlight": "Northern leaf blight",
+  "diagnosisCameraError": "Couldn't open the camera or gallery. Please check the app's permissions.",
+  "diagnosisCount": "{count, plural, =0{No diagnoses} =1{1 diagnosis} other{{count} diagnoses}}",
+  "@diagnosisCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosisPhotoSemantic": "Photo of the analyzed crop",
+  "treatmentsTitle": "Treatments",
+  "treatmentsEmptyTitle": "No treatment plans yet",
+  "treatmentsEmptyMessage": "Diagnose a crop to get recommended medicines and advice.",
+  "treatmentsSafetyTitle": "Use pesticides safely",
+  "treatmentsSafetySummary": "Wear protective clothing, follow the label dose, and keep chemicals away from children, animals and water.",
+  "treatmentsMedicineCount": "{count, plural, =1{1 medicine} other{{count} medicines}}",
+  "@treatmentsMedicineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treatmentsHowToUse": "How to use",
+  "treatmentsNoInstructions": "No dosage details were provided. Follow the product label.",
+  "treatmentsRelatedDisease": "Related disease",
+  "treatmentsAdvice": "Farming advice",
+  "treatmentsWarnings": "Safety warnings",
+  "treatmentsWarningPpe": "Wear gloves, a mask and long sleeves when mixing and spraying.",
+  "treatmentsWarningLabel": "Follow the dose and interval on the product label. Never use more than recommended.",
+  "treatmentsWarningHarvest": "Respect the waiting period before harvesting or grazing animals.",
+  "treatmentsWarningChildren": "Store chemicals locked away from children, animals and food.",
+  "treatmentsWarningWater": "Do not spray near wells, rivers or ponds, and never wash sprayers in them.",
+  "treatmentsWarningWind": "Do not spray in strong wind or just before rain.",
+  "treatmentsWarningExpert": "Confirm the product with an extension officer or a licensed agro-dealer.",
+  "treatmentsAiNotice": "Dosage text comes from the AI assistant and may be incomplete. Always check the product label.",
+  "treatmentsAskAi": "Ask AI about this medicine",
+  "treatmentsAskAiPrompt": "How do I use {medicine} safely against {disease}? What dose and spraying interval are recommended?",
+  "@treatmentsAskAiPrompt": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "disease": {
+        "type": "String"
+      }
+    }
+  },
+  "treatmentsNotFound": "This treatment was not found.",
+  "treatmentsFor": "For {disease}",
+  "@treatmentsFor": {
+    "placeholders": {
+      "disease": {
+        "type": "String"
+      }
+    }
+  }
 }

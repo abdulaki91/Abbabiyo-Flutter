@@ -560,4 +560,276 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get weatherOpenDetails => 'Bal\'ina haala qilleensaa bani';
+
+  @override
+  String get diagnosisTitle => 'Ogeessa fayyaa midhaanii';
+
+  @override
+  String get diagnosisSubtitle => 'Dhukkuba midhaanii suuraa irraa adda baasi';
+
+  @override
+  String get diagnosisSupportedCrops =>
+      'Ammaaf baala boqqolloo qofa deeggara. Bu\'aan amanamaa kan ta\'u suuraa baala tokkoo ifaa qofaaf.';
+
+  @override
+  String get diagnosisPickTitle => 'Baala miidhame suuraa kaasi';
+
+  @override
+  String get diagnosisPickMessage =>
+      'Ifa guyyaatiin suuraa dhiyoo ifaa kaasi, ykn kuusaa suuraa kee keessaa filadhu.';
+
+  @override
+  String get diagnosisRetake => 'Irra deebi\'ii kaasi';
+
+  @override
+  String get diagnosisAnalyze => 'Suuraa qoradhu';
+
+  @override
+  String get diagnosisAnalyzingTitle => 'Midhaan kee qorachaa jira…';
+
+  @override
+  String get diagnosisStepUploading => 'Suuraa ergaa jira';
+
+  @override
+  String get diagnosisStepDetecting => 'Dhukkuba adda baasaa jira';
+
+  @override
+  String get diagnosisStepAdvice => 'Gorsa yaalaa qopheessaa jira';
+
+  @override
+  String get diagnosisFailed => 'Qorannoon hin milkoofne';
+
+  @override
+  String get diagnosisTipsTitle => 'Gorsa suuraa gaariif';
+
+  @override
+  String get diagnosisTipLight =>
+      'Ifa guyyaa gaarii fayyadami, gaaddisa cimaa irraa fagaadhu';
+
+  @override
+  String get diagnosisTipCloseUp => 'Baalli miidhame tokko suuraa haa guutu';
+
+  @override
+  String get diagnosisTipFocus => 'Suuraan akka ifu bilbila hin sochoosin';
+
+  @override
+  String get diagnosisTipSymptoms =>
+      'Tuqaalee, madaa ykn jijjiirama halluu ifatti agarsiisi';
+
+  @override
+  String get diagnosisHistoryTitle => 'Seenaa qorannoo';
+
+  @override
+  String get diagnosisRecent => 'Qorannoowwan dhiyoo';
+
+  @override
+  String get diagnosisHistoryEmptyTitle => 'Hanga ammaatti qorannoon hin jiru';
+
+  @override
+  String get diagnosisHistoryEmptyMessage =>
+      'Qorannoon midhaan keetii asitti mul\'ata.';
+
+  @override
+  String get diagnosisStart => 'Midhaan qoradhu';
+
+  @override
+  String get diagnosisClearHistory => 'Seenaa haqi';
+
+  @override
+  String get diagnosisClearHistoryConfirm =>
+      'Qorannoowwan kuufaman hunda haquu?';
+
+  @override
+  String get diagnosisDeleteConfirm => 'Qorannoo kana haquu?';
+
+  @override
+  String get diagnosisDeleted => 'Qorannoon haqameera';
+
+  @override
+  String get diagnosisHealthyTitle => 'Midhaan kee fayyaa fakkaata';
+
+  @override
+  String get diagnosisDiseaseDetected => 'Dhukkubni argameera';
+
+  @override
+  String get diagnosisConfidence => 'Sadarkaa amanamummaa';
+
+  @override
+  String diagnosisConfidenceValue(String percent) {
+    return '$percent amanamummaa';
+  }
+
+  @override
+  String get diagnosisLowConfidence =>
+      'Amanamummaan gadi aanaa dha. Mirkaneessuuf suuraa baala miidhame tokkoo ifaa irra deebi\'ii kaasi.';
+
+  @override
+  String get diagnosisAbout => 'Waa\'ee dhukkuba kanaa';
+
+  @override
+  String get diagnosisAboutHealthy => 'Waa\'ee midhaan keetii';
+
+  @override
+  String get diagnosisTreatments => 'Yaalaalee gorfaman';
+
+  @override
+  String get diagnosisNoTreatmentHealthy =>
+      'Yaalli hin barbaachisu. Midhaan kee hordofuu itti fufi.';
+
+  @override
+  String get diagnosisNoTreatment =>
+      'Qorichi tokkollee hin gorfamne. Gargaaraa AI ykn ogeessa misooma qonnaa gaafadhu.';
+
+  @override
+  String get diagnosisAdvice => 'Ittisaa fi gorsa qonnaa';
+
+  @override
+  String get diagnosisSafetyNotice =>
+      'Yeroo hunda gochaa oomishaa dubbisiitii meeshaa eegumsaa uffadhu. Yaalaalee ogeessa misooma qonnaa ykn daldalaa galtee qonnaa hayyama qabu waliin mirkaneeffadhu.';
+
+  @override
+  String get diagnosisAskAi => 'Waa\'ee kanaa AI gaafadhu';
+
+  @override
+  String diagnosisAskAiPrompt(String crop, String disease) {
+    return '$crop koo $disease qaba. Akkamitti yaaluu fi akka hin babal\'anne dhorkuu danda\'a?';
+  }
+
+  @override
+  String diagnosisAskAiHealthyPrompt(String crop) {
+    return '$crop koo fayyaa fakkaata. Waqtii kana akka fayyaa ta\'ee turuuf maal gochuu qaba?';
+  }
+
+  @override
+  String get diagnosisDiagnoseAnother => 'Midhaan biraa qoradhu';
+
+  @override
+  String get diagnosisNotFound => 'Qorannoon kun hin argamne.';
+
+  @override
+  String get diagnosisCropMaize => 'Boqqolloo';
+
+  @override
+  String get diagnosisHealthy => 'Fayyaa';
+
+  @override
+  String get diagnosisCommonRust => 'Daamee boqqolloo';
+
+  @override
+  String get diagnosisGrayLeafSpot => 'Tuqaa baalaa daalachaa';
+
+  @override
+  String get diagnosisNorthernLeafBlight => 'Gogiinsa baalaa kaabaa';
+
+  @override
+  String get diagnosisCameraError =>
+      'Kaameraa ykn kuusaa suuraa banuun hin danda\'amne. Maaloo hayyama appichaa mirkaneeffadhu.';
+
+  @override
+  String diagnosisCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Qorannoo $count',
+      one: 'Qorannoo 1',
+      zero: 'Qorannoon hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diagnosisPhotoSemantic => 'Suuraa midhaan qorameeti';
+
+  @override
+  String get treatmentsTitle => 'Yaalaalee';
+
+  @override
+  String get treatmentsEmptyTitle => 'Hanga ammaatti karoorri yaalaa hin jiru';
+
+  @override
+  String get treatmentsEmptyMessage =>
+      'Qorichaa fi gorsa gorfame argachuuf midhaan qoradhu.';
+
+  @override
+  String get treatmentsSafetyTitle =>
+      'Qoricha farra ilbiisaa of eeggannoon fayyadami';
+
+  @override
+  String get treatmentsSafetySummary =>
+      'Uffata eegumsaa uffadhu, hamma gochaa irra jiru hordofi, keemikaalota daa\'imman, horii fi bishaan irraa fageessi.';
+
+  @override
+  String treatmentsMedicineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Qoricha $count',
+      one: 'Qoricha 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get treatmentsHowToUse => 'Akkaataa itti fayyadamaa';
+
+  @override
+  String get treatmentsNoInstructions =>
+      'Bal\'inni hammaa hin kennamne. Gochaa oomishaa hordofi.';
+
+  @override
+  String get treatmentsRelatedDisease => 'Dhukkuba walqabatu';
+
+  @override
+  String get treatmentsAdvice => 'Gorsa qonnaa';
+
+  @override
+  String get treatmentsWarnings => 'Akeekkachiisa nageenyaa';
+
+  @override
+  String get treatmentsWarningPpe =>
+      'Yeroo makaa fi biiftu gaawantii, maaskii fi uffata harka dheeraa uffadhu.';
+
+  @override
+  String get treatmentsWarningLabel =>
+      'Hammaa fi yeroo gochaa oomishaa irra jiru hordofi. Kan gorfame caalaa gonkumaa hin fayyadamin.';
+
+  @override
+  String get treatmentsWarningHarvest =>
+      'Osoo hin galfatin ykn horii hin bobbaasin dura yeroo eegumsaa kabaji.';
+
+  @override
+  String get treatmentsWarningChildren =>
+      'Keemikaalota daa\'imman, horii fi nyaata irraa fagaatee iddoo cufaa keessa kaa\'i.';
+
+  @override
+  String get treatmentsWarningWater =>
+      'Boolla bishaanii, laga ykn haroo bira hin biifin, meeshaa biifuus achitti hin dhiqin.';
+
+  @override
+  String get treatmentsWarningWind =>
+      'Qilleensa cimaa keessatti ykn osoo roobni hin roobin dura hin biifin.';
+
+  @override
+  String get treatmentsWarningExpert =>
+      'Oomisha kana ogeessa misooma qonnaa ykn daldalaa galtee hayyama qabu waliin mirkaneeffadhu.';
+
+  @override
+  String get treatmentsAiNotice =>
+      'Odeeffannoon hammaa gargaaraa AI irraa waan dhufeef guutuu dhiisuu danda\'a. Yeroo hunda gochaa oomishaa mirkaneeffadhu.';
+
+  @override
+  String get treatmentsAskAi => 'Waa\'ee qoricha kanaa AI gaafadhu';
+
+  @override
+  String treatmentsAskAiPrompt(String medicine, String disease) {
+    return '$medicine $disease irratti akkamitti nageenyaan fayyadama? Hammi fi yeroon biifuu gorfamu maali?';
+  }
+
+  @override
+  String get treatmentsNotFound => 'Yaalli kun hin argamne.';
+
+  @override
+  String treatmentsFor(String disease) {
+    return '$disease\'f';
+  }
 }
