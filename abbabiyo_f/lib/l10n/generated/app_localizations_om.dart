@@ -935,4 +935,173 @@ class AppLocalizationsOm extends AppLocalizations {
   String chatTooLong(int max) {
     return 'Ergaan kee baay\'ee dheeraa dha (qubee $max hin caalin).';
   }
+
+  @override
+  String get communityTitle => 'Hawaasa';
+
+  @override
+  String get communityMyPosts => 'Maxxansaalee koo';
+
+  @override
+  String get communityNewPost => 'Maxxansa haaraa';
+
+  @override
+  String get communityComposerPrompt => 'Qonnaan bultoota biroof waa qoodi…';
+
+  @override
+  String get communityEmptyTitle => 'Hanga ammaatti maxxansi hin jiru';
+
+  @override
+  String get communityEmptyMessage =>
+      'Gaaffii ykn gorsa qooduudhaan kan jalqabaa ta\'i.';
+
+  @override
+  String get communityLike => 'Jaalladhu';
+
+  @override
+  String get communityUnlike => 'Jaalala kaasi';
+
+  @override
+  String communityLikes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Jaalala $count',
+      one: 'Jaalala 1',
+      zero: 'Jaalalli hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Yaada $count',
+      one: 'Yaada 1',
+      zero: 'Yaadni hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityComment => 'Yaada';
+
+  @override
+  String get communityCommentsTitle => 'Yaadota';
+
+  @override
+  String get communityNoComments =>
+      'Hanga ammaatti yaadni hin jiru. Kan jalqabaa ta\'ii yaada kenni!';
+
+  @override
+  String get communityWriteComment => 'Yaada barreessi…';
+
+  @override
+  String get communitySendComment => 'Yaada ergi';
+
+  @override
+  String get communityEditComment => 'Yaada gulaali';
+
+  @override
+  String get communityDeleteComment => 'Yaada kana haquu?';
+
+  @override
+  String get communityCommentDeleted => 'Yaadni haqameera';
+
+  @override
+  String get communityCommentPosted => 'Yaadni maxxanfameera';
+
+  @override
+  String get communityEditPost => 'Maxxansa gulaali';
+
+  @override
+  String get communityDeletePost => 'Maxxansa haqi';
+
+  @override
+  String get communityDeletePostConfirm =>
+      'Maxxansa kana haquu? Yaadonni isaas ni haqamu.';
+
+  @override
+  String get communityPostDeleted => 'Maxxansi haqameera';
+
+  @override
+  String get communityPostPublished => 'Maxxansi maxxanfameera';
+
+  @override
+  String get communityPostUpdated => 'Maxxansi haaromfameera';
+
+  @override
+  String get communityPublish => 'Maxxansi';
+
+  @override
+  String get communityTextHint => 'Maal qooduu ykn gaafachuu barbaadda?';
+
+  @override
+  String get communityAddPhoto => 'Suuraa dabali';
+
+  @override
+  String get communityReplacePhoto => 'Suuraa jijjiiri';
+
+  @override
+  String get communityPhotoReplaceNote =>
+      'Suuraan ammaa jijjiiramuu danda\'a malee haqamuu hin danda\'u.';
+
+  @override
+  String get communityDiscardTitle => 'Jijjiirama kee dhiisuu?';
+
+  @override
+  String get communityDiscard => 'Dhiisi';
+
+  @override
+  String communityUploading(String percent) {
+    return 'Olkaa\'aa jira… $percent';
+  }
+
+  @override
+  String get communityPostNotFound => 'Maxxansi kun hin argamu.';
+
+  @override
+  String get communityMyPostsEmptyTitle => 'Hanga ammaatti hin maxxansine';
+
+  @override
+  String get communityMyPostsEmptyMessage =>
+      'Muuxannoo kee qoodi, gaaffii gaafadhu ykn qonnaan bulaa biraa gargaari.';
+
+  @override
+  String get communityWriteFirstPost => 'Maxxansa kee jalqabaa barreessi';
+
+  @override
+  String get communityPostOptions => 'Filannoowwan maxxansaa';
+
+  @override
+  String get communityCommentOptions => 'Filannoowwan yaadaa';
+
+  @override
+  String get communityViewPhoto => 'Suuraa ilaali';
+
+  @override
+  String get communityLoadMoreError =>
+      'Maxxansaalee dabalataa fe\'uun hin danda\'amne.';
+
+  @override
+  String communityPostsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Maxxansa $count',
+      one: 'Maxxansa 1',
+      zero: 'Maxxansi hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityEdited => 'Gulaalameera';
+
+  @override
+  String communityPhotoSemantic(String name) {
+    return 'Suuraa $name\'n qoodame';
+  }
 }

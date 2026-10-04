@@ -926,4 +926,171 @@ class AppLocalizationsEn extends AppLocalizations {
   String chatTooLong(int max) {
     return 'Your message is too long (max $max characters).';
   }
+
+  @override
+  String get communityTitle => 'Community';
+
+  @override
+  String get communityMyPosts => 'My posts';
+
+  @override
+  String get communityNewPost => 'New post';
+
+  @override
+  String get communityComposerPrompt => 'Share something with other farmers…';
+
+  @override
+  String get communityEmptyTitle => 'No posts yet';
+
+  @override
+  String get communityEmptyMessage =>
+      'Be the first to share a question or a tip.';
+
+  @override
+  String get communityLike => 'Like';
+
+  @override
+  String get communityUnlike => 'Unlike';
+
+  @override
+  String communityLikes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count likes',
+      one: '1 like',
+      zero: 'No likes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comments',
+      one: '1 comment',
+      zero: 'No comments',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityComment => 'Comment';
+
+  @override
+  String get communityCommentsTitle => 'Comments';
+
+  @override
+  String get communityNoComments => 'No comments yet. Be the first to comment!';
+
+  @override
+  String get communityWriteComment => 'Write a comment…';
+
+  @override
+  String get communitySendComment => 'Send comment';
+
+  @override
+  String get communityEditComment => 'Edit comment';
+
+  @override
+  String get communityDeleteComment => 'Delete this comment?';
+
+  @override
+  String get communityCommentDeleted => 'Comment deleted';
+
+  @override
+  String get communityCommentPosted => 'Comment posted';
+
+  @override
+  String get communityEditPost => 'Edit post';
+
+  @override
+  String get communityDeletePost => 'Delete post';
+
+  @override
+  String get communityDeletePostConfirm =>
+      'Delete this post? Its comments will be removed too.';
+
+  @override
+  String get communityPostDeleted => 'Post deleted';
+
+  @override
+  String get communityPostPublished => 'Post published';
+
+  @override
+  String get communityPostUpdated => 'Post updated';
+
+  @override
+  String get communityPublish => 'Post';
+
+  @override
+  String get communityTextHint => 'What would you like to share or ask?';
+
+  @override
+  String get communityAddPhoto => 'Add photo';
+
+  @override
+  String get communityReplacePhoto => 'Replace photo';
+
+  @override
+  String get communityPhotoReplaceNote =>
+      'The current photo can be replaced but not removed.';
+
+  @override
+  String get communityDiscardTitle => 'Discard your changes?';
+
+  @override
+  String get communityDiscard => 'Discard';
+
+  @override
+  String communityUploading(String percent) {
+    return 'Uploading… $percent';
+  }
+
+  @override
+  String get communityPostNotFound => 'This post is no longer available.';
+
+  @override
+  String get communityMyPostsEmptyTitle => 'You haven\'t posted yet';
+
+  @override
+  String get communityMyPostsEmptyMessage =>
+      'Share your experience, ask a question or help another farmer.';
+
+  @override
+  String get communityWriteFirstPost => 'Write your first post';
+
+  @override
+  String get communityPostOptions => 'Post options';
+
+  @override
+  String get communityCommentOptions => 'Comment options';
+
+  @override
+  String get communityViewPhoto => 'View photo';
+
+  @override
+  String get communityLoadMoreError => 'Couldn\'t load more posts.';
+
+  @override
+  String communityPostsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+      zero: 'No posts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityEdited => 'Edited';
+
+  @override
+  String communityPhotoSemantic(String name) {
+    return 'Photo shared by $name';
+  }
 }

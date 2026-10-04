@@ -904,4 +904,169 @@ class AppLocalizationsAm extends AppLocalizations {
   String chatTooLong(int max) {
     return 'መልዕክትዎ በጣም ረጅም ነው (ከፍተኛ $max ቁምፊዎች)።';
   }
+
+  @override
+  String get communityTitle => 'ማህበረሰብ';
+
+  @override
+  String get communityMyPosts => 'የእኔ ልጥፎች';
+
+  @override
+  String get communityNewPost => 'አዲስ ልጥፍ';
+
+  @override
+  String get communityComposerPrompt => 'ለሌሎች ገበሬዎች አንድ ነገር ያጋሩ…';
+
+  @override
+  String get communityEmptyTitle => 'እስካሁን ልጥፍ የለም';
+
+  @override
+  String get communityEmptyMessage => 'ጥያቄ ወይም ምክር በማጋራት የመጀመሪያው ይሁኑ።';
+
+  @override
+  String get communityLike => 'ውደድ';
+
+  @override
+  String get communityUnlike => 'መውደድ አንሳ';
+
+  @override
+  String communityLikes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count መውደዶች',
+      one: '1 መውደድ',
+      zero: 'ምንም መውደድ የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count አስተያየቶች',
+      one: '1 አስተያየት',
+      zero: 'አስተያየት የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityComment => 'አስተያየት';
+
+  @override
+  String get communityCommentsTitle => 'አስተያየቶች';
+
+  @override
+  String get communityNoComments =>
+      'እስካሁን ምንም አስተያየት የለም። የመጀመሪያውን አስተያየት ይስጡ!';
+
+  @override
+  String get communityWriteComment => 'አስተያየት ይጻፉ…';
+
+  @override
+  String get communitySendComment => 'አስተያየት ላክ';
+
+  @override
+  String get communityEditComment => 'አስተያየት አርትዕ';
+
+  @override
+  String get communityDeleteComment => 'ይህን አስተያየት ይሰርዙ?';
+
+  @override
+  String get communityCommentDeleted => 'አስተያየቱ ተሰርዟል';
+
+  @override
+  String get communityCommentPosted => 'አስተያየቱ ተለጥፏል';
+
+  @override
+  String get communityEditPost => 'ልጥፍ አርትዕ';
+
+  @override
+  String get communityDeletePost => 'ልጥፍ ሰርዝ';
+
+  @override
+  String get communityDeletePostConfirm => 'ይህን ልጥፍ ይሰርዙ? አስተያየቶቹም አብረው ይሰረዛሉ።';
+
+  @override
+  String get communityPostDeleted => 'ልጥፉ ተሰርዟል';
+
+  @override
+  String get communityPostPublished => 'ልጥፉ ታትሟል';
+
+  @override
+  String get communityPostUpdated => 'ልጥፉ ተዘምኗል';
+
+  @override
+  String get communityPublish => 'ለጥፍ';
+
+  @override
+  String get communityTextHint => 'ምን ማጋራት ወይም መጠየቅ ይፈልጋሉ?';
+
+  @override
+  String get communityAddPhoto => 'ፎቶ ጨምር';
+
+  @override
+  String get communityReplacePhoto => 'ፎቶ ቀይር';
+
+  @override
+  String get communityPhotoReplaceNote => 'የአሁኑ ፎቶ ሊቀየር ይችላል እንጂ ሊወገድ አይችልም።';
+
+  @override
+  String get communityDiscardTitle => 'ለውጦችዎን ይተዉ?';
+
+  @override
+  String get communityDiscard => 'ተው';
+
+  @override
+  String communityUploading(String percent) {
+    return 'በመጫን ላይ… $percent';
+  }
+
+  @override
+  String get communityPostNotFound => 'ይህ ልጥፍ ከእንግዲህ አይገኝም።';
+
+  @override
+  String get communityMyPostsEmptyTitle => 'እስካሁን አልለጠፉም';
+
+  @override
+  String get communityMyPostsEmptyMessage =>
+      'ልምድዎን ያጋሩ፣ ጥያቄ ይጠይቁ ወይም ሌላ ገበሬን ይርዱ።';
+
+  @override
+  String get communityWriteFirstPost => 'የመጀመሪያ ልጥፍዎን ይጻፉ';
+
+  @override
+  String get communityPostOptions => 'የልጥፍ አማራጮች';
+
+  @override
+  String get communityCommentOptions => 'የአስተያየት አማራጮች';
+
+  @override
+  String get communityViewPhoto => 'ፎቶ እይ';
+
+  @override
+  String get communityLoadMoreError => 'ተጨማሪ ልጥፎችን መጫን አልተቻለም።';
+
+  @override
+  String communityPostsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ልጥፎች',
+      one: '1 ልጥፍ',
+      zero: 'ልጥፍ የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityEdited => 'ተስተካክሏል';
+
+  @override
+  String communityPhotoSemantic(String name) {
+    return 'በ$name የተጋራ ፎቶ';
+  }
 }

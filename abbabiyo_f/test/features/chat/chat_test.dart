@@ -159,7 +159,11 @@ void main() {
       await tester.tap(find.text(enL10n.chatSuggestionTeff));
       await tester.pumpAndSettle();
 
-      expect(find.text(enL10n.chatSuggestionTeff), findsOneWidget);
+      // The question scrolls above the (long) answer in the reversed list.
+      expect(
+        find.text(enL10n.chatSuggestionTeff, skipOffstage: false),
+        findsOneWidget,
+      );
       // The mock answer about teff is rendered as Markdown.
       expect(
         find.textContaining('Meher season', findRichText: true),

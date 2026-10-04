@@ -1629,6 +1629,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your message is too long (max {max} characters).'**
   String chatTooLong(int max);
+
+  /// No description provided for @communityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get communityTitle;
+
+  /// No description provided for @communityMyPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'My posts'**
+  String get communityMyPosts;
+
+  /// No description provided for @communityNewPost.
+  ///
+  /// In en, this message translates to:
+  /// **'New post'**
+  String get communityNewPost;
+
+  /// No description provided for @communityComposerPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Share something with other farmers…'**
+  String get communityComposerPrompt;
+
+  /// No description provided for @communityEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet'**
+  String get communityEmptyTitle;
+
+  /// No description provided for @communityEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to share a question or a tip.'**
+  String get communityEmptyMessage;
+
+  /// No description provided for @communityLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get communityLike;
+
+  /// No description provided for @communityUnlike.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlike'**
+  String get communityUnlike;
+
+  /// No description provided for @communityLikes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No likes} =1{1 like} other{{count} likes}}'**
+  String communityLikes(int count);
+
+  /// No description provided for @communityComments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No comments} =1{1 comment} other{{count} comments}}'**
+  String communityComments(int count);
+
+  /// No description provided for @communityComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get communityComment;
+
+  /// No description provided for @communityCommentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get communityCommentsTitle;
+
+  /// No description provided for @communityNoComments.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet. Be the first to comment!'**
+  String get communityNoComments;
+
+  /// No description provided for @communityWriteComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a comment…'**
+  String get communityWriteComment;
+
+  /// No description provided for @communitySendComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Send comment'**
+  String get communitySendComment;
+
+  /// No description provided for @communityEditComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit comment'**
+  String get communityEditComment;
+
+  /// No description provided for @communityDeleteComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this comment?'**
+  String get communityDeleteComment;
+
+  /// No description provided for @communityCommentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment deleted'**
+  String get communityCommentDeleted;
+
+  /// No description provided for @communityCommentPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment posted'**
+  String get communityCommentPosted;
+
+  /// No description provided for @communityEditPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit post'**
+  String get communityEditPost;
+
+  /// No description provided for @communityDeletePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete post'**
+  String get communityDeletePost;
+
+  /// No description provided for @communityDeletePostConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this post? Its comments will be removed too.'**
+  String get communityDeletePostConfirm;
+
+  /// No description provided for @communityPostDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Post deleted'**
+  String get communityPostDeleted;
+
+  /// No description provided for @communityPostPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Post published'**
+  String get communityPostPublished;
+
+  /// No description provided for @communityPostUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Post updated'**
+  String get communityPostUpdated;
+
+  /// No description provided for @communityPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get communityPublish;
+
+  /// No description provided for @communityTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to share or ask?'**
+  String get communityTextHint;
+
+  /// No description provided for @communityAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get communityAddPhoto;
+
+  /// No description provided for @communityReplacePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace photo'**
+  String get communityReplacePhoto;
+
+  /// No description provided for @communityPhotoReplaceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The current photo can be replaced but not removed.'**
+  String get communityPhotoReplaceNote;
+
+  /// No description provided for @communityDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get communityDiscardTitle;
+
+  /// No description provided for @communityDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get communityDiscard;
+
+  /// No description provided for @communityUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading… {percent}'**
+  String communityUploading(String percent);
+
+  /// No description provided for @communityPostNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This post is no longer available.'**
+  String get communityPostNotFound;
+
+  /// No description provided for @communityMyPostsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t posted yet'**
+  String get communityMyPostsEmptyTitle;
+
+  /// No description provided for @communityMyPostsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your experience, ask a question or help another farmer.'**
+  String get communityMyPostsEmptyMessage;
+
+  /// No description provided for @communityWriteFirstPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your first post'**
+  String get communityWriteFirstPost;
+
+  /// No description provided for @communityPostOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Post options'**
+  String get communityPostOptions;
+
+  /// No description provided for @communityCommentOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment options'**
+  String get communityCommentOptions;
+
+  /// No description provided for @communityViewPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'View photo'**
+  String get communityViewPhoto;
+
+  /// No description provided for @communityLoadMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more posts.'**
+  String get communityLoadMoreError;
+
+  /// No description provided for @communityPostsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No posts} =1{1 post} other{{count} posts}}'**
+  String communityPostsCount(int count);
+
+  /// No description provided for @communityEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get communityEdited;
+
+  /// No description provided for @communityPhotoSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo shared by {name}'**
+  String communityPhotoSemantic(String name);
 }
 
 class _AppLocalizationsDelegate
