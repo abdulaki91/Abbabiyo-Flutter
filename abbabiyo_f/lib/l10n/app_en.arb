@@ -684,5 +684,33 @@
   "settingsDataSource": "Data source",
   "settingsDemoData": "Demo mode (sample data)",
   "settingsLogout": "Log out",
-  "settingsLogoutConfirm": "Log out of AbbAbiyo?"
+  "settingsLogoutConfirm": "Log out of AbbAbiyo?",
+  "profileTitle": "Profile",
+  "profileEdit": "Edit profile",
+  "profileChangePhoto": "Change photo",
+  "profilePhoneReadOnly": "Your phone number can't be changed.",
+  "profileSaved": "Profile updated",
+  "profileStatFarms": "Farms",
+  "profileStatDiagnoses": "Diagnoses",
+  "profileStatPosts": "Posts",
+  "profileAccountSection": "Account",
+  "profileFarmingSection": "My farming",
+  "profilePreferencesSection": "Preferences",
+  "profileChangePassword": "Change password",
+  "profileDeleteAccount": "Delete account",
+  "profileDeleteAccountTitle": "Delete your account?",
+  "profileDeleteAccountMessage": "This permanently deletes your account, posts, comments and farms. This cannot be undone.",
+  "profileCurrentPassword": "Current password",
+  "profilePasswordChanged": "Password changed",
+  "profileChangePasswordHint": "Use at least 6 characters that are hard to guess.",
+  "profileMemberSince": "Member since {date}",
+  "@profileMemberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSaveChanges": "Save changes",
+  "profilePhotoSemantic": "Profile photo"
 }

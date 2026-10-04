@@ -1330,4 +1330,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLogoutConfirm => 'Log out of AbbAbiyo?';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get profileChangePhoto => 'Change photo';
+
+  @override
+  String get profilePhoneReadOnly => 'Your phone number can\'t be changed.';
+
+  @override
+  String get profileSaved => 'Profile updated';
+
+  @override
+  String get profileStatFarms => 'Farms';
+
+  @override
+  String get profileStatDiagnoses => 'Diagnoses';
+
+  @override
+  String get profileStatPosts => 'Posts';
+
+  @override
+  String get profileAccountSection => 'Account';
+
+  @override
+  String get profileFarmingSection => 'My farming';
+
+  @override
+  String get profilePreferencesSection => 'Preferences';
+
+  @override
+  String get profileChangePassword => 'Change password';
+
+  @override
+  String get profileDeleteAccount => 'Delete account';
+
+  @override
+  String get profileDeleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get profileDeleteAccountMessage =>
+      'This permanently deletes your account, posts, comments and farms. This cannot be undone.';
+
+  @override
+  String get profileCurrentPassword => 'Current password';
+
+  @override
+  String get profilePasswordChanged => 'Password changed';
+
+  @override
+  String get profileChangePasswordHint =>
+      'Use at least 6 characters that are hard to guess.';
+
+  @override
+  String profileMemberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String get profileSaveChanges => 'Save changes';
+
+  @override
+  String get profilePhotoSemantic => 'Profile photo';
 }

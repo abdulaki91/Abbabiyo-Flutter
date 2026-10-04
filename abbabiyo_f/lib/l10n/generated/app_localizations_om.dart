@@ -1344,4 +1344,72 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get settingsLogoutConfirm => 'AbbAbiyo keessaa ba\'uu?';
+
+  @override
+  String get profileTitle => 'Profaayilii';
+
+  @override
+  String get profileEdit => 'Profaayilii gulaali';
+
+  @override
+  String get profileChangePhoto => 'Suuraa jijjiiri';
+
+  @override
+  String get profilePhoneReadOnly =>
+      'Lakkoofsi bilbila keetii jijjiiramuu hin danda\'u.';
+
+  @override
+  String get profileSaved => 'Profaayiliin haaromfameera';
+
+  @override
+  String get profileStatFarms => 'Qonnaawwan';
+
+  @override
+  String get profileStatDiagnoses => 'Qorannoowwan';
+
+  @override
+  String get profileStatPosts => 'Maxxansaalee';
+
+  @override
+  String get profileAccountSection => 'Akkaawuntii';
+
+  @override
+  String get profileFarmingSection => 'Qonna koo';
+
+  @override
+  String get profilePreferencesSection => 'Filannoowwan';
+
+  @override
+  String get profileChangePassword => 'Jecha darbii jijjiiri';
+
+  @override
+  String get profileDeleteAccount => 'Akkaawuntii haqi';
+
+  @override
+  String get profileDeleteAccountTitle => 'Akkaawuntii kee haquu?';
+
+  @override
+  String get profileDeleteAccountMessage =>
+      'Kun akkaawuntii kee, maxxansaalee, yaadotaa fi qonnaawwan kee bara baraan haqa. Deebi\'uu hin danda\'u.';
+
+  @override
+  String get profileCurrentPassword => 'Jecha darbii ammaa';
+
+  @override
+  String get profilePasswordChanged => 'Jechi darbii jijjiirameera';
+
+  @override
+  String get profileChangePasswordHint =>
+      'Qubee yoo xiqqaate 6 kan tilmaamuun ulfaatu fayyadami.';
+
+  @override
+  String profileMemberSince(String date) {
+    return 'Miseensa $date irraa kaasee';
+  }
+
+  @override
+  String get profileSaveChanges => 'Jijjiirama olkaa\'i';
+
+  @override
+  String get profilePhotoSemantic => 'Suuraa profaayilii';
 }

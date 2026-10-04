@@ -1304,4 +1304,70 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get settingsLogoutConfirm => 'ከአባቢዮ ይውጡ?';
+
+  @override
+  String get profileTitle => 'መገለጫ';
+
+  @override
+  String get profileEdit => 'መገለጫ አርትዕ';
+
+  @override
+  String get profileChangePhoto => 'ፎቶ ቀይር';
+
+  @override
+  String get profilePhoneReadOnly => 'ስልክ ቁጥርዎ ሊቀየር አይችልም።';
+
+  @override
+  String get profileSaved => 'መገለጫው ተዘምኗል';
+
+  @override
+  String get profileStatFarms => 'እርሻዎች';
+
+  @override
+  String get profileStatDiagnoses => 'ምርመራዎች';
+
+  @override
+  String get profileStatPosts => 'ልጥፎች';
+
+  @override
+  String get profileAccountSection => 'መለያ';
+
+  @override
+  String get profileFarmingSection => 'የእኔ እርሻ';
+
+  @override
+  String get profilePreferencesSection => 'ምርጫዎች';
+
+  @override
+  String get profileChangePassword => 'የይለፍ ቃል ቀይር';
+
+  @override
+  String get profileDeleteAccount => 'መለያ ሰርዝ';
+
+  @override
+  String get profileDeleteAccountTitle => 'መለያዎን ይሰርዙ?';
+
+  @override
+  String get profileDeleteAccountMessage =>
+      'ይህ መለያዎን፣ ልጥፎችዎን፣ አስተያየቶችዎንና እርሻዎችዎን እስከመጨረሻው ይሰርዛል። ሊመለስ አይችልም።';
+
+  @override
+  String get profileCurrentPassword => 'የአሁኑ የይለፍ ቃል';
+
+  @override
+  String get profilePasswordChanged => 'የይለፍ ቃሉ ተቀይሯል';
+
+  @override
+  String get profileChangePasswordHint => 'ለመገመት አስቸጋሪ የሆኑ ቢያንስ 6 ቁምፊዎችን ይጠቀሙ።';
+
+  @override
+  String profileMemberSince(String date) {
+    return 'ከ$date ጀምሮ አባል';
+  }
+
+  @override
+  String get profileSaveChanges => 'ለውጦችን አስቀምጥ';
+
+  @override
+  String get profilePhotoSemantic => 'የመገለጫ ፎቶ';
 }
