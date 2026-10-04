@@ -83,9 +83,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             subtitle: l10n.authLoginSubtitle,
           ),
           if (exitReason == AuthExitReason.sessionExpired)
-            _Banner(message: l10n.errorUnauthorized, tone: InfoBannerTone.warning),
+            _Banner(
+              message: l10n.errorUnauthorized,
+              tone: InfoBannerTone.warning,
+            ),
           if (exitReason == AuthExitReason.accountDeleted)
-            _Banner(message: l10n.authAccountDeleted, tone: InfoBannerTone.info),
+            _Banner(
+              message: l10n.authAccountDeleted,
+              tone: InfoBannerTone.info,
+            ),
           if (isDemo)
             _Banner(
               message: l10n.authDemoHint(

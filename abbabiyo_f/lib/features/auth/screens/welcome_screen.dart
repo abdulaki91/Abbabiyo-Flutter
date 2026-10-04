@@ -63,7 +63,9 @@ class WelcomeScreen extends ConsumerWidget {
                       Text(
                         l10n.authWelcomeTitle,
                         textAlign: TextAlign.center,
-                        style: textTheme.headlineMedium?.copyWith(color: onPhoto),
+                        style: textTheme.headlineMedium?.copyWith(
+                          color: onPhoto,
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
@@ -122,7 +124,9 @@ class WelcomeScreen extends ConsumerWidget {
                       OutlinedButton(
                         style: OutlinedButton.styleFrom(
                           foregroundColor: onPhoto,
-                          side: BorderSide(color: onPhoto.withValues(alpha: 0.7)),
+                          side: BorderSide(
+                            color: onPhoto.withValues(alpha: 0.7),
+                          ),
                         ),
                         onPressed: () => _continue(ref, context.goLogin),
                         child: Text(l10n.authHaveAccount),

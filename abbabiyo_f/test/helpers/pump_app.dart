@@ -54,12 +54,17 @@ Future<void> pumpApp(
   AppLanguage language = AppLanguage.english,
   ThemeMode themeMode = ThemeMode.light,
   Map<String, Object>? storage,
+  KeyValueStore? keyValueStore,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
       overrides: [
-        ...baseOverrides(language: language, storage: storage),
+        ...baseOverrides(
+          language: language,
+          storage: storage,
+          keyValueStore: keyValueStore,
+        ),
         ...overrides,
       ],
       child: MaterialApp(
