@@ -14,6 +14,12 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>am</string>
+		<string>om</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>abbabiyo_f</string>
 	<key>CFBundlePackageType</key>
@@ -26,6 +32,15 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>AbbAbiyo uses the camera to photograph crops for disease detection and community posts.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>AbbAbiyo needs access to your photos to analyze crop images and attach pictures to posts.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

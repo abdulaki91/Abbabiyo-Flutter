@@ -1,0 +1,110 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+import path from "path";
+import { fileURLToPath } from "url";
+import fs from "fs";
+import routes from "./routes/index.js";
+import { errorHandler, notFound } from "./middleware/error.middleware.js";
+import logger from "./utils/logger.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+
+// Trust proxy (important for production behind reverse proxy)
+app.set("trust proxy", 1);
+
+// Security middleware
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        imgSrc: ["'self'", "data:", "https:"],
+      },
+    },
+  }),
+);
+
+// CORS configuration
+const corsOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim())
+  : "*";
+
+app.use(
+  cors({
+    origin: corsOrigins,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
+// Body parsing middleware
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true, limit: "10mb" }));
+
+// Logging middleware
+const isProduction = process.env.NODE_ENV === "production";
+
+if (isProduction) {
+  // Create logs directory if it doesn't exist
+  const logsDir = path.join(__dirname, "../logs");
+  if (!fs.existsSync(logsDir)) {
+    fs.mkdirSync(logsDir, { recursive: true });
+  }
+
+  // Create write stream for access logs
+  const accessLogStream = fs.createWriteStream(
+    path.join(logsDir, "access.log"),
+    { flags: "a" },
+  );
+
+  app.use(morgan("combined", { stream: accessLogStream }));
+} else {
+  app.use(morgan("dev"));
+}
+
+// Static files with caching
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "../uploads"), {
+    maxAge: isProduction ? "30d" : 0,
+    etag: true,
+    lastModified: true,
+  }),
+);
+
+// Serve delete account page
+app.use(express.static(path.join(__dirname, "../public")));
+
+// Delete account page route
+app.get("/delete-account", (req, res) => {
+  res.sendFile(path.join(__dirname, "../public/delete-account.html"));
+});
+
+// Health check
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Server is running",
+    environment: process.env.NODE_ENV || "development",
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+  });
+});
+
+// API routes
+app.use("/api", routes);
+
+// 404 handler
+app.use(notFound);
+
+// Error handler
+app.use(errorHandler);
+
+export default app;
