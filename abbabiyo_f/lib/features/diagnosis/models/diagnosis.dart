@@ -66,7 +66,12 @@ final class Prescription {
 }
 
 /// Known maize conditions of the classifier, for localized names.
-enum KnownCropCondition { healthy, commonRust, grayLeafSpot, northernLeafBlight }
+enum KnownCropCondition {
+  healthy,
+  commonRust,
+  grayLeafSpot,
+  northernLeafBlight,
+}
 
 /// Parses classifier labels such as `Corn___Common_Rust` or
 /// `Corn___Cercospora_leaf_spot Gray_leaf_spot`.

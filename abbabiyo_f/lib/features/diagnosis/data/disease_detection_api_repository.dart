@@ -6,7 +6,8 @@ import '../../../core/network/json.dart';
 import '../models/diagnosis.dart';
 import 'disease_detection_repository.dart';
 
-final class ApiDiseaseDetectionRepository implements DiseaseDetectionRepository {
+final class ApiDiseaseDetectionRepository
+    implements DiseaseDetectionRepository {
   ApiDiseaseDetectionRepository({
     required this._client,
     required this._dio,
