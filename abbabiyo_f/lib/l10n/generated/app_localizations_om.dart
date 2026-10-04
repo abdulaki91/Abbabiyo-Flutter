@@ -1412,4 +1412,155 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get profilePhotoSemantic => 'Suuraa profaayilii';
+
+  @override
+  String get notificationsTitle => 'Beeksisa';
+
+  @override
+  String get notificationsMarkAllRead =>
+      'Hunda akka dubbifameetti mallatteessi';
+
+  @override
+  String get notificationsClearAll => 'Hunda haqi';
+
+  @override
+  String get notificationsClearConfirm => 'Beeksisa hunda haquu?';
+
+  @override
+  String get notificationsEmptyTitle => 'Hunda ilaalteetta';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'Akeekkachiisni haala qilleensaa, bu\'aan qorannoo fi sochiin maxxansaalee kee irratti asitti mul\'atu.';
+
+  @override
+  String get notificationsEarlier => 'Kanaan dura';
+
+  @override
+  String get notificationsUnread => 'Kan hin dubbifamne';
+
+  @override
+  String get notificationsDeleted => 'Beeksisni haqameera';
+
+  @override
+  String get notificationsMoreOptions => 'Filannoowwan dabalataa';
+
+  @override
+  String get notificationsWelcomeTitle => 'Baga gara AbbAbiyo dhuftan!';
+
+  @override
+  String get notificationsWelcomeBody =>
+      'Akeekkachiisa haala qilleensaa argachuuf qonna kee dabali, ykn gorsa yaalaa argachuuf suuraa biqiltuu dhukkubsatee kaasi.';
+
+  @override
+  String get notificationsDiagnosisTitle => 'Bu\'aan qorannoo qophaa\'eera';
+
+  @override
+  String notificationsDiagnosisBody(
+    String disease,
+    String crop,
+    String percent,
+  ) {
+    return '$disease $crop irratti · amanamummaa $percent';
+  }
+
+  @override
+  String notificationsDiagnosisHealthyBody(String crop, String percent) {
+    return '${crop}n kee fayyaa fakkaata · amanamummaa $percent';
+  }
+
+  @override
+  String get notificationsCommunityTitle =>
+      'Maxxansa kee irratti sochii haaraa';
+
+  @override
+  String notificationsNewComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Yaada haaraa $count',
+      one: 'Yaada haaraa 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsNewLikes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Jaalala haaraa $count',
+      one: 'Jaalala haaraa 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeGreetingMorning(String name) {
+    return 'Akkam bulte, $name';
+  }
+
+  @override
+  String homeGreetingAfternoon(String name) {
+    return 'Akkam oolte, $name';
+  }
+
+  @override
+  String homeGreetingEvening(String name) {
+    return 'Galgala gaarii, $name';
+  }
+
+  @override
+  String get homeSubtitle => 'Kunoo waan qonna kee irratti ta\'aa jiru';
+
+  @override
+  String get homeQuickActions => 'Gochaalee saffisaa';
+
+  @override
+  String get homeActionDiagnose => 'Midhaan qoradhu';
+
+  @override
+  String get homeActionAskAi => 'AI gaafadhu';
+
+  @override
+  String get homeRecommendations => 'Gorsa qonnaa';
+
+  @override
+  String homeRecommendationsFor(String farm) {
+    return '$farm\'f';
+  }
+
+  @override
+  String get homeRecommendationsLoading =>
+      'Qonna keetiif gorsa qopheessaa jira. Sekondii muraasa fudhachuu danda\'a…';
+
+  @override
+  String get homeRecommendationsNoFarm =>
+      'Gorsa waqtii fi haala qilleensaa keetiin argachuuf qonna kee dabali.';
+
+  @override
+  String get homeRecommendationsEmpty =>
+      'Ammaaf gorsi hin jiru. Booda haaromsuuf gadi harkisi.';
+
+  @override
+  String get homeAiGenerated => 'AI\'n qophaa\'e';
+
+  @override
+  String get homeRecentActivity => 'Sochii dhiyoo';
+
+  @override
+  String get homeRecentEmptyTitle => 'Hanga ammaatti sochiin hin jiru';
+
+  @override
+  String get homeRecentEmptyMessage =>
+      'Qorannoon, gaaffiin fi maxxansaaleen kee asitti mul\'atu.';
+
+  @override
+  String get homeActivityDiagnosis => 'Qorannoo midhaanii';
+
+  @override
+  String get homeActivityChat => 'Haasaa AI';
+
+  @override
+  String get homeActivityPost => 'Maxxansa kee';
 }

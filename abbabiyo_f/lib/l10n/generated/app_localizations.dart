@@ -2463,6 +2463,232 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile photo'**
   String get profilePhotoSemantic;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get notificationsClearAll;
+
+  /// No description provided for @notificationsClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all notifications?'**
+  String get notificationsClearConfirm;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather alerts, diagnosis results and activity on your posts will appear here.'**
+  String get notificationsEmptyMessage;
+
+  /// No description provided for @notificationsEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notificationsEarlier;
+
+  /// No description provided for @notificationsUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsUnread;
+
+  /// No description provided for @notificationsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification deleted'**
+  String get notificationsDeleted;
+
+  /// No description provided for @notificationsMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get notificationsMoreOptions;
+
+  /// No description provided for @notificationsWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to AbbAbiyo!'**
+  String get notificationsWelcomeTitle;
+
+  /// No description provided for @notificationsWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your farm to get weather alerts, or photograph a sick plant to get treatment advice.'**
+  String get notificationsWelcomeBody;
+
+  /// No description provided for @notificationsDiagnosisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis ready'**
+  String get notificationsDiagnosisTitle;
+
+  /// No description provided for @notificationsDiagnosisBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{disease} on {crop} · {percent} confidence'**
+  String notificationsDiagnosisBody(
+    String disease,
+    String crop,
+    String percent,
+  );
+
+  /// No description provided for @notificationsDiagnosisHealthyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {crop} looks healthy · {percent} confidence'**
+  String notificationsDiagnosisHealthyBody(String crop, String percent);
+
+  /// No description provided for @notificationsCommunityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New activity on your post'**
+  String get notificationsCommunityTitle;
+
+  /// No description provided for @notificationsNewComments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new comment} other{{count} new comments}}'**
+  String notificationsNewComments(int count);
+
+  /// No description provided for @notificationsNewLikes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new like} other{{count} new likes}}'**
+  String notificationsNewLikes(int count);
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String homeGreetingMorning(String name);
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String homeGreetingAfternoon(String name);
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String homeGreetingEvening(String name);
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s what\'s happening on your farm'**
+  String get homeSubtitle;
+
+  /// No description provided for @homeQuickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get homeQuickActions;
+
+  /// No description provided for @homeActionDiagnose.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnose crop'**
+  String get homeActionDiagnose;
+
+  /// No description provided for @homeActionAskAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AI'**
+  String get homeActionAskAi;
+
+  /// No description provided for @homeRecommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'Farming recommendations'**
+  String get homeRecommendations;
+
+  /// No description provided for @homeRecommendationsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {farm}'**
+  String homeRecommendationsFor(String farm);
+
+  /// No description provided for @homeRecommendationsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing advice for your farm. This can take a few seconds…'**
+  String get homeRecommendationsLoading;
+
+  /// No description provided for @homeRecommendationsNoFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your farm to get advice based on your season and weather.'**
+  String get homeRecommendationsNoFarm;
+
+  /// No description provided for @homeRecommendationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recommendations right now. Pull down to refresh later.'**
+  String get homeRecommendationsEmpty;
+
+  /// No description provided for @homeAiGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-generated'**
+  String get homeAiGenerated;
+
+  /// No description provided for @homeRecentActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get homeRecentActivity;
+
+  /// No description provided for @homeRecentEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet'**
+  String get homeRecentEmptyTitle;
+
+  /// No description provided for @homeRecentEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your diagnoses, questions and posts will show up here.'**
+  String get homeRecentEmptyMessage;
+
+  /// No description provided for @homeActivityDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop diagnosis'**
+  String get homeActivityDiagnosis;
+
+  /// No description provided for @homeActivityChat.
+  ///
+  /// In en, this message translates to:
+  /// **'AI chat'**
+  String get homeActivityChat;
+
+  /// No description provided for @homeActivityPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your post'**
+  String get homeActivityPost;
 }
 
 class _AppLocalizationsDelegate

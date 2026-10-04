@@ -712,5 +712,107 @@
     }
   },
   "profileSaveChanges": "Save changes",
-  "profilePhotoSemantic": "Profile photo"
+  "profilePhotoSemantic": "Profile photo",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAllRead": "Mark all as read",
+  "notificationsClearAll": "Clear all",
+  "notificationsClearConfirm": "Delete all notifications?",
+  "notificationsEmptyTitle": "You're all caught up",
+  "notificationsEmptyMessage": "Weather alerts, diagnosis results and activity on your posts will appear here.",
+  "notificationsEarlier": "Earlier",
+  "notificationsUnread": "Unread",
+  "notificationsDeleted": "Notification deleted",
+  "notificationsMoreOptions": "More options",
+  "notificationsWelcomeTitle": "Welcome to AbbAbiyo!",
+  "notificationsWelcomeBody": "Add your farm to get weather alerts, or photograph a sick plant to get treatment advice.",
+  "notificationsDiagnosisTitle": "Diagnosis ready",
+  "notificationsDiagnosisBody": "{disease} on {crop} · {percent} confidence",
+  "@notificationsDiagnosisBody": {
+    "placeholders": {
+      "disease": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsDiagnosisHealthyBody": "Your {crop} looks healthy · {percent} confidence",
+  "@notificationsDiagnosisHealthyBody": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsCommunityTitle": "New activity on your post",
+  "notificationsNewComments": "{count, plural, =1{1 new comment} other{{count} new comments}}",
+  "@notificationsNewComments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsNewLikes": "{count, plural, =1{1 new like} other{{count} new likes}}",
+  "@notificationsNewLikes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreetingMorning": "Good morning, {name}",
+  "@homeGreetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingAfternoon": "Good afternoon, {name}",
+  "@homeGreetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingEvening": "Good evening, {name}",
+  "@homeGreetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSubtitle": "Here's what's happening on your farm",
+  "homeQuickActions": "Quick actions",
+  "homeActionDiagnose": "Diagnose crop",
+  "homeActionAskAi": "Ask AI",
+  "homeRecommendations": "Farming recommendations",
+  "homeRecommendationsFor": "For {farm}",
+  "@homeRecommendationsFor": {
+    "placeholders": {
+      "farm": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRecommendationsLoading": "Preparing advice for your farm. This can take a few seconds…",
+  "homeRecommendationsNoFarm": "Add your farm to get advice based on your season and weather.",
+  "homeRecommendationsEmpty": "No recommendations right now. Pull down to refresh later.",
+  "homeAiGenerated": "AI-generated",
+  "homeRecentActivity": "Recent activity",
+  "homeRecentEmptyTitle": "No activity yet",
+  "homeRecentEmptyMessage": "Your diagnoses, questions and posts will show up here.",
+  "homeActivityDiagnosis": "Crop diagnosis",
+  "homeActivityChat": "AI chat",
+  "homeActivityPost": "Your post"
 }

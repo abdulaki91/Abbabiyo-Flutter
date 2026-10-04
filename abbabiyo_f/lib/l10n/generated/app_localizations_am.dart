@@ -1370,4 +1370,152 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get profilePhotoSemantic => 'የመገለጫ ፎቶ';
+
+  @override
+  String get notificationsTitle => 'ማሳወቂያዎች';
+
+  @override
+  String get notificationsMarkAllRead => 'ሁሉንም እንደተነበበ ምልክት አድርግ';
+
+  @override
+  String get notificationsClearAll => 'ሁሉንም አጽዳ';
+
+  @override
+  String get notificationsClearConfirm => 'ሁሉንም ማሳወቂያዎች ይሰርዙ?';
+
+  @override
+  String get notificationsEmptyTitle => 'ሁሉንም አይተዋል';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'የአየር ሁኔታ ማስጠንቀቂያዎች፣ የምርመራ ውጤቶችና በልጥፎችዎ ላይ ያሉ እንቅስቃሴዎች እዚህ ይታያሉ።';
+
+  @override
+  String get notificationsEarlier => 'ቀደም ሲል';
+
+  @override
+  String get notificationsUnread => 'ያልተነበበ';
+
+  @override
+  String get notificationsDeleted => 'ማሳወቂያው ተሰርዟል';
+
+  @override
+  String get notificationsMoreOptions => 'ተጨማሪ አማራጮች';
+
+  @override
+  String get notificationsWelcomeTitle => 'እንኳን ወደ አባቢዮ በደህና መጡ!';
+
+  @override
+  String get notificationsWelcomeBody =>
+      'የአየር ሁኔታ ማስጠንቀቂያ ለማግኘት እርሻዎን ያክሉ፣ ወይም የሕክምና ምክር ለማግኘት የታመመ ተክል ፎቶ ያንሱ።';
+
+  @override
+  String get notificationsDiagnosisTitle => 'የምርመራ ውጤት ዝግጁ ነው';
+
+  @override
+  String notificationsDiagnosisBody(
+    String disease,
+    String crop,
+    String percent,
+  ) {
+    return '$disease በ$crop ላይ · $percent እርግጠኝነት';
+  }
+
+  @override
+  String notificationsDiagnosisHealthyBody(String crop, String percent) {
+    return '$cropዎ ጤናማ ይመስላል · $percent እርግጠኝነት';
+  }
+
+  @override
+  String get notificationsCommunityTitle => 'በልጥፍዎ ላይ አዲስ እንቅስቃሴ';
+
+  @override
+  String notificationsNewComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count አዲስ አስተያየቶች',
+      one: '1 አዲስ አስተያየት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsNewLikes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count አዲስ መውደዶች',
+      one: '1 አዲስ መውደድ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeGreetingMorning(String name) {
+    return 'እንደምን አደሩ፣ $name';
+  }
+
+  @override
+  String homeGreetingAfternoon(String name) {
+    return 'እንደምን ዋሉ፣ $name';
+  }
+
+  @override
+  String homeGreetingEvening(String name) {
+    return 'እንደምን አመሹ፣ $name';
+  }
+
+  @override
+  String get homeSubtitle => 'በእርሻዎ ላይ እየሆነ ያለው ይኸውና';
+
+  @override
+  String get homeQuickActions => 'ፈጣን ተግባራት';
+
+  @override
+  String get homeActionDiagnose => 'ሰብል መርምር';
+
+  @override
+  String get homeActionAskAi => 'AIን ጠይቅ';
+
+  @override
+  String get homeRecommendations => 'የእርሻ ምክሮች';
+
+  @override
+  String homeRecommendationsFor(String farm) {
+    return 'ለ$farm';
+  }
+
+  @override
+  String get homeRecommendationsLoading =>
+      'ለእርሻዎ ምክር በማዘጋጀት ላይ። ጥቂት ሰከንዶች ሊወስድ ይችላል…';
+
+  @override
+  String get homeRecommendationsNoFarm =>
+      'በወቅትዎና በአየር ሁኔታዎ ላይ የተመሰረተ ምክር ለማግኘት እርሻዎን ያክሉ።';
+
+  @override
+  String get homeRecommendationsEmpty =>
+      'በአሁኑ ጊዜ ምክር የለም። ቆየት ብለው ለማደስ ወደ ታች ይጎትቱ።';
+
+  @override
+  String get homeAiGenerated => 'በAI የተዘጋጀ';
+
+  @override
+  String get homeRecentActivity => 'የቅርብ ጊዜ እንቅስቃሴ';
+
+  @override
+  String get homeRecentEmptyTitle => 'እስካሁን እንቅስቃሴ የለም';
+
+  @override
+  String get homeRecentEmptyMessage => 'ምርመራዎችዎ፣ ጥያቄዎችዎና ልጥፎችዎ እዚህ ይታያሉ።';
+
+  @override
+  String get homeActivityDiagnosis => 'የሰብል ምርመራ';
+
+  @override
+  String get homeActivityChat => 'AI ውይይት';
+
+  @override
+  String get homeActivityPost => 'የእርስዎ ልጥፍ';
 }

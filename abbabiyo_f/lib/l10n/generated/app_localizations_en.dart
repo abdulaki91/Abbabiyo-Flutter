@@ -1397,4 +1397,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilePhotoSemantic => 'Profile photo';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all as read';
+
+  @override
+  String get notificationsClearAll => 'Clear all';
+
+  @override
+  String get notificationsClearConfirm => 'Delete all notifications?';
+
+  @override
+  String get notificationsEmptyTitle => 'You\'re all caught up';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'Weather alerts, diagnosis results and activity on your posts will appear here.';
+
+  @override
+  String get notificationsEarlier => 'Earlier';
+
+  @override
+  String get notificationsUnread => 'Unread';
+
+  @override
+  String get notificationsDeleted => 'Notification deleted';
+
+  @override
+  String get notificationsMoreOptions => 'More options';
+
+  @override
+  String get notificationsWelcomeTitle => 'Welcome to AbbAbiyo!';
+
+  @override
+  String get notificationsWelcomeBody =>
+      'Add your farm to get weather alerts, or photograph a sick plant to get treatment advice.';
+
+  @override
+  String get notificationsDiagnosisTitle => 'Diagnosis ready';
+
+  @override
+  String notificationsDiagnosisBody(
+    String disease,
+    String crop,
+    String percent,
+  ) {
+    return '$disease on $crop · $percent confidence';
+  }
+
+  @override
+  String notificationsDiagnosisHealthyBody(String crop, String percent) {
+    return 'Your $crop looks healthy · $percent confidence';
+  }
+
+  @override
+  String get notificationsCommunityTitle => 'New activity on your post';
+
+  @override
+  String notificationsNewComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new comments',
+      one: '1 new comment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsNewLikes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new likes',
+      one: '1 new like',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeGreetingMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String homeGreetingAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String homeGreetingEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get homeSubtitle => 'Here\'s what\'s happening on your farm';
+
+  @override
+  String get homeQuickActions => 'Quick actions';
+
+  @override
+  String get homeActionDiagnose => 'Diagnose crop';
+
+  @override
+  String get homeActionAskAi => 'Ask AI';
+
+  @override
+  String get homeRecommendations => 'Farming recommendations';
+
+  @override
+  String homeRecommendationsFor(String farm) {
+    return 'For $farm';
+  }
+
+  @override
+  String get homeRecommendationsLoading =>
+      'Preparing advice for your farm. This can take a few seconds…';
+
+  @override
+  String get homeRecommendationsNoFarm =>
+      'Add your farm to get advice based on your season and weather.';
+
+  @override
+  String get homeRecommendationsEmpty =>
+      'No recommendations right now. Pull down to refresh later.';
+
+  @override
+  String get homeAiGenerated => 'AI-generated';
+
+  @override
+  String get homeRecentActivity => 'Recent activity';
+
+  @override
+  String get homeRecentEmptyTitle => 'No activity yet';
+
+  @override
+  String get homeRecentEmptyMessage =>
+      'Your diagnoses, questions and posts will show up here.';
+
+  @override
+  String get homeActivityDiagnosis => 'Crop diagnosis';
+
+  @override
+  String get homeActivityChat => 'AI chat';
+
+  @override
+  String get homeActivityPost => 'Your post';
 }
