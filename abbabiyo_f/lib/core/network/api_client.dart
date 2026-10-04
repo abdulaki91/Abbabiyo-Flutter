@@ -17,9 +17,7 @@ import 'json.dart';
 /// * Emits on [unauthorizedEvents] when an authenticated call gets a 401,
 ///   which the auth controller turns into "session expired".
 final class ApiClient {
-  ApiClient({required Dio dio, required TokenHolder tokens})
-    : _dio = dio,
-      _tokens = tokens;
+  ApiClient({required this._dio, required this._tokens});
 
   final Dio _dio;
   final TokenHolder _tokens;
@@ -158,7 +156,8 @@ ApiException mapDioException(DioException error) {
   final code = switch (error.type) {
     DioExceptionType.connectionTimeout ||
     DioExceptionType.sendTimeout ||
-    DioExceptionType.receiveTimeout => ApiErrorCode.timeout,
+    DioExceptionType.receiveTimeout ||
+    DioExceptionType.transformTimeout => ApiErrorCode.timeout,
     DioExceptionType.cancel => ApiErrorCode.cancelled,
     DioExceptionType.connectionError => ApiErrorCode.network,
     DioExceptionType.badCertificate => ApiErrorCode.network,
