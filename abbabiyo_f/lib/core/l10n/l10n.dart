@@ -2,7 +2,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 
-export '../../l10n/generated/app_localizations.dart' show AppLocalizations;
+export '../../l10n/generated/app_localizations.dart'
+    show AppLocalizations, lookupAppLocalizations;
 
 /// Languages supported by AbbAbiyo, in the order shown to users.
 enum AppLanguage {
