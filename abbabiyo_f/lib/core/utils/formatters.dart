@@ -22,7 +22,8 @@ final class AppFormatters {
   final AppLocalizations _l10n;
 
   /// Locale for `intl` (falls back to English for Oromo).
-  String get _intlLocale => language == AppLanguage.oromo ? 'en' : language.code;
+  String get _intlLocale =>
+      language == AppLanguage.oromo ? 'en' : language.code;
 
   /// e.g. "Meskerem 24, 2019" / "Oct 4, 2026".
   String date(DateTime value) {

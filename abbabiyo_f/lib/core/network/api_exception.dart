@@ -32,12 +32,7 @@ enum ApiErrorCode {
 
 /// The single exception type thrown by repositories.
 final class ApiException implements Exception {
-  const ApiException(
-    this.code, {
-    this.message,
-    this.statusCode,
-    this.cause,
-  });
+  const ApiException(this.code, {this.message, this.statusCode, this.cause});
 
   /// Thrown by API implementations of features the backend does not support.
   const ApiException.featureUnavailable([String? message])

@@ -34,7 +34,10 @@ abstract final class EthiopianLocations {
     LocationOption('Oromia'),
     LocationOption('Sidama'),
     LocationOption('Somali'),
-    LocationOption('SNNPR', 'Southern Nations, Nationalities, and Peoples\' Region'),
+    LocationOption(
+      'SNNPR',
+      'Southern Nations, Nationalities, and Peoples\' Region',
+    ),
     LocationOption('South West', 'South West Ethiopia Peoples\' Region'),
     LocationOption('Tigray'),
   ];
@@ -80,19 +83,14 @@ abstract final class EthiopianLocations {
       LocationOption('Metekel'),
       LocationOption('Mao-Komo'),
     ],
-    'Dire Dawa': [
-      LocationOption('Dire Dawa City'),
-      LocationOption('Gurgura'),
-    ],
+    'Dire Dawa': [LocationOption('Dire Dawa City'), LocationOption('Gurgura')],
     'Gambela': [
       LocationOption('Anuak'),
       LocationOption('Majang'),
       LocationOption('Nuer'),
       LocationOption('Mezhenger'),
     ],
-    'Harari': [
-      LocationOption('Harari'),
-    ],
+    'Harari': [LocationOption('Harari')],
     'Sidama': [
       LocationOption('Aleta Chuko'),
       LocationOption('Aleta Wondo'),
@@ -445,39 +443,17 @@ abstract final class EthiopianLocations {
       LocationOption('Shala'),
       LocationOption('Shashamane Town'),
     ],
-    'Addis Ketema': [
-      LocationOption('Addis Ketema'),
-    ],
-    'Akaky Kaliti': [
-      LocationOption('Akaky Kaliti'),
-    ],
-    'Arada': [
-      LocationOption('Arada'),
-    ],
-    'Bole': [
-      LocationOption('Bole'),
-    ],
-    'Gullele': [
-      LocationOption('Gullele'),
-    ],
-    'Kirkos': [
-      LocationOption('Kirkos'),
-    ],
-    'Kolfe Keranio': [
-      LocationOption('Kolfe Keranio'),
-    ],
-    'Lideta': [
-      LocationOption('Lideta'),
-    ],
-    'Nifas Silk-Lafto': [
-      LocationOption('Nifas Silk-Lafto'),
-    ],
-    'Yeka': [
-      LocationOption('Yeka'),
-    ],
-    'Lemi Kura': [
-      LocationOption('Lemi Kura'),
-    ],
+    'Addis Ketema': [LocationOption('Addis Ketema')],
+    'Akaky Kaliti': [LocationOption('Akaky Kaliti')],
+    'Arada': [LocationOption('Arada')],
+    'Bole': [LocationOption('Bole')],
+    'Gullele': [LocationOption('Gullele')],
+    'Kirkos': [LocationOption('Kirkos')],
+    'Kolfe Keranio': [LocationOption('Kolfe Keranio')],
+    'Lideta': [LocationOption('Lideta')],
+    'Nifas Silk-Lafto': [LocationOption('Nifas Silk-Lafto')],
+    'Yeka': [LocationOption('Yeka')],
+    'Lemi Kura': [LocationOption('Lemi Kura')],
     'Zone 1': [
       LocationOption('Awash Fentale'),
       LocationOption('Dulecha'),
@@ -662,9 +638,7 @@ abstract final class EthiopianLocations {
       LocationOption('Saesi Tsaedaemba'),
       LocationOption('Wukro'),
     ],
-    'Mekelle': [
-      LocationOption('Mekelle City'),
-    ],
+    'Mekelle': [LocationOption('Mekelle City')],
     'North Western Tigray': [
       LocationOption('Kafta Humera'),
       LocationOption('Laelay Adiyabo'),
@@ -719,20 +693,14 @@ abstract final class EthiopianLocations {
       LocationOption('Pawe'),
       LocationOption('Wenbera'),
     ],
-    'Mao-Komo': [
-      LocationOption('Mao-Komo'),
-      LocationOption('Tongo'),
-    ],
+    'Mao-Komo': [LocationOption('Mao-Komo'), LocationOption('Tongo')],
     'Anuak': [
       LocationOption('Abobo'),
       LocationOption('Gambela Zuria'),
       LocationOption('Gog'),
       LocationOption('Jor'),
     ],
-    'Majang': [
-      LocationOption('Godere'),
-      LocationOption('Mengesh'),
-    ],
+    'Majang': [LocationOption('Godere'), LocationOption('Mengesh')],
     'Nuer': [
       LocationOption('Akobo'),
       LocationOption('Jikawo'),
@@ -740,18 +708,10 @@ abstract final class EthiopianLocations {
       LocationOption('Makuey'),
       LocationOption('Wentawo'),
     ],
-    'Mezhenger': [
-      LocationOption('Mezhenger'),
-    ],
-    'Harari': [
-      LocationOption('Harar City'),
-    ],
-    'Dire Dawa City': [
-      LocationOption('Dire Dawa'),
-    ],
-    'Gurgura': [
-      LocationOption('Gurgura'),
-    ],
+    'Mezhenger': [LocationOption('Mezhenger')],
+    'Harari': [LocationOption('Harar City')],
+    'Dire Dawa City': [LocationOption('Dire Dawa')],
+    'Gurgura': [LocationOption('Gurgura')],
     'Afder': [
       LocationOption('Afder'),
       LocationOption('Bare'),
@@ -812,21 +772,15 @@ abstract final class EthiopianLocations {
       LocationOption('Shinile'),
       LocationOption('Erer'),
     ],
-    'Alaba': [
-      LocationOption('Alaba'),
-    ],
-    'Basketo': [
-      LocationOption('Basketo'),
-    ],
+    'Alaba': [LocationOption('Alaba')],
+    'Basketo': [LocationOption('Basketo')],
     'Bench Maji': [
       LocationOption('Bench'),
       LocationOption('Maji'),
       LocationOption('Sheko'),
       LocationOption('Surma'),
     ],
-    'Burji': [
-      LocationOption('Burji'),
-    ],
+    'Burji': [LocationOption('Burji')],
     'Dawro': [
       LocationOption('Gena Bosa'),
       LocationOption('Isara Tocha'),
@@ -890,12 +844,8 @@ abstract final class EthiopianLocations {
       LocationOption('Kedida Gamela'),
       LocationOption('Tembaro'),
     ],
-    'Konso': [
-      LocationOption('Konso'),
-    ],
-    'Konta': [
-      LocationOption('Konta'),
-    ],
+    'Konso': [LocationOption('Konso')],
+    'Konta': [LocationOption('Konta')],
     'Silt\'e': [
       LocationOption('Dalocha'),
       LocationOption('Lanfuro'),
@@ -925,9 +875,7 @@ abstract final class EthiopianLocations {
       LocationOption('Offa'),
       LocationOption('Sodo Zuria'),
     ],
-    'Yem': [
-      LocationOption('Yem'),
-    ],
+    'Yem': [LocationOption('Yem')],
     'Keffa': [
       LocationOption('Bita'),
       LocationOption('Chena'),
@@ -959,57 +907,23 @@ abstract final class EthiopianLocations {
       LocationOption('Konta'),
       LocationOption('Semen Bench'),
     ],
-    'Aleta Chuko': [
-      LocationOption('Aleta Chuko'),
-    ],
-    'Aleta Wondo': [
-      LocationOption('Aleta Wondo'),
-    ],
-    'Arbegona': [
-      LocationOption('Arbegona'),
-    ],
-    'Aroresa': [
-      LocationOption('Aroresa'),
-    ],
-    'Bensa': [
-      LocationOption('Bensa'),
-    ],
-    'Bona Zuria': [
-      LocationOption('Bona Zuria'),
-    ],
-    'Bursa': [
-      LocationOption('Bursa'),
-    ],
-    'Chere': [
-      LocationOption('Chere'),
-    ],
-    'Dale': [
-      LocationOption('Dale'),
-    ],
-    'Dara': [
-      LocationOption('Dara'),
-    ],
-    'Gorche': [
-      LocationOption('Gorche'),
-    ],
-    'Hawassa Zuria': [
-      LocationOption('Hawassa Zuria'),
-    ],
-    'Hula': [
-      LocationOption('Hula'),
-    ],
-    'Loko Abaya': [
-      LocationOption('Loko Abaya'),
-    ],
-    'Malga': [
-      LocationOption('Malga'),
-    ],
-    'Shebedino': [
-      LocationOption('Shebedino'),
-    ],
-    'Wensho': [
-      LocationOption('Wensho'),
-    ],
+    'Aleta Chuko': [LocationOption('Aleta Chuko')],
+    'Aleta Wondo': [LocationOption('Aleta Wondo')],
+    'Arbegona': [LocationOption('Arbegona')],
+    'Aroresa': [LocationOption('Aroresa')],
+    'Bensa': [LocationOption('Bensa')],
+    'Bona Zuria': [LocationOption('Bona Zuria')],
+    'Bursa': [LocationOption('Bursa')],
+    'Chere': [LocationOption('Chere')],
+    'Dale': [LocationOption('Dale')],
+    'Dara': [LocationOption('Dara')],
+    'Gorche': [LocationOption('Gorche')],
+    'Hawassa Zuria': [LocationOption('Hawassa Zuria')],
+    'Hula': [LocationOption('Hula')],
+    'Loko Abaya': [LocationOption('Loko Abaya')],
+    'Malga': [LocationOption('Malga')],
+    'Shebedino': [LocationOption('Shebedino')],
+    'Wensho': [LocationOption('Wensho')],
     'South West Shewa': [
       LocationOption('Amaya'),
       LocationOption('Becho'),

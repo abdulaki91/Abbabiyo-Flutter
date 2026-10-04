@@ -1,0 +1,11 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/widgets/feature_placeholder.dart';
+
+/// PLACEHOLDER: replaced by the auth feature implementation.
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => const FeaturePlaceholder();
+}

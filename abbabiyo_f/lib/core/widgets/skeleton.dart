@@ -42,10 +42,7 @@ class _SkeletonScopeState extends State<SkeletonScope>
     return Semantics(
       label: context.l10n.commonLoading,
       child: ExcludeSemantics(
-        child: _ShimmerProgress(
-          animation: _controller,
-          child: widget.child,
-        ),
+        child: _ShimmerProgress(animation: _controller, child: widget.child),
       ),
     );
   }

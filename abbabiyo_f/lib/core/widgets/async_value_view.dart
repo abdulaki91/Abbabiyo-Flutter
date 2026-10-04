@@ -44,11 +44,7 @@ class AsyncValueView<T> extends StatelessWidget {
           ? empty!
           : data(current);
     } else if (value.hasError) {
-      child = ErrorView(
-        error: value.error,
-        onRetry: onRetry,
-        compact: compact,
-      );
+      child = ErrorView(error: value.error, onRetry: onRetry, compact: compact);
     } else {
       child = loading ?? const SkeletonList();
     }

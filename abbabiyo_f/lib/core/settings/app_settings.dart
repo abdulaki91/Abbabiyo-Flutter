@@ -135,7 +135,11 @@ final class AppSettingsNotifier extends Notifier<AppSettings> {
     return AppLanguage.english;
   }
 
-  static T _enumByName<T extends Enum>(List<T> values, String? name, T fallback) {
+  static T _enumByName<T extends Enum>(
+    List<T> values,
+    String? name,
+    T fallback,
+  ) {
     for (final value in values) {
       if (value.name == name) return value;
     }

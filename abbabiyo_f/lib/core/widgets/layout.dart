@@ -135,11 +135,7 @@ class AppCard extends StatelessWidget {
       ),
     );
     if (semanticLabel == null) return card;
-    return Semantics(
-      button: onTap != null,
-      label: semanticLabel,
-      child: card,
-    );
+    return Semantics(button: onTap != null, label: semanticLabel, child: card);
   }
 }
 
@@ -182,9 +178,7 @@ class StatusChip extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: context.textTheme.labelMedium?.copyWith(
-                color: foreground,
-              ),
+              style: context.textTheme.labelMedium?.copyWith(color: foreground),
             ),
           ),
         ],

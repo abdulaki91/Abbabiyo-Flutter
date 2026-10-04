@@ -24,11 +24,8 @@ Future<T?> showSearchablePicker<T>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (_) => _PickerSheet<T>(
-      title: title,
-      options: options,
-      selected: selected,
-    ),
+    builder: (_) =>
+        _PickerSheet<T>(title: title, options: options, selected: selected),
   );
 }
 
@@ -147,7 +144,11 @@ class PickerField extends StatelessWidget {
             prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
             suffixIcon: const Icon(Icons.expand_more_rounded),
           ),
-          child: Text(value ?? '', maxLines: 1, overflow: TextOverflow.ellipsis),
+          child: Text(
+            value ?? '',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ),
     );

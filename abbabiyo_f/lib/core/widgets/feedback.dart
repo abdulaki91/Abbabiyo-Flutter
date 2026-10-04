@@ -46,8 +46,11 @@ void showAppSnackBar(
 }
 
 /// Shows a localized error snack bar for any repository error.
-void showErrorSnackBar(BuildContext context, Object? error) =>
-    showAppSnackBar(context, context.errorMessage(error), type: SnackType.error);
+void showErrorSnackBar(BuildContext context, Object? error) => showAppSnackBar(
+  context,
+  context.errorMessage(error),
+  type: SnackType.error,
+);
 
 /// Confirmation dialog. Returns true when the user confirms.
 Future<bool> showConfirmDialog(

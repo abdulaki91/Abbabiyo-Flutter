@@ -54,7 +54,11 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final onTap = isLoading ? null : onPressed;
-    final child = _ButtonContent(label: label, icon: icon, isLoading: isLoading);
+    final child = _ButtonContent(
+      label: label,
+      icon: icon,
+      isLoading: isLoading,
+    );
     final button = switch (variant) {
       AppButtonVariant.filled => FilledButton(onPressed: onTap, child: child),
       AppButtonVariant.tonal => FilledButton.tonal(
@@ -73,7 +77,9 @@ class AppButton extends StatelessWidget {
       liveRegion: isLoading,
       child: button,
     );
-    return expand ? SizedBox(width: double.infinity, child: semantic) : semantic;
+    return expand
+        ? SizedBox(width: double.infinity, child: semantic)
+        : semantic;
   }
 }
 

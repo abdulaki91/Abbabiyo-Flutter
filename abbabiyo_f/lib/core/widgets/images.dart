@@ -45,7 +45,10 @@ class AppNetworkImage extends StatelessWidget {
           ? child
           : Stack(
               fit: StackFit.expand,
-              children: [_Placeholder(icon: placeholderIcon), child],
+              children: [
+                _Placeholder(icon: placeholderIcon),
+                child,
+              ],
             ),
       errorBuilder: (_, _, _) =>
           _Placeholder(icon: Icons.broken_image_outlined),

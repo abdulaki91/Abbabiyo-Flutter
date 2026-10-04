@@ -7,7 +7,12 @@ import '../utils/extensions.dart';
 /// bullet (`-`, `*`, `•`) and numbered (`1.`) lists, **bold**, *italic* and
 /// `code`. Everything else is shown as plain text. Selectable for copying.
 class SimpleMarkdown extends StatelessWidget {
-  const SimpleMarkdown(this.text, {super.key, this.style, this.selectable = true});
+  const SimpleMarkdown(
+    this.text, {
+    super.key,
+    this.style,
+    this.selectable = true,
+  });
 
   final String text;
   final TextStyle? style;
@@ -105,9 +110,7 @@ class _Block extends StatelessWidget {
         ? base.copyWith(fontWeight: FontWeight.w700)
         : base;
     final span = TextSpan(style: style, children: _inline(block.text, style));
-    final textWidget = selectable
-        ? SelectableText.rich(span)
-        : Text.rich(span);
+    final textWidget = selectable ? SelectableText.rich(span) : Text.rich(span);
     final marker = switch (block.kind) {
       MarkdownBlockKind.bullet => '•',
       MarkdownBlockKind.numbered => block.marker,
@@ -119,7 +122,10 @@ class _Block extends StatelessWidget {
       children: [
         SizedBox(
           width: 24,
-          child: Text(marker, style: style.copyWith(fontWeight: FontWeight.w700)),
+          child: Text(
+            marker,
+            style: style.copyWith(fontWeight: FontWeight.w700),
+          ),
         ),
         Expanded(child: textWidget),
       ],
