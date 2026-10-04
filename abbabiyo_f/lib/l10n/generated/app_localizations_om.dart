@@ -1104,4 +1104,244 @@ class AppLocalizationsOm extends AppLocalizations {
   String communityPhotoSemantic(String name) {
     return 'Suuraa $name\'n qoodame';
   }
+
+  @override
+  String get authWelcomeTitle => 'Qonni ogummaa asii jalqaba';
+
+  @override
+  String get authWelcomeSubtitle =>
+      'Gorsa AI qonnaan bultoota Itoophiyaaf, afaan keetiin.';
+
+  @override
+  String get authBenefitDiagnose =>
+      'Dhukkuba midhaanii suuraa irraa adda baasi';
+
+  @override
+  String get authBenefitAssistant =>
+      'Gargaaraa qonnaa AI waan kamiyyuu gaafadhu';
+
+  @override
+  String get authBenefitWeather => 'Haala qilleensaa naannoo fi gorsa qonnaa';
+
+  @override
+  String get authChooseLanguage => 'Afaan kee filadhu';
+
+  @override
+  String get authCreateAccount => 'Akkaawuntii uumi';
+
+  @override
+  String get authHaveAccount => 'Akkaawuntii qaba';
+
+  @override
+  String get authLoginTitle => 'Baga nagaan deebitan';
+
+  @override
+  String get authLoginSubtitle => 'Lakkoofsa bilbila keetiin seeni';
+
+  @override
+  String get authPhoneLabel => 'Lakkoofsa bilbilaa';
+
+  @override
+  String get authPasswordLabel => 'Jecha darbii';
+
+  @override
+  String get authShowPassword => 'Jecha darbii agarsiisi';
+
+  @override
+  String get authHidePassword => 'Jecha darbii dhoksi';
+
+  @override
+  String get authForgotPassword => 'Jecha darbii irraanfattee?';
+
+  @override
+  String get authLoginButton => 'Seeni';
+
+  @override
+  String get authNoAccount => 'Akkaawuntii hin qabduu?';
+
+  @override
+  String get authRegisterLink => 'Uumi';
+
+  @override
+  String get authAccountDeleted => 'Akkaawuntiin kee haqameera.';
+
+  @override
+  String authDemoHint(String phone, String password) {
+    return 'Haala yaalii: $phone fi jecha darbii $password\'n seeni';
+  }
+
+  @override
+  String get authLanguageMenu => 'Afaan jijjiiri';
+
+  @override
+  String get authRegisterTitle => 'Akkaawuntii kee uumi';
+
+  @override
+  String get authRegisterSubtitle => 'Daqiiqaa tokko gadi fudhata.';
+
+  @override
+  String get authFullNameLabel => 'Maqaa guutuu';
+
+  @override
+  String get authFullNameHint => 'Fkn. Caaltuu Gammachuu';
+
+  @override
+  String get authConfirmPasswordLabel => 'Jecha darbii mirkaneessi';
+
+  @override
+  String get authAccountSection => 'Bal\'ina akkaawuntii';
+
+  @override
+  String get authLocationSection => 'Eessatti qonnaa qonnatta?';
+
+  @override
+  String get authRegion => 'Naannoo';
+
+  @override
+  String get authZone => 'Godina';
+
+  @override
+  String get authWoreda => 'Aanaa';
+
+  @override
+  String get authSelectRegion => 'Naannoo kee filadhu';
+
+  @override
+  String get authSelectZone => 'Godina kee filadhu';
+
+  @override
+  String get authSelectWoreda => 'Aanaa kee filadhu';
+
+  @override
+  String get authSelectRegionFirst => 'Dura naannoo filadhu';
+
+  @override
+  String get authSelectZoneFirst => 'Dura godina filadhu';
+
+  @override
+  String get authTerms =>
+      'AbbAbiyo gorsa kenna malee wabii hin kennu. Murtee barbaachisaa yeroo hunda ogeessa naannoo waliin mirkaneeffadhu.';
+
+  @override
+  String get authHaveAccountQuestion => 'Akkaawuntii qabdaa?';
+
+  @override
+  String get authLoginLink => 'Seeni';
+
+  @override
+  String get authForgotTitle => 'Jecha darbii kee haaromsi';
+
+  @override
+  String get authForgotSubtitle =>
+      'Lakkoofsa bilbila kee galchi; koodii lakkoofsa 6 siif ergina.';
+
+  @override
+  String get authSendCode => 'Koodii ergi';
+
+  @override
+  String get authCodeSent => 'Koodiin ergameera';
+
+  @override
+  String get authResetTitle => 'Koodii galchi';
+
+  @override
+  String authResetSubtitle(String phone) {
+    return 'Gara $phone\'tti koodii lakkoofsa 6 qabu ergineerra.';
+  }
+
+  @override
+  String get authCodeLabel => 'Koodii lakkoofsa 6';
+
+  @override
+  String get authCodeInvalid => 'Koodii lakkoofsa 6 galchi';
+
+  @override
+  String get authNewPasswordLabel => 'Jecha darbii haaraa';
+
+  @override
+  String get authResetButton => 'Jecha darbii haaromsi';
+
+  @override
+  String get authResetSuccess =>
+      'Jechi darbii kee haaromfameera. Maaloo seeni.';
+
+  @override
+  String get authResetUnavailable =>
+      'Jecha darbii SMS\'n haaromsuun ammaaf hin jiru. Akkaawuntii kee deebisuuf deeggarsa AbbAbiyo ykn hojjetaa misoomaa naannoo kee qunnami.';
+
+  @override
+  String get authGoToLogin => 'Gara seensaatti deebi\'i';
+
+  @override
+  String get settingsTitle => 'Qindaa\'ina';
+
+  @override
+  String get settingsLanguage => 'Afaan';
+
+  @override
+  String get settingsAppearance => 'Bifa';
+
+  @override
+  String get settingsThemeSystem => 'Akka sirnaa';
+
+  @override
+  String get settingsThemeLight => 'Ifaa';
+
+  @override
+  String get settingsThemeDark => 'Dukkana';
+
+  @override
+  String get settingsCalendar => 'Dhaha guyyaa';
+
+  @override
+  String get settingsCalendarAuto => 'Ofumaan';
+
+  @override
+  String get settingsCalendarAutoHint =>
+      'Afaan Oromoo fi Amaariffaaf dhaha Itoophiyaa, Ingiliffaaf kan Awurooppaa';
+
+  @override
+  String get settingsCalendarEthiopian => 'Kan Itoophiyaa';
+
+  @override
+  String get settingsCalendarGregorian => 'Kan Awurooppaa';
+
+  @override
+  String settingsCalendarExample(String date) {
+    return 'Har\'a: $date';
+  }
+
+  @override
+  String get settingsNotifications => 'Beeksisa';
+
+  @override
+  String get settingsWeatherAlerts => 'Akeekkachiisa haala qilleensaa';
+
+  @override
+  String get settingsWeatherAlertsHint =>
+      'Akeekkachiisa rooba cimaa, ho\'aa, dhaamochaa fi qilleensaa qonna keetiif';
+
+  @override
+  String get settingsAbout => 'Waa\'ee appichaa';
+
+  @override
+  String get settingsAboutText =>
+      'AbbAbiyo qonnaan bultoota Itoophiyaa dhukkuba midhaanii akka adda baasan, gorsa qonnaa AI akka argatanii fi haala qilleensaa irratti hundaa\'anii akka karoorfatan gargaara.';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Fooyya\'iinsa $version';
+  }
+
+  @override
+  String get settingsDataSource => 'Madda odeeffannoo';
+
+  @override
+  String get settingsDemoData => 'Haala yaalii (odeeffannoo fakkeenyaa)';
+
+  @override
+  String get settingsLogout => 'Ba\'i';
+
+  @override
+  String get settingsLogoutConfirm => 'AbbAbiyo keessaa ba\'uu?';
 }

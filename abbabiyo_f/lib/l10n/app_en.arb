@@ -579,5 +579,110 @@
         "type": "String"
       }
     }
-  }
+  },
+  "authWelcomeTitle": "Smarter farming starts here",
+  "authWelcomeSubtitle": "AI advice for Ethiopian farmers, in your language.",
+  "authBenefitDiagnose": "Detect crop diseases from a photo",
+  "authBenefitAssistant": "Ask the AI farming assistant anything",
+  "authBenefitWeather": "Local weather and farming advice",
+  "authChooseLanguage": "Choose your language",
+  "authCreateAccount": "Create account",
+  "authHaveAccount": "I already have an account",
+  "authLoginTitle": "Welcome back",
+  "authLoginSubtitle": "Log in with your phone number",
+  "authPhoneLabel": "Phone number",
+  "authPasswordLabel": "Password",
+  "authShowPassword": "Show password",
+  "authHidePassword": "Hide password",
+  "authForgotPassword": "Forgot password?",
+  "authLoginButton": "Log in",
+  "authNoAccount": "Don't have an account?",
+  "authRegisterLink": "Create one",
+  "authAccountDeleted": "Your account has been deleted.",
+  "authDemoHint": "Demo mode: log in with {phone} and password {password}",
+  "@authDemoHint": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "authLanguageMenu": "Change language",
+  "authRegisterTitle": "Create your account",
+  "authRegisterSubtitle": "It takes less than a minute.",
+  "authFullNameLabel": "Full name",
+  "authFullNameHint": "e.g. Abebe Kebede",
+  "authConfirmPasswordLabel": "Confirm password",
+  "authAccountSection": "Account details",
+  "authLocationSection": "Where do you farm?",
+  "authRegion": "Region",
+  "authZone": "Zone",
+  "authWoreda": "Woreda",
+  "authSelectRegion": "Select your region",
+  "authSelectZone": "Select your zone",
+  "authSelectWoreda": "Select your woreda",
+  "authSelectRegionFirst": "Select a region first",
+  "authSelectZoneFirst": "Select a zone first",
+  "authTerms": "AbbAbiyo gives advice, not guarantees. Always confirm important decisions with a local expert.",
+  "authHaveAccountQuestion": "Already have an account?",
+  "authLoginLink": "Log in",
+  "authForgotTitle": "Reset your password",
+  "authForgotSubtitle": "Enter your phone number and we will send you a 6-digit code.",
+  "authSendCode": "Send code",
+  "authCodeSent": "Code sent",
+  "authResetTitle": "Enter the code",
+  "authResetSubtitle": "We sent a 6-digit code to {phone}.",
+  "@authResetSubtitle": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authCodeLabel": "6-digit code",
+  "authCodeInvalid": "Enter the 6-digit code",
+  "authNewPasswordLabel": "New password",
+  "authResetButton": "Reset password",
+  "authResetSuccess": "Your password has been reset. Please log in.",
+  "authResetUnavailable": "Password reset by SMS isn't available yet. Please contact AbbAbiyo support or your local development agent to recover your account.",
+  "authGoToLogin": "Back to log in",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsAppearance": "Appearance",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsCalendar": "Calendar",
+  "settingsCalendarAuto": "Automatic",
+  "settingsCalendarAutoHint": "Ethiopian calendar for Afaan Oromoo and Amharic, Gregorian for English",
+  "settingsCalendarEthiopian": "Ethiopian",
+  "settingsCalendarGregorian": "Gregorian",
+  "settingsCalendarExample": "Today: {date}",
+  "@settingsCalendarExample": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsNotifications": "Notifications",
+  "settingsWeatherAlerts": "Weather alerts",
+  "settingsWeatherAlertsHint": "Heavy rain, heat, frost and wind alerts for your farm",
+  "settingsAbout": "About",
+  "settingsAboutText": "AbbAbiyo helps Ethiopian farmers detect crop diseases, get AI farming advice and plan around the weather.",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDataSource": "Data source",
+  "settingsDemoData": "Demo mode (sample data)",
+  "settingsLogout": "Log out",
+  "settingsLogoutConfirm": "Log out of AbbAbiyo?"
 }

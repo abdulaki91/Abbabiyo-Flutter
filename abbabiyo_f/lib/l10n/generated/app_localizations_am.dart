@@ -1069,4 +1069,239 @@ class AppLocalizationsAm extends AppLocalizations {
   String communityPhotoSemantic(String name) {
     return 'በ$name የተጋራ ፎቶ';
   }
+
+  @override
+  String get authWelcomeTitle => 'ብልህ እርሻ ከዚህ ይጀምራል';
+
+  @override
+  String get authWelcomeSubtitle => 'ለኢትዮጵያ ገበሬዎች የAI ምክር፣ በራስዎ ቋንቋ።';
+
+  @override
+  String get authBenefitDiagnose => 'የሰብል በሽታዎችን ከፎቶ ይለዩ';
+
+  @override
+  String get authBenefitAssistant => 'የAI የግብርና ረዳቱን ማንኛውንም ነገር ይጠይቁ';
+
+  @override
+  String get authBenefitWeather => 'የአካባቢ የአየር ሁኔታና የእርሻ ምክር';
+
+  @override
+  String get authChooseLanguage => 'ቋንቋዎን ይምረጡ';
+
+  @override
+  String get authCreateAccount => 'መለያ ፍጠር';
+
+  @override
+  String get authHaveAccount => 'መለያ አለኝ';
+
+  @override
+  String get authLoginTitle => 'እንኳን ደህና መጡ';
+
+  @override
+  String get authLoginSubtitle => 'በስልክ ቁጥርዎ ይግቡ';
+
+  @override
+  String get authPhoneLabel => 'ስልክ ቁጥር';
+
+  @override
+  String get authPasswordLabel => 'የይለፍ ቃል';
+
+  @override
+  String get authShowPassword => 'የይለፍ ቃሉን አሳይ';
+
+  @override
+  String get authHidePassword => 'የይለፍ ቃሉን ደብቅ';
+
+  @override
+  String get authForgotPassword => 'የይለፍ ቃል ረሱ?';
+
+  @override
+  String get authLoginButton => 'ግባ';
+
+  @override
+  String get authNoAccount => 'መለያ የለዎትም?';
+
+  @override
+  String get authRegisterLink => 'ይፍጠሩ';
+
+  @override
+  String get authAccountDeleted => 'መለያዎ ተሰርዟል።';
+
+  @override
+  String authDemoHint(String phone, String password) {
+    return 'የሙከራ ሁኔታ፦ በ$phone እና በይለፍ ቃል $password ይግቡ';
+  }
+
+  @override
+  String get authLanguageMenu => 'ቋንቋ ቀይር';
+
+  @override
+  String get authRegisterTitle => 'መለያዎን ይፍጠሩ';
+
+  @override
+  String get authRegisterSubtitle => 'ከአንድ ደቂቃ ያነሰ ጊዜ ይወስዳል።';
+
+  @override
+  String get authFullNameLabel => 'ሙሉ ስም';
+
+  @override
+  String get authFullNameHint => 'ለምሳሌ፦ አበበ ከበደ';
+
+  @override
+  String get authConfirmPasswordLabel => 'የይለፍ ቃል ያረጋግጡ';
+
+  @override
+  String get authAccountSection => 'የመለያ ዝርዝሮች';
+
+  @override
+  String get authLocationSection => 'የት ነው የሚያርሱት?';
+
+  @override
+  String get authRegion => 'ክልል';
+
+  @override
+  String get authZone => 'ዞን';
+
+  @override
+  String get authWoreda => 'ወረዳ';
+
+  @override
+  String get authSelectRegion => 'ክልል ይምረጡ';
+
+  @override
+  String get authSelectZone => 'ዞን ይምረጡ';
+
+  @override
+  String get authSelectWoreda => 'ወረዳ ይምረጡ';
+
+  @override
+  String get authSelectRegionFirst => 'መጀመሪያ ክልል ይምረጡ';
+
+  @override
+  String get authSelectZoneFirst => 'መጀመሪያ ዞን ይምረጡ';
+
+  @override
+  String get authTerms =>
+      'አባቢዮ ምክር ይሰጣል እንጂ ዋስትና አይሰጥም። አስፈላጊ ውሳኔዎችን ሁልጊዜ ከአካባቢዎ ባለሙያ ጋር ያረጋግጡ።';
+
+  @override
+  String get authHaveAccountQuestion => 'መለያ አለዎት?';
+
+  @override
+  String get authLoginLink => 'ይግቡ';
+
+  @override
+  String get authForgotTitle => 'የይለፍ ቃልዎን ዳግም ያስጀምሩ';
+
+  @override
+  String get authForgotSubtitle => 'ስልክ ቁጥርዎን ያስገቡ፤ ባለ 6 አሃዝ ኮድ እንልክልዎታለን።';
+
+  @override
+  String get authSendCode => 'ኮድ ላክ';
+
+  @override
+  String get authCodeSent => 'ኮዱ ተልኳል';
+
+  @override
+  String get authResetTitle => 'ኮዱን ያስገቡ';
+
+  @override
+  String authResetSubtitle(String phone) {
+    return 'ወደ $phone ባለ 6 አሃዝ ኮድ ልከናል።';
+  }
+
+  @override
+  String get authCodeLabel => 'ባለ 6 አሃዝ ኮድ';
+
+  @override
+  String get authCodeInvalid => 'ባለ 6 አሃዝ ኮዱን ያስገቡ';
+
+  @override
+  String get authNewPasswordLabel => 'አዲስ የይለፍ ቃል';
+
+  @override
+  String get authResetButton => 'የይለፍ ቃል ቀይር';
+
+  @override
+  String get authResetSuccess => 'የይለፍ ቃልዎ ተቀይሯል። እባክዎ ይግቡ።';
+
+  @override
+  String get authResetUnavailable =>
+      'በኤስኤምኤስ የይለፍ ቃል ዳግም ማስጀመር ገና አልቀረበም። መለያዎን ለማስመለስ የአባቢዮ ድጋፍን ወይም የአካባቢዎን የልማት ሰራተኛ ያነጋግሩ።';
+
+  @override
+  String get authGoToLogin => 'ወደ መግቢያ ተመለስ';
+
+  @override
+  String get settingsTitle => 'ቅንብሮች';
+
+  @override
+  String get settingsLanguage => 'ቋንቋ';
+
+  @override
+  String get settingsAppearance => 'ገጽታ';
+
+  @override
+  String get settingsThemeSystem => 'እንደ ስልኩ';
+
+  @override
+  String get settingsThemeLight => 'ብሩህ';
+
+  @override
+  String get settingsThemeDark => 'ጨለማ';
+
+  @override
+  String get settingsCalendar => 'የቀን መቁጠሪያ';
+
+  @override
+  String get settingsCalendarAuto => 'ራስ-ሰር';
+
+  @override
+  String get settingsCalendarAutoHint =>
+      'ለአፋን ኦሮሞና ለአማርኛ የኢትዮጵያ፣ ለእንግሊዝኛ የግሪጎሪያን ቀን መቁጠሪያ';
+
+  @override
+  String get settingsCalendarEthiopian => 'የኢትዮጵያ';
+
+  @override
+  String get settingsCalendarGregorian => 'ግሪጎሪያን';
+
+  @override
+  String settingsCalendarExample(String date) {
+    return 'ዛሬ፦ $date';
+  }
+
+  @override
+  String get settingsNotifications => 'ማሳወቂያዎች';
+
+  @override
+  String get settingsWeatherAlerts => 'የአየር ሁኔታ ማስጠንቀቂያዎች';
+
+  @override
+  String get settingsWeatherAlertsHint =>
+      'ለእርሻዎ የከባድ ዝናብ፣ የሙቀት፣ የውርጭና የንፋስ ማስጠንቀቂያዎች';
+
+  @override
+  String get settingsAbout => 'ስለ መተግበሪያው';
+
+  @override
+  String get settingsAboutText =>
+      'አባቢዮ የኢትዮጵያ ገበሬዎች የሰብል በሽታዎችን እንዲለዩ፣ የAI የግብርና ምክር እንዲያገኙና በአየር ሁኔታ መሰረት እንዲያቅዱ ይረዳል።';
+
+  @override
+  String settingsVersion(String version) {
+    return 'ስሪት $version';
+  }
+
+  @override
+  String get settingsDataSource => 'የመረጃ ምንጭ';
+
+  @override
+  String get settingsDemoData => 'የሙከራ ሁኔታ (የናሙና መረጃ)';
+
+  @override
+  String get settingsLogout => 'ውጣ';
+
+  @override
+  String get settingsLogoutConfirm => 'ከአባቢዮ ይውጡ?';
 }

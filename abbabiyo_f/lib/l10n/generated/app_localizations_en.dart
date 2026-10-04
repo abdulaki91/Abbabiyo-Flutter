@@ -1093,4 +1093,241 @@ class AppLocalizationsEn extends AppLocalizations {
   String communityPhotoSemantic(String name) {
     return 'Photo shared by $name';
   }
+
+  @override
+  String get authWelcomeTitle => 'Smarter farming starts here';
+
+  @override
+  String get authWelcomeSubtitle =>
+      'AI advice for Ethiopian farmers, in your language.';
+
+  @override
+  String get authBenefitDiagnose => 'Detect crop diseases from a photo';
+
+  @override
+  String get authBenefitAssistant => 'Ask the AI farming assistant anything';
+
+  @override
+  String get authBenefitWeather => 'Local weather and farming advice';
+
+  @override
+  String get authChooseLanguage => 'Choose your language';
+
+  @override
+  String get authCreateAccount => 'Create account';
+
+  @override
+  String get authHaveAccount => 'I already have an account';
+
+  @override
+  String get authLoginTitle => 'Welcome back';
+
+  @override
+  String get authLoginSubtitle => 'Log in with your phone number';
+
+  @override
+  String get authPhoneLabel => 'Phone number';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authLoginButton => 'Log in';
+
+  @override
+  String get authNoAccount => 'Don\'t have an account?';
+
+  @override
+  String get authRegisterLink => 'Create one';
+
+  @override
+  String get authAccountDeleted => 'Your account has been deleted.';
+
+  @override
+  String authDemoHint(String phone, String password) {
+    return 'Demo mode: log in with $phone and password $password';
+  }
+
+  @override
+  String get authLanguageMenu => 'Change language';
+
+  @override
+  String get authRegisterTitle => 'Create your account';
+
+  @override
+  String get authRegisterSubtitle => 'It takes less than a minute.';
+
+  @override
+  String get authFullNameLabel => 'Full name';
+
+  @override
+  String get authFullNameHint => 'e.g. Abebe Kebede';
+
+  @override
+  String get authConfirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get authAccountSection => 'Account details';
+
+  @override
+  String get authLocationSection => 'Where do you farm?';
+
+  @override
+  String get authRegion => 'Region';
+
+  @override
+  String get authZone => 'Zone';
+
+  @override
+  String get authWoreda => 'Woreda';
+
+  @override
+  String get authSelectRegion => 'Select your region';
+
+  @override
+  String get authSelectZone => 'Select your zone';
+
+  @override
+  String get authSelectWoreda => 'Select your woreda';
+
+  @override
+  String get authSelectRegionFirst => 'Select a region first';
+
+  @override
+  String get authSelectZoneFirst => 'Select a zone first';
+
+  @override
+  String get authTerms =>
+      'AbbAbiyo gives advice, not guarantees. Always confirm important decisions with a local expert.';
+
+  @override
+  String get authHaveAccountQuestion => 'Already have an account?';
+
+  @override
+  String get authLoginLink => 'Log in';
+
+  @override
+  String get authForgotTitle => 'Reset your password';
+
+  @override
+  String get authForgotSubtitle =>
+      'Enter your phone number and we will send you a 6-digit code.';
+
+  @override
+  String get authSendCode => 'Send code';
+
+  @override
+  String get authCodeSent => 'Code sent';
+
+  @override
+  String get authResetTitle => 'Enter the code';
+
+  @override
+  String authResetSubtitle(String phone) {
+    return 'We sent a 6-digit code to $phone.';
+  }
+
+  @override
+  String get authCodeLabel => '6-digit code';
+
+  @override
+  String get authCodeInvalid => 'Enter the 6-digit code';
+
+  @override
+  String get authNewPasswordLabel => 'New password';
+
+  @override
+  String get authResetButton => 'Reset password';
+
+  @override
+  String get authResetSuccess => 'Your password has been reset. Please log in.';
+
+  @override
+  String get authResetUnavailable =>
+      'Password reset by SMS isn\'t available yet. Please contact AbbAbiyo support or your local development agent to recover your account.';
+
+  @override
+  String get authGoToLogin => 'Back to log in';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsCalendar => 'Calendar';
+
+  @override
+  String get settingsCalendarAuto => 'Automatic';
+
+  @override
+  String get settingsCalendarAutoHint =>
+      'Ethiopian calendar for Afaan Oromoo and Amharic, Gregorian for English';
+
+  @override
+  String get settingsCalendarEthiopian => 'Ethiopian';
+
+  @override
+  String get settingsCalendarGregorian => 'Gregorian';
+
+  @override
+  String settingsCalendarExample(String date) {
+    return 'Today: $date';
+  }
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsWeatherAlerts => 'Weather alerts';
+
+  @override
+  String get settingsWeatherAlertsHint =>
+      'Heavy rain, heat, frost and wind alerts for your farm';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsAboutText =>
+      'AbbAbiyo helps Ethiopian farmers detect crop diseases, get AI farming advice and plan around the weather.';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsDataSource => 'Data source';
+
+  @override
+  String get settingsDemoData => 'Demo mode (sample data)';
+
+  @override
+  String get settingsLogout => 'Log out';
+
+  @override
+  String get settingsLogoutConfirm => 'Log out of AbbAbiyo?';
 }

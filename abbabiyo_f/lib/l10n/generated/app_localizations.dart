@@ -1893,6 +1893,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo shared by {name}'**
   String communityPhotoSemantic(String name);
+
+  /// No description provided for @authWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smarter farming starts here'**
+  String get authWelcomeTitle;
+
+  /// No description provided for @authWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI advice for Ethiopian farmers, in your language.'**
+  String get authWelcomeSubtitle;
+
+  /// No description provided for @authBenefitDiagnose.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect crop diseases from a photo'**
+  String get authBenefitDiagnose;
+
+  /// No description provided for @authBenefitAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the AI farming assistant anything'**
+  String get authBenefitAssistant;
+
+  /// No description provided for @authBenefitWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Local weather and farming advice'**
+  String get authBenefitWeather;
+
+  /// No description provided for @authChooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get authChooseLanguage;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authCreateAccount;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get authHaveAccount;
+
+  /// No description provided for @authLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authLoginTitle;
+
+  /// No description provided for @authLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with your phone number'**
+  String get authLoginSubtitle;
+
+  /// No description provided for @authPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get authPhoneLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authLoginButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get authLoginButton;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get authNoAccount;
+
+  /// No description provided for @authRegisterLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one'**
+  String get authRegisterLink;
+
+  /// No description provided for @authAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get authAccountDeleted;
+
+  /// No description provided for @authDemoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: log in with {phone} and password {password}'**
+  String authDemoHint(String phone, String password);
+
+  /// No description provided for @authLanguageMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get authLanguageMenu;
+
+  /// No description provided for @authRegisterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authRegisterTitle;
+
+  /// No description provided for @authRegisterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes less than a minute.'**
+  String get authRegisterSubtitle;
+
+  /// No description provided for @authFullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get authFullNameLabel;
+
+  /// No description provided for @authFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Abebe Kebede'**
+  String get authFullNameHint;
+
+  /// No description provided for @authConfirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPasswordLabel;
+
+  /// No description provided for @authAccountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account details'**
+  String get authAccountSection;
+
+  /// No description provided for @authLocationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you farm?'**
+  String get authLocationSection;
+
+  /// No description provided for @authRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get authRegion;
+
+  /// No description provided for @authZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone'**
+  String get authZone;
+
+  /// No description provided for @authWoreda.
+  ///
+  /// In en, this message translates to:
+  /// **'Woreda'**
+  String get authWoreda;
+
+  /// No description provided for @authSelectRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your region'**
+  String get authSelectRegion;
+
+  /// No description provided for @authSelectZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your zone'**
+  String get authSelectZone;
+
+  /// No description provided for @authSelectWoreda.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your woreda'**
+  String get authSelectWoreda;
+
+  /// No description provided for @authSelectRegionFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a region first'**
+  String get authSelectRegionFirst;
+
+  /// No description provided for @authSelectZoneFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a zone first'**
+  String get authSelectZoneFirst;
+
+  /// No description provided for @authTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'AbbAbiyo gives advice, not guarantees. Always confirm important decisions with a local expert.'**
+  String get authTerms;
+
+  /// No description provided for @authHaveAccountQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHaveAccountQuestion;
+
+  /// No description provided for @authLoginLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get authLoginLink;
+
+  /// No description provided for @authForgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get authForgotTitle;
+
+  /// No description provided for @authForgotSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number and we will send you a 6-digit code.'**
+  String get authForgotSubtitle;
+
+  /// No description provided for @authSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get authSendCode;
+
+  /// No description provided for @authCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent'**
+  String get authCodeSent;
+
+  /// No description provided for @authResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get authResetTitle;
+
+  /// No description provided for @authResetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {phone}.'**
+  String authResetSubtitle(String phone);
+
+  /// No description provided for @authCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get authCodeLabel;
+
+  /// No description provided for @authCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code'**
+  String get authCodeInvalid;
+
+  /// No description provided for @authNewPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get authNewPasswordLabel;
+
+  /// No description provided for @authResetButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get authResetButton;
+
+  /// No description provided for @authResetSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password has been reset. Please log in.'**
+  String get authResetSuccess;
+
+  /// No description provided for @authResetUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset by SMS isn\'t available yet. Please contact AbbAbiyo support or your local development agent to recover your account.'**
+  String get authResetUnavailable;
+
+  /// No description provided for @authGoToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get authGoToLogin;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get settingsCalendar;
+
+  /// No description provided for @settingsCalendarAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get settingsCalendarAuto;
+
+  /// No description provided for @settingsCalendarAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethiopian calendar for Afaan Oromoo and Amharic, Gregorian for English'**
+  String get settingsCalendarAutoHint;
+
+  /// No description provided for @settingsCalendarEthiopian.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethiopian'**
+  String get settingsCalendarEthiopian;
+
+  /// No description provided for @settingsCalendarGregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get settingsCalendarGregorian;
+
+  /// No description provided for @settingsCalendarExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {date}'**
+  String settingsCalendarExample(String date);
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsWeatherAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather alerts'**
+  String get settingsWeatherAlerts;
+
+  /// No description provided for @settingsWeatherAlertsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy rain, heat, frost and wind alerts for your farm'**
+  String get settingsWeatherAlertsHint;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsAboutText.
+  ///
+  /// In en, this message translates to:
+  /// **'AbbAbiyo helps Ethiopian farmers detect crop diseases, get AI farming advice and plan around the weather.'**
+  String get settingsAboutText;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersion(String version);
+
+  /// No description provided for @settingsDataSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Data source'**
+  String get settingsDataSource;
+
+  /// No description provided for @settingsDemoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode (sample data)'**
+  String get settingsDemoData;
+
+  /// No description provided for @settingsLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get settingsLogout;
+
+  /// No description provided for @settingsLogoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of AbbAbiyo?'**
+  String get settingsLogoutConfirm;
 }
 
 class _AppLocalizationsDelegate
