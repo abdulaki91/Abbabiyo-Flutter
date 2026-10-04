@@ -1,0 +1,69 @@
+# Architecture
+
+## Layers
+
+```
+screens / widgets   →   providers (Riverpod)   →   repositories (interfaces)   →   ApiClient / Dio / local storage
+       UI                state management            data access                       transport
+```
+
+- **UI never talks to the network.** Screens and widgets read providers. Providers call repository interfaces. Only `data/*_api_repository.dart` files use the API client.
+- **One provider per repository picks the implementation:**
+  ```dart
+  final farmsRepositoryProvider = Provider<FarmsRepository>((ref) =>
+      ref.watch(appConfigProvider).useMockData
+          ? MockFarmsRepository()
+          : ApiFarmsRepository(ref.watch(apiClientProvider)));
+  ```
+  Tests override these providers with fakes.
+- **Features** (`lib/features/<name>/`) are vertical slices: `models/`, `data/`, `providers/`, `screens/`, `widgets/`. They import each other only through models and providers (e.g. the home dashboard watches `selectedFarmWeatherProvider` from `weather`).
+
+## Core building blocks (`lib/core`)
+
+| Area | Files | Notes |
+|---|---|---|
+| Config | `config/app_config.dart` | `--dart-define` values (API URL, mock mode, timeouts) |
+| Network | `network/api_client.dart`, `api_exception.dart`, `json.dart`, `multipart.dart` | Unwraps `{success, data}`; maps the backend's status + message pairs to `ApiErrorCode`; emits "unauthorized" on 401; tolerant JSON readers; image upload parts the backend accepts |
+| Storage | `storage/session_store.dart`, `key_value_store.dart` | JWT and cached user in secure storage; settings and on-device history in SharedPreferences (namespaced per user) |
+| Settings | `settings/app_settings.dart` | Language, theme, calendar, weather alerts, onboarding |
+| Localization | `l10n/` | `context.l10n`, `AppLanguage`, Afaan Oromoo fallbacks |
+| Theme | `theme/` | Material 3 light/dark schemes (leaf green, brand gold), semantic colors, spacing/radius/motion tokens |
+| Utils | `utils/` | Locale-safe formatters, Ethiopian calendar and seasons, validators, error messages |
+| Widgets | `widgets/` | Buttons, fields, async/empty/error/loading views, skeletons, cards, images, dialogs, pickers, location fields, Markdown renderer |
+
+## State management (Riverpod 3)
+
+- `Provider` for dependencies, `FutureProvider` for read-only async data, `NotifierProvider` / `AsyncNotifierProvider` for state with actions. `.family` is used for parameters and `.autoDispose` for screen-scoped state.
+- `ProviderScope(retry: (_, _) => null)` turns off automatic retries. Every error is shown with an explicit **Try again** action.
+- After an `await`, notifiers check `ref.mounted` before changing state.
+- User-scoped providers watch `currentUserIdProvider`, so data resets when another farmer signs in on the same phone.
+
+## Session and routing
+
+- `AuthController` (`features/auth/providers/auth_providers.dart`) handles the session:
+  - Restores the stored session at start-up and shows the cached profile immediately.
+  - Re-validates the session with `GET /api/users/profile`.
+  - Signs in, registers and logs out.
+  - Turns any 401 into "session expired".
+- go_router (`app/router/`) has:
+  - Signed-out routes: splash, welcome, login, register, forgot/reset password.
+  - A `StatefulShellRoute` with five tabs: Home, Diagnose, AI Chat, Community, Profile.
+  - Full-screen detail routes.
+- A single `resolveRedirect` function (unit-tested) applies the guards: splash while restoring, onboarding, login, then back to the deep link. Features navigate with typed helpers (`context.pushDiagnosisResult(id)`, `context.goChat(prompt: …)`).
+- Tablets get a `NavigationRail` instead of the bottom bar. Page content is width-limited with `PageBody`.
+
+## Localization
+
+- ARB files live in `lib/l10n/`. Keys are prefixed by feature (`chat…`, `weather…`) or are shared (`common…`, `error…`, `validation…`). Run `flutter gen-l10n` after editing.
+- `intl` has no Afaan Oromoo data. Never call `DateFormat` with the app locale; use `formattersProvider` (`AppFormatters`), which is Ethiopian-calendar aware.
+- AI endpoints receive the app language (`en`/`am`/`om`), so answers come back in the farmer's language.
+- Notifications are stored as structured data and rendered at display time, so they follow language changes.
+
+## Adding a feature
+
+1. Create `lib/features/<name>/{models,data,providers,screens,widgets}`.
+2. Define the repository interface. Implement the API version (following the real backend contract) and a mock version with fixtures in `data/mock/`.
+3. Add one repository provider that picks the implementation, plus the state providers.
+4. Add routes in `app/router/app_routes.dart` and `app_router.dart`, with a navigation helper.
+5. Add ARB keys in all three languages, then run `flutter gen-l10n`.
+6. Add tests: models from real JSON, API repository with `FakeHttpAdapter`, notifiers with fakes, and the main widget states.

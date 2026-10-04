@@ -106,9 +106,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get commonCopied => 'ተቀድቷል';
 
   @override
-  String get commonComingSoon => 'በቅርቡ ይመጣል';
-
-  @override
   String get commonShowMore => 'ተጨማሪ አሳይ';
 
   @override

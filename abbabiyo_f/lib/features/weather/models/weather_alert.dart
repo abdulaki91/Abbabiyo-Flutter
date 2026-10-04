@@ -26,7 +26,7 @@ final class WeatherAlert {
   /// Stable id used to avoid duplicate notifications.
   String get id =>
       'weather-${type.name}-${date.year}-${date.month}-${date.day}-'
-      '${locationName.hashCode}';
+      '${locationName.trim().toLowerCase()}';
 
   IconData get icon => switch (type) {
     WeatherAlertType.heavyRain => Icons.water_drop_rounded,

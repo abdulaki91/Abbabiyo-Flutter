@@ -292,12 +292,6 @@ abstract class AppLocalizations {
   /// **'Copied to clipboard'**
   String get commonCopied;
 
-  /// No description provided for @commonComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get commonComingSoon;
-
   /// No description provided for @commonShowMore.
   ///
   /// In en, this message translates to:

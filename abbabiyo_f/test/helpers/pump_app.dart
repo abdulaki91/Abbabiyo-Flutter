@@ -55,6 +55,7 @@ Future<void> pumpApp(
   ThemeMode themeMode = ThemeMode.light,
   Map<String, Object>? storage,
   KeyValueStore? keyValueStore,
+  AppConfig config = testConfig,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -64,6 +65,7 @@ Future<void> pumpApp(
           language: language,
           storage: storage,
           keyValueStore: keyValueStore,
+          config: config,
         ),
         ...overrides,
       ],

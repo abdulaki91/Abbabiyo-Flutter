@@ -106,9 +106,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonCopied => 'Copied to clipboard';
 
   @override
-  String get commonComingSoon => 'Coming soon';
-
-  @override
   String get commonShowMore => 'Show more';
 
   @override

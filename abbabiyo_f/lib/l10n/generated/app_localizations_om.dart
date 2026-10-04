@@ -106,9 +106,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get commonCopied => 'Garagalfameera';
 
   @override
-  String get commonComingSoon => 'Dhiheenyatti ni dhufa';
-
-  @override
   String get commonShowMore => 'Dabalataan agarsiisi';
 
   @override
