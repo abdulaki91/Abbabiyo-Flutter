@@ -39,6 +39,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>AbbAbiyo uses the camera to photograph crops for disease detection and community posts.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>AbbAbiyo uses your location to save your farm's coordinates for local weather and crop recommendations.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>AbbAbiyo needs access to your photos to analyze crop images and attach pictures to posts.</string>
 	<key>UIApplicationSceneManifest</key>

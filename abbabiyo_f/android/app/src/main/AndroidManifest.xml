@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Required to reach the AbbAbiyo backend API in release builds. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Used to capture farm coordinates (farm locations drive weather and recommendations). -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <application
         android:label="abbabiyo_f"
         android:name="${applicationName}"
