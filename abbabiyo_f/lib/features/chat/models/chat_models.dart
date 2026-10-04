@@ -135,7 +135,11 @@ String buildPromptWithContext(
   int maxAnswerLength = 600,
 }) {
   final exchanges = <(String, String)>[];
-  for (var i = history.length - 1; i > 0 && exchanges.length < maxExchanges; i--) {
+  for (
+    var i = history.length - 1;
+    i > 0 && exchanges.length < maxExchanges;
+    i--
+  ) {
     final answer = history[i];
     final asked = history[i - 1];
     if (answer.role == ChatRole.assistant &&

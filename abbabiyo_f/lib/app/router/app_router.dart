@@ -138,8 +138,10 @@ final _routes = <RouteBase>[
         routes: [
           GoRoute(
             path: AppRoutes.chat,
-            builder: (_, state) =>
-                ChatScreen(initialPrompt: state.uri.queryParameters['q']),
+            builder: (_, state) => ChatScreen(
+              initialPrompt: state.uri.queryParameters['q'],
+              promptId: state.uri.queryParameters['n'],
+            ),
           ),
         ],
       ),

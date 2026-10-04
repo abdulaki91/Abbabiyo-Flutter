@@ -3,8 +3,8 @@ abstract final class ChatMockData {
   static String answerFor(String prompt, String languageCode) {
     // Only the farmer's latest question decides the topic.
     final marker = prompt.lastIndexOf("Farmer's new question:");
-    final question =
-        (marker == -1 ? prompt : prompt.substring(marker)).toLowerCase();
+    final question = (marker == -1 ? prompt : prompt.substring(marker))
+        .toLowerCase();
 
     if (languageCode == 'am') return _amharicGeneric;
     if (languageCode == 'om') return _oromoGeneric;

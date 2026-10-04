@@ -60,7 +60,11 @@ extension AppNavigation on BuildContext {
   void goChat({String? prompt}) => go(
     Uri(
       path: AppRoutes.chat,
-      queryParameters: prompt == null ? null : {'q': prompt},
+      // `n` makes each request unique so the same question can be asked
+      // again later (the chat screen sends a given prompt id only once).
+      queryParameters: prompt == null
+          ? null
+          : {'q': prompt, 'n': '${DateTime.now().microsecondsSinceEpoch}'},
     ).toString(),
   );
 
