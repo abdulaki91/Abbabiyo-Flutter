@@ -825,4 +825,105 @@ class AppLocalizationsEn extends AppLocalizations {
   String treatmentsFor(String disease) {
     return 'For $disease';
   }
+
+  @override
+  String get chatTitle => 'AbbAbiyo AI';
+
+  @override
+  String get chatSubtitle => 'Your farming assistant';
+
+  @override
+  String get chatGreetingTitle => 'How can I help your farm today?';
+
+  @override
+  String get chatGreetingMessage =>
+      'Ask about crops, pests, diseases, soil, weather or livestock, in your own language.';
+
+  @override
+  String get chatSuggestionArmyworm =>
+      'How do I control fall armyworm in maize?';
+
+  @override
+  String get chatSuggestionTeff => 'When is the best time to plant teff?';
+
+  @override
+  String get chatSuggestionFertilizer =>
+      'How much fertilizer does wheat need per hectare?';
+
+  @override
+  String get chatSuggestionCoffee => 'How can I prevent coffee berry disease?';
+
+  @override
+  String get chatSuggestionSoil =>
+      'How can I improve my soil fertility naturally?';
+
+  @override
+  String get chatSuggestionStorage =>
+      'How do I store grain safely after harvest?';
+
+  @override
+  String get chatInputHint => 'Ask a farming question…';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatTyping => 'AbbAbiyo is typing…';
+
+  @override
+  String get chatNotSent => 'Not sent';
+
+  @override
+  String get chatCopy => 'Copy';
+
+  @override
+  String get chatDisclaimer =>
+      'AI answers can be wrong. Confirm important decisions with your local extension officer.';
+
+  @override
+  String get chatNewChat => 'New chat';
+
+  @override
+  String get chatHistoryTitle => 'Chat history';
+
+  @override
+  String get chatHistoryEmptyTitle => 'No conversations yet';
+
+  @override
+  String get chatHistoryEmptyMessage =>
+      'Your questions to AbbAbiyo AI will be saved here.';
+
+  @override
+  String get chatStartChat => 'Start a chat';
+
+  @override
+  String get chatDeleteConversation => 'Delete this conversation?';
+
+  @override
+  String get chatConversationDeleted => 'Conversation deleted';
+
+  @override
+  String get chatClearAll => 'Clear all';
+
+  @override
+  String get chatClearAllConfirm => 'Delete all conversations?';
+
+  @override
+  String chatMessageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatYou => 'You';
+
+  @override
+  String chatTooLong(int max) {
+    return 'Your message is too long (max $max characters).';
+  }
 }

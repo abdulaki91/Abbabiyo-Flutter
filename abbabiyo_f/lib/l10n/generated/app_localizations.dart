@@ -1461,6 +1461,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For {disease}'**
   String treatmentsFor(String disease);
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AbbAbiyo AI'**
+  String get chatTitle;
+
+  /// No description provided for @chatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your farming assistant'**
+  String get chatSubtitle;
+
+  /// No description provided for @chatGreetingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I help your farm today?'**
+  String get chatGreetingTitle;
+
+  /// No description provided for @chatGreetingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about crops, pests, diseases, soil, weather or livestock, in your own language.'**
+  String get chatGreetingMessage;
+
+  /// No description provided for @chatSuggestionArmyworm.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I control fall armyworm in maize?'**
+  String get chatSuggestionArmyworm;
+
+  /// No description provided for @chatSuggestionTeff.
+  ///
+  /// In en, this message translates to:
+  /// **'When is the best time to plant teff?'**
+  String get chatSuggestionTeff;
+
+  /// No description provided for @chatSuggestionFertilizer.
+  ///
+  /// In en, this message translates to:
+  /// **'How much fertilizer does wheat need per hectare?'**
+  String get chatSuggestionFertilizer;
+
+  /// No description provided for @chatSuggestionCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I prevent coffee berry disease?'**
+  String get chatSuggestionCoffee;
+
+  /// No description provided for @chatSuggestionSoil.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I improve my soil fertility naturally?'**
+  String get chatSuggestionSoil;
+
+  /// No description provided for @chatSuggestionStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I store grain safely after harvest?'**
+  String get chatSuggestionStorage;
+
+  /// No description provided for @chatInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a farming question…'**
+  String get chatInputHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'AbbAbiyo is typing…'**
+  String get chatTyping;
+
+  /// No description provided for @chatNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get chatNotSent;
+
+  /// No description provided for @chatCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get chatCopy;
+
+  /// No description provided for @chatDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI answers can be wrong. Confirm important decisions with your local extension officer.'**
+  String get chatDisclaimer;
+
+  /// No description provided for @chatNewChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get chatNewChat;
+
+  /// No description provided for @chatHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat history'**
+  String get chatHistoryTitle;
+
+  /// No description provided for @chatHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations yet'**
+  String get chatHistoryEmptyTitle;
+
+  /// No description provided for @chatHistoryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your questions to AbbAbiyo AI will be saved here.'**
+  String get chatHistoryEmptyMessage;
+
+  /// No description provided for @chatStartChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a chat'**
+  String get chatStartChat;
+
+  /// No description provided for @chatDeleteConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this conversation?'**
+  String get chatDeleteConversation;
+
+  /// No description provided for @chatConversationDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation deleted'**
+  String get chatConversationDeleted;
+
+  /// No description provided for @chatClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get chatClearAll;
+
+  /// No description provided for @chatClearAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all conversations?'**
+  String get chatClearAllConfirm;
+
+  /// No description provided for @chatMessageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message} other{{count} messages}}'**
+  String chatMessageCount(int count);
+
+  /// No description provided for @chatYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chatYou;
+
+  /// No description provided for @chatTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message is too long (max {max} characters).'**
+  String chatTooLong(int max);
 }
 
 class _AppLocalizationsDelegate

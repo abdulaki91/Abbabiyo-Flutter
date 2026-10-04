@@ -832,4 +832,107 @@ class AppLocalizationsOm extends AppLocalizations {
   String treatmentsFor(String disease) {
     return '$disease\'f';
   }
+
+  @override
+  String get chatTitle => 'AbbAbiyo AI';
+
+  @override
+  String get chatSubtitle => 'Gargaaraa qonnaa kee';
+
+  @override
+  String get chatGreetingTitle =>
+      'Har\'a qonna kee akkamitti si gargaaruu danda\'a?';
+
+  @override
+  String get chatGreetingMessage =>
+      'Waa\'ee midhaanii, ilbiisotaa, dhukkubaa, biyyoo, haala qilleensaa ykn horii afaan keetiin gaafadhu.';
+
+  @override
+  String get chatSuggestionArmyworm =>
+      'Raammoo boqqolloo (fall armyworm) akkamitti to\'achuu danda\'a?';
+
+  @override
+  String get chatSuggestionTeff => 'Xaafii facaasuuf yeroon gaariin yoomi?';
+
+  @override
+  String get chatSuggestionFertilizer =>
+      'Qamadiin hektaara tokkotti xaa\'oo hammam barbaada?';
+
+  @override
+  String get chatSuggestionCoffee =>
+      'Dhukkuba firii bunaa akkamitti ittisuu danda\'a?';
+
+  @override
+  String get chatSuggestionSoil =>
+      'Gabbina biyyoo koo karaa uumamaa akkamitti fooyyessuu danda\'a?';
+
+  @override
+  String get chatSuggestionStorage =>
+      'Erga galfadhee booda midhaan akkamitti nageenyaan kuusa?';
+
+  @override
+  String get chatInputHint => 'Gaaffii qonnaa gaafadhu…';
+
+  @override
+  String get chatSend => 'Ergi';
+
+  @override
+  String get chatTyping => 'AbbAbiyo barreessaa jira…';
+
+  @override
+  String get chatNotSent => 'Hin ergamne';
+
+  @override
+  String get chatCopy => 'Garagalchi';
+
+  @override
+  String get chatDisclaimer =>
+      'Deebiin AI dogoggora ta\'uu danda\'a. Murtee barbaachisaa ogeessa misooma qonnaa naannoo kee waliin mirkaneeffadhu.';
+
+  @override
+  String get chatNewChat => 'Haasaa haaraa';
+
+  @override
+  String get chatHistoryTitle => 'Seenaa haasaa';
+
+  @override
+  String get chatHistoryEmptyTitle => 'Hanga ammaatti haasaan hin jiru';
+
+  @override
+  String get chatHistoryEmptyMessage =>
+      'Gaaffiiwwan ati AbbAbiyo AI gaafatte asitti kuufamu.';
+
+  @override
+  String get chatStartChat => 'Haasaa jalqabi';
+
+  @override
+  String get chatDeleteConversation => 'Haasaa kana haquu?';
+
+  @override
+  String get chatConversationDeleted => 'Haasaan haqameera';
+
+  @override
+  String get chatClearAll => 'Hunda haqi';
+
+  @override
+  String get chatClearAllConfirm => 'Haasaawwan hunda haquu?';
+
+  @override
+  String chatMessageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ergaa $count',
+      one: 'Ergaa 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatYou => 'Ati';
+
+  @override
+  String chatTooLong(int max) {
+    return 'Ergaan kee baay\'ee dheeraa dha (qubee $max hin caalin).';
+  }
 }

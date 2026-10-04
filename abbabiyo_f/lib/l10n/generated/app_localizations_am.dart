@@ -808,4 +808,100 @@ class AppLocalizationsAm extends AppLocalizations {
   String treatmentsFor(String disease) {
     return 'ለ$disease';
   }
+
+  @override
+  String get chatTitle => 'አባቢዮ AI';
+
+  @override
+  String get chatSubtitle => 'የእርስዎ የግብርና ረዳት';
+
+  @override
+  String get chatGreetingTitle => 'ዛሬ እርሻዎን እንዴት ልርዳ?';
+
+  @override
+  String get chatGreetingMessage =>
+      'ስለ ሰብሎች፣ ተባዮች፣ በሽታዎች፣ አፈር፣ የአየር ሁኔታ ወይም እንስሳት በራስዎ ቋንቋ ይጠይቁ።';
+
+  @override
+  String get chatSuggestionArmyworm => 'በበቆሎ ላይ የሚከሰተውን ተምች እንዴት መቆጣጠር እችላለሁ?';
+
+  @override
+  String get chatSuggestionTeff => 'ጤፍ ለመዝራት ምርጡ ጊዜ መቼ ነው?';
+
+  @override
+  String get chatSuggestionFertilizer => 'ስንዴ በሄክታር ምን ያህል ማዳበሪያ ያስፈልገዋል?';
+
+  @override
+  String get chatSuggestionCoffee => 'የቡና ፍሬ በሽታን እንዴት መከላከል እችላለሁ?';
+
+  @override
+  String get chatSuggestionSoil => 'የአፈሬን ለምነት በተፈጥሯዊ መንገድ እንዴት ማሻሻል እችላለሁ?';
+
+  @override
+  String get chatSuggestionStorage => 'ከምርት በኋላ እህልን በደህንነት እንዴት ማከማቸት እችላለሁ?';
+
+  @override
+  String get chatInputHint => 'የግብርና ጥያቄ ይጠይቁ…';
+
+  @override
+  String get chatSend => 'ላክ';
+
+  @override
+  String get chatTyping => 'አባቢዮ እየጻፈ ነው…';
+
+  @override
+  String get chatNotSent => 'አልተላከም';
+
+  @override
+  String get chatCopy => 'ቅዳ';
+
+  @override
+  String get chatDisclaimer =>
+      'የAI መልሶች ሊሳሳቱ ይችላሉ። አስፈላጊ ውሳኔዎችን ከአካባቢዎ የግብርና ባለሙያ ጋር ያረጋግጡ።';
+
+  @override
+  String get chatNewChat => 'አዲስ ውይይት';
+
+  @override
+  String get chatHistoryTitle => 'የውይይት ታሪክ';
+
+  @override
+  String get chatHistoryEmptyTitle => 'እስካሁን ውይይት የለም';
+
+  @override
+  String get chatHistoryEmptyMessage => 'ለአባቢዮ AI ያቀረቧቸው ጥያቄዎች እዚህ ይቀመጣሉ።';
+
+  @override
+  String get chatStartChat => 'ውይይት ጀምር';
+
+  @override
+  String get chatDeleteConversation => 'ይህን ውይይት ይሰርዙ?';
+
+  @override
+  String get chatConversationDeleted => 'ውይይቱ ተሰርዟል';
+
+  @override
+  String get chatClearAll => 'ሁሉንም አጽዳ';
+
+  @override
+  String get chatClearAllConfirm => 'ሁሉንም ውይይቶች ይሰርዙ?';
+
+  @override
+  String chatMessageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count መልዕክቶች',
+      one: '1 መልዕክት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatYou => 'እርስዎ';
+
+  @override
+  String chatTooLong(int max) {
+    return 'መልዕክትዎ በጣም ረጅም ነው (ከፍተኛ $max ቁምፊዎች)።';
+  }
 }

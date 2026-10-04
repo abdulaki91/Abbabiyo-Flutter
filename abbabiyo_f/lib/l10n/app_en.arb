@@ -458,5 +458,47 @@
         "type": "String"
       }
     }
+  },
+  "chatTitle": "AbbAbiyo AI",
+  "chatSubtitle": "Your farming assistant",
+  "chatGreetingTitle": "How can I help your farm today?",
+  "chatGreetingMessage": "Ask about crops, pests, diseases, soil, weather or livestock, in your own language.",
+  "chatSuggestionArmyworm": "How do I control fall armyworm in maize?",
+  "chatSuggestionTeff": "When is the best time to plant teff?",
+  "chatSuggestionFertilizer": "How much fertilizer does wheat need per hectare?",
+  "chatSuggestionCoffee": "How can I prevent coffee berry disease?",
+  "chatSuggestionSoil": "How can I improve my soil fertility naturally?",
+  "chatSuggestionStorage": "How do I store grain safely after harvest?",
+  "chatInputHint": "Ask a farming question…",
+  "chatSend": "Send",
+  "chatTyping": "AbbAbiyo is typing…",
+  "chatNotSent": "Not sent",
+  "chatCopy": "Copy",
+  "chatDisclaimer": "AI answers can be wrong. Confirm important decisions with your local extension officer.",
+  "chatNewChat": "New chat",
+  "chatHistoryTitle": "Chat history",
+  "chatHistoryEmptyTitle": "No conversations yet",
+  "chatHistoryEmptyMessage": "Your questions to AbbAbiyo AI will be saved here.",
+  "chatStartChat": "Start a chat",
+  "chatDeleteConversation": "Delete this conversation?",
+  "chatConversationDeleted": "Conversation deleted",
+  "chatClearAll": "Clear all",
+  "chatClearAllConfirm": "Delete all conversations?",
+  "chatMessageCount": "{count, plural, =1{1 message} other{{count} messages}}",
+  "@chatMessageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatYou": "You",
+  "chatTooLong": "Your message is too long (max {max} characters).",
+  "@chatTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   }
 }
