@@ -299,4 +299,265 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get seasonCurrent => 'Waqtii ammaa';
+
+  @override
+  String get farmsTitle => 'Iddoowwan qonnaa koo';
+
+  @override
+  String get farmsAdd => 'Qonna dabali';
+
+  @override
+  String get farmsAddTitle => 'Iddoo qonnaa dabali';
+
+  @override
+  String get farmsEditTitle => 'Iddoo qonnaa gulaali';
+
+  @override
+  String get farmsEmptyTitle => 'Hanga ammaatti iddoon qonnaa hin jiru';
+
+  @override
+  String get farmsEmptyMessage =>
+      'Haala qilleensaa naannoo fi gorsa qonnaa argachuuf iddoo qonnaa kee dabali.';
+
+  @override
+  String get farmsActiveHint =>
+      'Qonni kee ammaa haala qilleensaa fi gorsa AI\'f itti fayyadama.';
+
+  @override
+  String get farmsActiveBadge => 'Qonna ammaa';
+
+  @override
+  String get farmsSetActive => 'Kan ammaa godhi';
+
+  @override
+  String farmsActiveChanged(String name) {
+    return '$name amma qonna kee kan ammaa ti';
+  }
+
+  @override
+  String get farmsDeleteTitle => 'Qonna kana haquu?';
+
+  @override
+  String farmsDeleteMessage(String name) {
+    return '$name qonnaawwan kee keessaa ni haqama.';
+  }
+
+  @override
+  String get farmsDeleted => 'Qonni haqameera';
+
+  @override
+  String get farmsSaved => 'Qonni olkaa\'ameera';
+
+  @override
+  String get farmsNameLabel => 'Maqaa qonnaa';
+
+  @override
+  String get farmsNameHint => 'Fkn. Maasii boqqolloo laga bira jiru';
+
+  @override
+  String get farmsLocationSection => 'Bakka qonnaa';
+
+  @override
+  String get farmsLocationSectionHint =>
+      'Sirriitti argachuuf qonna kee irra dhaabadhuu bakka amma jirtu fayyadami.';
+
+  @override
+  String get farmsUseCurrentLocation => 'Bakka amma jiru fayyadami';
+
+  @override
+  String get farmsLocationFound => 'Bakki argameera';
+
+  @override
+  String get farmsManualEntry => 'Ykn qindoominaa harkaan galchi';
+
+  @override
+  String get farmsLatitude => 'Laatiitiyuudii';
+
+  @override
+  String get farmsLongitude => 'Longitiyuudii';
+
+  @override
+  String get farmsCoordinatesHelper =>
+      'Itoophiyaa keessatti laatiitiyuudiin gara 3 hanga 15, longitiyuudiin immoo gara 33 hanga 48 ti.';
+
+  @override
+  String get farmsSave => 'Qonna olkaa\'i';
+
+  @override
+  String get farmsNotFound => 'Qonni kun hin jiru.';
+
+  @override
+  String farmsAddedOn(String date) {
+    return 'Kan dabalame $date';
+  }
+
+  @override
+  String farmsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Qonna $count',
+      one: 'Qonna 1',
+      zero: 'Qonni hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get farmsOpenOnMapTooltip => 'Filannoowwan qonnaa';
+
+  @override
+  String get weatherTitle => 'Haala qilleensaa';
+
+  @override
+  String get weatherClear => 'Samii qulqulluu';
+
+  @override
+  String get weatherMainlyClear => 'Baay\'inaan qulqulluu';
+
+  @override
+  String get weatherPartlyCloudy => 'Duumessa gartokkee';
+
+  @override
+  String get weatherOvercast => 'Duumessaan uwwifame';
+
+  @override
+  String get weatherFog => 'Hurrii';
+
+  @override
+  String get weatherDrizzle => 'Roobaa xixiqqaa';
+
+  @override
+  String get weatherFreezingDrizzle => 'Roobaa xixiqqaa qorraa';
+
+  @override
+  String get weatherRain => 'Rooba';
+
+  @override
+  String get weatherFreezingRain => 'Rooba qorraa';
+
+  @override
+  String get weatherSnow => 'Cabbii';
+
+  @override
+  String get weatherRainShowers => 'Rooba yeroo gabaabaa';
+
+  @override
+  String get weatherSnowShowers => 'Cabbii yeroo gabaabaa';
+
+  @override
+  String get weatherThunderstorm => 'Bakakkaa fi rooba';
+
+  @override
+  String get weatherThunderstormHail => 'Bakakkaa fi cabbii';
+
+  @override
+  String get weatherUnknown => 'Hin beekamu';
+
+  @override
+  String weatherFeelsLike(String temperature) {
+    return 'Akka $temperature itti dhaga\'ama';
+  }
+
+  @override
+  String weatherHighLow(String high, String low) {
+    return 'Ol $high · Gad $low';
+  }
+
+  @override
+  String get weatherHumidity => 'Jiidhina';
+
+  @override
+  String get weatherWind => 'Qilleensa';
+
+  @override
+  String get weatherRainfall => 'Hamma roobaa';
+
+  @override
+  String get weatherRainChance => 'Carraa roobaa';
+
+  @override
+  String get weatherNow => 'Amma';
+
+  @override
+  String get weatherNext24Hours => 'Sa\'aatii 24 itti aanan';
+
+  @override
+  String weatherDailyForecast(int days) {
+    return 'Tilmaama guyyaa $days';
+  }
+
+  @override
+  String weatherWindSpeed(String speed) {
+    return '$speed km/s';
+  }
+
+  @override
+  String weatherMillimeters(String amount) {
+    return '$amount mm';
+  }
+
+  @override
+  String get weatherNoFarmTitle => 'Haala qilleensaa arguuf qonna kee dabali';
+
+  @override
+  String get weatherNoFarmMessage =>
+      'Tilmaama bakka qonnaa kee sirrii sanaaf agarsiisna.';
+
+  @override
+  String get weatherAddFarm => 'Qonna dabali';
+
+  @override
+  String get weatherManageFarms => 'Qonnaawwan bulchi';
+
+  @override
+  String get weatherSeasonTipBega =>
+      'Waqtii goggogaa: jallisii karoorfadhu, lafa qopheessi, midhaan kuufame ilbiisota irraa eegi.';
+
+  @override
+  String get weatherSeasonTipBelg =>
+      'Roobni gabaabaan: midhaan jalqabaa facaasuu fi xaa\'oo itti naquuf yeroo gaarii dha.';
+
+  @override
+  String get weatherSeasonTipKiremt =>
+      'Roobni guddaan: bishaan dhaabbachuu, aramaa fi dhukkuboota fangasii hordofi.';
+
+  @override
+  String get weatherSeasonTipMeher =>
+      'Waqtii galanii: guyyaa goggogaa galfadhuu midhaan osoo hin kuusin dura sirriitti goggogsi.';
+
+  @override
+  String get weatherAlertHeavyRainTitle => 'Roobni cimaan ni eegama';
+
+  @override
+  String weatherAlertHeavyRainBody(String amount, String day, String farm) {
+    return '$day $farm irratti rooba $amount mm tilmaamameera. Ba\'iinsa bishaanii mirkaneeffadhuu biifuu turi.';
+  }
+
+  @override
+  String get weatherAlertHeatTitle => 'Guyyoonni baay\'ee ho\'aa ni dhufu';
+
+  @override
+  String weatherAlertHeatBody(String temperature, String day, String farm) {
+    return '$day $farm irratti hanga $temperature ni ga\'a. Ganama obaasi, biqiltuu xixiqqaa eegi.';
+  }
+
+  @override
+  String get weatherAlertFrostTitle => 'Sodaa dhaamocha';
+
+  @override
+  String weatherAlertFrostBody(String temperature, String day, String farm) {
+    return '$day $farm irratti ho\'i hanga $temperature gadi bu\'uu danda\'a. Halkan midhaan miira qabu eegi.';
+  }
+
+  @override
+  String get weatherAlertWindTitle => 'Qilleensa cimaa';
+
+  @override
+  String weatherAlertWindBody(String speed, String day, String farm) {
+    return '$day $farm irratti qilleensa hanga $speed km/s. Biifuu dhiisi, gaaddisa jabeessi.';
+  }
+
+  @override
+  String get weatherOpenDetails => 'Bal\'ina haala qilleensaa bani';
 }

@@ -1,7 +1,7 @@
 import 'package:abbabiyo_f/app/app.dart';
 import 'package:abbabiyo_f/core/l10n/l10n.dart';
-import 'package:abbabiyo_f/core/storage/key_value_store.dart';
 import 'package:abbabiyo_f/features/auth/screens/splash_screen.dart';
+import 'package:abbabiyo_f/features/auth/screens/welcome_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,12 +15,10 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             retry: (_, _) => null,
-            overrides: [
-              ...baseOverrides(language: language),
-              keyValueStoreProvider.overrideWithValue(
-                InMemoryKeyValueStore({StorageKeys.language: language.code}),
-              ),
-            ],
+            overrides: baseOverrides(
+              language: language,
+              onboardingCompleted: false,
+            ),
             child: const AbbAbiyoApp(),
           ),
         );
@@ -28,7 +26,7 @@ void main() {
 
         await tester.pumpAndSettle();
 
-        expect(find.byType(SplashScreen), findsNothing);
+        expect(find.byType(WelcomeScreen), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

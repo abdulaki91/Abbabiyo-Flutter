@@ -295,4 +295,265 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seasonCurrent => 'Current season';
+
+  @override
+  String get farmsTitle => 'My farms';
+
+  @override
+  String get farmsAdd => 'Add farm';
+
+  @override
+  String get farmsAddTitle => 'Add farm location';
+
+  @override
+  String get farmsEditTitle => 'Edit farm location';
+
+  @override
+  String get farmsEmptyTitle => 'No farms yet';
+
+  @override
+  String get farmsEmptyMessage =>
+      'Add your farm\'s location to get local weather and farming advice for it.';
+
+  @override
+  String get farmsActiveHint =>
+      'Your active farm is used for weather and AI recommendations.';
+
+  @override
+  String get farmsActiveBadge => 'Active farm';
+
+  @override
+  String get farmsSetActive => 'Set as active';
+
+  @override
+  String farmsActiveChanged(String name) {
+    return '$name is now your active farm';
+  }
+
+  @override
+  String get farmsDeleteTitle => 'Delete this farm?';
+
+  @override
+  String farmsDeleteMessage(String name) {
+    return '$name will be removed from your farms.';
+  }
+
+  @override
+  String get farmsDeleted => 'Farm deleted';
+
+  @override
+  String get farmsSaved => 'Farm saved';
+
+  @override
+  String get farmsNameLabel => 'Farm name';
+
+  @override
+  String get farmsNameHint => 'e.g. Maize field near the river';
+
+  @override
+  String get farmsLocationSection => 'Farm location';
+
+  @override
+  String get farmsLocationSectionHint =>
+      'Stand on your farm and use your current location for the best accuracy.';
+
+  @override
+  String get farmsUseCurrentLocation => 'Use my current location';
+
+  @override
+  String get farmsLocationFound => 'Location found';
+
+  @override
+  String get farmsManualEntry => 'Or enter the coordinates manually';
+
+  @override
+  String get farmsLatitude => 'Latitude';
+
+  @override
+  String get farmsLongitude => 'Longitude';
+
+  @override
+  String get farmsCoordinatesHelper =>
+      'In Ethiopia, latitude is about 3 to 15 and longitude about 33 to 48.';
+
+  @override
+  String get farmsSave => 'Save farm';
+
+  @override
+  String get farmsNotFound => 'This farm no longer exists.';
+
+  @override
+  String farmsAddedOn(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String farmsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farms',
+      one: '1 farm',
+      zero: 'No farms',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get farmsOpenOnMapTooltip => 'Farm options';
+
+  @override
+  String get weatherTitle => 'Weather';
+
+  @override
+  String get weatherClear => 'Clear sky';
+
+  @override
+  String get weatherMainlyClear => 'Mainly clear';
+
+  @override
+  String get weatherPartlyCloudy => 'Partly cloudy';
+
+  @override
+  String get weatherOvercast => 'Overcast';
+
+  @override
+  String get weatherFog => 'Fog';
+
+  @override
+  String get weatherDrizzle => 'Drizzle';
+
+  @override
+  String get weatherFreezingDrizzle => 'Freezing drizzle';
+
+  @override
+  String get weatherRain => 'Rain';
+
+  @override
+  String get weatherFreezingRain => 'Freezing rain';
+
+  @override
+  String get weatherSnow => 'Snow';
+
+  @override
+  String get weatherRainShowers => 'Rain showers';
+
+  @override
+  String get weatherSnowShowers => 'Snow showers';
+
+  @override
+  String get weatherThunderstorm => 'Thunderstorm';
+
+  @override
+  String get weatherThunderstormHail => 'Thunderstorm with hail';
+
+  @override
+  String get weatherUnknown => 'Unknown';
+
+  @override
+  String weatherFeelsLike(String temperature) {
+    return 'Feels like $temperature';
+  }
+
+  @override
+  String weatherHighLow(String high, String low) {
+    return 'H $high · L $low';
+  }
+
+  @override
+  String get weatherHumidity => 'Humidity';
+
+  @override
+  String get weatherWind => 'Wind';
+
+  @override
+  String get weatherRainfall => 'Rainfall';
+
+  @override
+  String get weatherRainChance => 'Chance of rain';
+
+  @override
+  String get weatherNow => 'Now';
+
+  @override
+  String get weatherNext24Hours => 'Next 24 hours';
+
+  @override
+  String weatherDailyForecast(int days) {
+    return '$days-day forecast';
+  }
+
+  @override
+  String weatherWindSpeed(String speed) {
+    return '$speed km/h';
+  }
+
+  @override
+  String weatherMillimeters(String amount) {
+    return '$amount mm';
+  }
+
+  @override
+  String get weatherNoFarmTitle => 'Add your farm to see the weather';
+
+  @override
+  String get weatherNoFarmMessage =>
+      'We show forecasts for the exact location of your farm.';
+
+  @override
+  String get weatherAddFarm => 'Add farm';
+
+  @override
+  String get weatherManageFarms => 'Manage farms';
+
+  @override
+  String get weatherSeasonTipBega =>
+      'Dry season: plan irrigation, prepare land and protect stored grain from pests.';
+
+  @override
+  String get weatherSeasonTipBelg =>
+      'Short rains: a good time to plant early crops and apply fertilizer.';
+
+  @override
+  String get weatherSeasonTipKiremt =>
+      'Main rains: watch for waterlogging, weeds and fungal diseases.';
+
+  @override
+  String get weatherSeasonTipMeher =>
+      'Harvest season: harvest on dry days and dry grain well before storage.';
+
+  @override
+  String get weatherAlertHeavyRainTitle => 'Heavy rain expected';
+
+  @override
+  String weatherAlertHeavyRainBody(String amount, String day, String farm) {
+    return '$amount mm of rain is forecast $day at $farm. Check drainage and delay spraying.';
+  }
+
+  @override
+  String get weatherAlertHeatTitle => 'Very hot days ahead';
+
+  @override
+  String weatherAlertHeatBody(String temperature, String day, String farm) {
+    return 'Up to $temperature $day at $farm. Water early in the morning and protect young plants.';
+  }
+
+  @override
+  String get weatherAlertFrostTitle => 'Frost risk';
+
+  @override
+  String weatherAlertFrostBody(String temperature, String day, String farm) {
+    return 'Temperatures may drop to $temperature $day at $farm. Protect sensitive crops overnight.';
+  }
+
+  @override
+  String get weatherAlertWindTitle => 'Strong winds';
+
+  @override
+  String weatherAlertWindBody(String speed, String day, String farm) {
+    return 'Winds up to $speed km/h $day at $farm. Avoid spraying and secure shelters.';
+  }
+
+  @override
+  String get weatherOpenDetails => 'Open weather details';
 }

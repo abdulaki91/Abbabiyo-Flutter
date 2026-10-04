@@ -66,7 +66,10 @@ final class AppFormatters {
   }
 
   /// 24-hour time, e.g. "14:05".
-  String time(DateTime value) => DateFormat.Hm(_intlLocale).format(value);
+  String time(DateTime value) =>
+      '${_twoDigits(value.hour)}:${_twoDigits(value.minute)}';
+
+  static String _twoDigits(int value) => value.toString().padLeft(2, '0');
 
   /// "Just now", "5 minutes ago", "Yesterday", or a short date.
   String relative(DateTime value, {DateTime? now}) {

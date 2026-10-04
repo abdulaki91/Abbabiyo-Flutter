@@ -4,9 +4,12 @@ import 'package:abbabiyo_f/core/utils/formatters.dart';
 import 'package:abbabiyo_f/core/utils/validators.dart';
 import 'package:abbabiyo_f/core/widgets/simple_markdown.dart';
 import 'package:flutter/widgets.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  setUpAll(initializeDateFormatting);
+
   group('EthiopianDate', () {
     test('converts known dates', () {
       // Ethiopian New Year 2019 E.C.

@@ -1,16 +1,17 @@
 {
   "@@locale": "en",
-
   "appTagline": "Your AI farming assistant",
-  "@appTagline": { "description": "Short tagline shown under the AbbAbiyo brand name." },
-
+  "@appTagline": {
+    "description": "Short tagline shown under the AbbAbiyo brand name."
+  },
   "navHome": "Home",
   "navDiagnose": "Diagnose",
-  "@navDiagnose": { "description": "Bottom navigation label for AI crop disease detection." },
+  "@navDiagnose": {
+    "description": "Bottom navigation label for AI crop disease detection."
+  },
   "navChat": "AI Chat",
   "navCommunity": "Community",
   "navProfile": "Profile",
-
   "commonRetry": "Try again",
   "commonCancel": "Cancel",
   "commonSave": "Save",
@@ -43,11 +44,17 @@
   "commonUpdatedAt": "Updated {time}",
   "@commonUpdatedAt": {
     "description": "Last-updated label; time is an already formatted relative time.",
-    "placeholders": { "time": { "type": "String", "example": "5 minutes ago" } }
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "5 minutes ago"
+      }
+    }
   },
   "commonDemoMode": "Demo mode: showing sample data",
-  "@commonDemoMode": { "description": "Banner shown when the app runs with mock data." },
-
+  "@commonDemoMode": {
+    "description": "Banner shown when the app runs with mock data."
+  },
   "errorTitle": "Something went wrong",
   "errorNetwork": "No internet connection. Check your connection and try again.",
   "errorTimeout": "The request took too long. Please try again.",
@@ -71,7 +78,6 @@
   "errorLocationServiceDisabled": "Location services are turned off. Please turn them on and try again.",
   "errorServer": "Our server is having trouble right now. Please try again later.",
   "errorUnknown": "Something went wrong. Please try again.",
-
   "validationRequired": "This field is required",
   "validationPhoneInvalid": "Enter a valid Ethiopian phone number (e.g. 0912345678)",
   "validationPasswordTooShort": "Password must be at least 6 characters",
@@ -79,31 +85,249 @@
   "validationNameTooShort": "Please enter your full name",
   "validationTooLong": "Must be {max} characters or fewer",
   "@validationTooLong": {
-    "placeholders": { "max": { "type": "int", "example": "500" } }
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "500"
+      }
+    }
   },
   "validationInvalidNumber": "Enter a valid number",
   "validationOutOfRange": "Must be between {min} and {max}",
   "@validationOutOfRange": {
     "placeholders": {
-      "min": { "type": "String", "example": "-90" },
-      "max": { "type": "String", "example": "90" }
+      "min": {
+        "type": "String",
+        "example": "-90"
+      },
+      "max": {
+        "type": "String",
+        "example": "90"
+      }
     }
   },
-
   "timeJustNow": "Just now",
   "timeMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
-  "@timeMinutesAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
-  "@timeHoursAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeYesterday": "Yesterday",
   "timeDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
-  "@timeDaysAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@timeDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeToday": "Today",
   "timeTomorrow": "Tomorrow",
-
   "seasonBega": "Bega (dry season)",
   "seasonBelg": "Belg (short rains)",
   "seasonKiremt": "Kiremt (main rains)",
   "seasonMeher": "Meher (harvest)",
-  "seasonCurrent": "Current season"
+  "seasonCurrent": "Current season",
+  "farmsTitle": "My farms",
+  "farmsAdd": "Add farm",
+  "farmsAddTitle": "Add farm location",
+  "farmsEditTitle": "Edit farm location",
+  "farmsEmptyTitle": "No farms yet",
+  "farmsEmptyMessage": "Add your farm's location to get local weather and farming advice for it.",
+  "farmsActiveHint": "Your active farm is used for weather and AI recommendations.",
+  "farmsActiveBadge": "Active farm",
+  "farmsSetActive": "Set as active",
+  "farmsActiveChanged": "{name} is now your active farm",
+  "@farmsActiveChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "farmsDeleteTitle": "Delete this farm?",
+  "farmsDeleteMessage": "{name} will be removed from your farms.",
+  "@farmsDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "farmsDeleted": "Farm deleted",
+  "farmsSaved": "Farm saved",
+  "farmsNameLabel": "Farm name",
+  "farmsNameHint": "e.g. Maize field near the river",
+  "farmsLocationSection": "Farm location",
+  "farmsLocationSectionHint": "Stand on your farm and use your current location for the best accuracy.",
+  "farmsUseCurrentLocation": "Use my current location",
+  "farmsLocationFound": "Location found",
+  "farmsManualEntry": "Or enter the coordinates manually",
+  "farmsLatitude": "Latitude",
+  "farmsLongitude": "Longitude",
+  "farmsCoordinatesHelper": "In Ethiopia, latitude is about 3 to 15 and longitude about 33 to 48.",
+  "farmsSave": "Save farm",
+  "farmsNotFound": "This farm no longer exists.",
+  "farmsAddedOn": "Added {date}",
+  "@farmsAddedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "farmsCount": "{count, plural, =0{No farms} =1{1 farm} other{{count} farms}}",
+  "@farmsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "farmsOpenOnMapTooltip": "Farm options",
+  "weatherTitle": "Weather",
+  "weatherClear": "Clear sky",
+  "weatherMainlyClear": "Mainly clear",
+  "weatherPartlyCloudy": "Partly cloudy",
+  "weatherOvercast": "Overcast",
+  "weatherFog": "Fog",
+  "weatherDrizzle": "Drizzle",
+  "weatherFreezingDrizzle": "Freezing drizzle",
+  "weatherRain": "Rain",
+  "weatherFreezingRain": "Freezing rain",
+  "weatherSnow": "Snow",
+  "weatherRainShowers": "Rain showers",
+  "weatherSnowShowers": "Snow showers",
+  "weatherThunderstorm": "Thunderstorm",
+  "weatherThunderstormHail": "Thunderstorm with hail",
+  "weatherUnknown": "Unknown",
+  "weatherFeelsLike": "Feels like {temperature}",
+  "@weatherFeelsLike": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherHighLow": "H {high} · L {low}",
+  "@weatherHighLow": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherHumidity": "Humidity",
+  "weatherWind": "Wind",
+  "weatherRainfall": "Rainfall",
+  "weatherRainChance": "Chance of rain",
+  "weatherNow": "Now",
+  "weatherNext24Hours": "Next 24 hours",
+  "weatherDailyForecast": "{days}-day forecast",
+  "@weatherDailyForecast": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "weatherWindSpeed": "{speed} km/h",
+  "@weatherWindSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherMillimeters": "{amount} mm",
+  "@weatherMillimeters": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherNoFarmTitle": "Add your farm to see the weather",
+  "weatherNoFarmMessage": "We show forecasts for the exact location of your farm.",
+  "weatherAddFarm": "Add farm",
+  "weatherManageFarms": "Manage farms",
+  "weatherSeasonTipBega": "Dry season: plan irrigation, prepare land and protect stored grain from pests.",
+  "weatherSeasonTipBelg": "Short rains: a good time to plant early crops and apply fertilizer.",
+  "weatherSeasonTipKiremt": "Main rains: watch for waterlogging, weeds and fungal diseases.",
+  "weatherSeasonTipMeher": "Harvest season: harvest on dry days and dry grain well before storage.",
+  "weatherAlertHeavyRainTitle": "Heavy rain expected",
+  "weatherAlertHeavyRainBody": "{amount} mm of rain is forecast {day} at {farm}. Check drainage and delay spraying.",
+  "@weatherAlertHeavyRainBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "farm": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherAlertHeatTitle": "Very hot days ahead",
+  "weatherAlertHeatBody": "Up to {temperature} {day} at {farm}. Water early in the morning and protect young plants.",
+  "@weatherAlertHeatBody": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "farm": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherAlertFrostTitle": "Frost risk",
+  "weatherAlertFrostBody": "Temperatures may drop to {temperature} {day} at {farm}. Protect sensitive crops overnight.",
+  "@weatherAlertFrostBody": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "farm": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherAlertWindTitle": "Strong winds",
+  "weatherAlertWindBody": "Winds up to {speed} km/h {day} at {farm}. Avoid spraying and secure shelters.",
+  "@weatherAlertWindBody": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "farm": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherOpenDetails": "Open weather details"
 }

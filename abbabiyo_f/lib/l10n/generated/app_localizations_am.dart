@@ -287,4 +287,263 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get seasonCurrent => 'የአሁኑ ወቅት';
+
+  @override
+  String get farmsTitle => 'የእርሻ ቦታዎቼ';
+
+  @override
+  String get farmsAdd => 'እርሻ ጨምር';
+
+  @override
+  String get farmsAddTitle => 'የእርሻ ቦታ ጨምር';
+
+  @override
+  String get farmsEditTitle => 'የእርሻ ቦታ አርትዕ';
+
+  @override
+  String get farmsEmptyTitle => 'እስካሁን የእርሻ ቦታ የለም';
+
+  @override
+  String get farmsEmptyMessage =>
+      'ለእርሻዎ የአካባቢ የአየር ሁኔታና የግብርና ምክር ለማግኘት የእርሻዎን ቦታ ያክሉ።';
+
+  @override
+  String get farmsActiveHint => 'ንቁ እርሻዎ ለአየር ሁኔታና ለAI ምክሮች ጥቅም ላይ ይውላል።';
+
+  @override
+  String get farmsActiveBadge => 'ንቁ እርሻ';
+
+  @override
+  String get farmsSetActive => 'ንቁ አድርግ';
+
+  @override
+  String farmsActiveChanged(String name) {
+    return '$name አሁን ንቁ እርሻዎ ነው';
+  }
+
+  @override
+  String get farmsDeleteTitle => 'ይህን እርሻ ይሰርዙ?';
+
+  @override
+  String farmsDeleteMessage(String name) {
+    return '$name ከእርሻዎችዎ ይወገዳል።';
+  }
+
+  @override
+  String get farmsDeleted => 'እርሻው ተሰርዟል';
+
+  @override
+  String get farmsSaved => 'እርሻው ተቀምጧል';
+
+  @override
+  String get farmsNameLabel => 'የእርሻ ስም';
+
+  @override
+  String get farmsNameHint => 'ለምሳሌ፦ ከወንዙ አጠገብ ያለው የበቆሎ ማሳ';
+
+  @override
+  String get farmsLocationSection => 'የእርሻው ቦታ';
+
+  @override
+  String get farmsLocationSectionHint =>
+      'ለትክክለኛነት በእርሻዎ ላይ ቆመው የአሁኑን ቦታዎን ይጠቀሙ።';
+
+  @override
+  String get farmsUseCurrentLocation => 'የአሁኑን ቦታዬን ተጠቀም';
+
+  @override
+  String get farmsLocationFound => 'ቦታው ተገኝቷል';
+
+  @override
+  String get farmsManualEntry => 'ወይም መጋጠሚያዎቹን በእጅ ያስገቡ';
+
+  @override
+  String get farmsLatitude => 'ኬክሮስ';
+
+  @override
+  String get farmsLongitude => 'ኬንትሮስ';
+
+  @override
+  String get farmsCoordinatesHelper =>
+      'በኢትዮጵያ ኬክሮስ ከ3 እስከ 15፣ ኬንትሮስ ደግሞ ከ33 እስከ 48 አካባቢ ነው።';
+
+  @override
+  String get farmsSave => 'እርሻውን አስቀምጥ';
+
+  @override
+  String get farmsNotFound => 'ይህ እርሻ ከእንግዲህ የለም።';
+
+  @override
+  String farmsAddedOn(String date) {
+    return 'የተጨመረው $date';
+  }
+
+  @override
+  String farmsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count እርሻዎች',
+      one: '1 እርሻ',
+      zero: 'ምንም እርሻ የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get farmsOpenOnMapTooltip => 'የእርሻ አማራጮች';
+
+  @override
+  String get weatherTitle => 'የአየር ሁኔታ';
+
+  @override
+  String get weatherClear => 'ጥርት ያለ ሰማይ';
+
+  @override
+  String get weatherMainlyClear => 'በአብዛኛው ጥርት ያለ';
+
+  @override
+  String get weatherPartlyCloudy => 'ከፊል ደመናማ';
+
+  @override
+  String get weatherOvercast => 'ደመናማ';
+
+  @override
+  String get weatherFog => 'ጭጋግ';
+
+  @override
+  String get weatherDrizzle => 'ካፊያ';
+
+  @override
+  String get weatherFreezingDrizzle => 'ቀዝቃዛ ካፊያ';
+
+  @override
+  String get weatherRain => 'ዝናብ';
+
+  @override
+  String get weatherFreezingRain => 'ቀዝቃዛ ዝናብ';
+
+  @override
+  String get weatherSnow => 'በረዶ';
+
+  @override
+  String get weatherRainShowers => 'ጊዜያዊ ዝናብ';
+
+  @override
+  String get weatherSnowShowers => 'ጊዜያዊ በረዶ';
+
+  @override
+  String get weatherThunderstorm => 'ነጎድጓዳማ ዝናብ';
+
+  @override
+  String get weatherThunderstormHail => 'ነጎድጓድና በረዶ';
+
+  @override
+  String get weatherUnknown => 'ያልታወቀ';
+
+  @override
+  String weatherFeelsLike(String temperature) {
+    return 'የሚሰማው $temperature';
+  }
+
+  @override
+  String weatherHighLow(String high, String low) {
+    return 'ከፍተኛ $high · ዝቅተኛ $low';
+  }
+
+  @override
+  String get weatherHumidity => 'እርጥበት';
+
+  @override
+  String get weatherWind => 'ንፋስ';
+
+  @override
+  String get weatherRainfall => 'የዝናብ መጠን';
+
+  @override
+  String get weatherRainChance => 'የዝናብ ዕድል';
+
+  @override
+  String get weatherNow => 'አሁን';
+
+  @override
+  String get weatherNext24Hours => 'የሚቀጥሉት 24 ሰዓታት';
+
+  @override
+  String weatherDailyForecast(int days) {
+    return 'የ$days ቀናት ትንበያ';
+  }
+
+  @override
+  String weatherWindSpeed(String speed) {
+    return '$speed ኪ.ሜ/ሰ';
+  }
+
+  @override
+  String weatherMillimeters(String amount) {
+    return '$amount ሚ.ሜ';
+  }
+
+  @override
+  String get weatherNoFarmTitle => 'የአየር ሁኔታን ለማየት እርሻዎን ያክሉ';
+
+  @override
+  String get weatherNoFarmMessage => 'ትንበያዎችን ለእርሻዎ ትክክለኛ ቦታ እናሳያለን።';
+
+  @override
+  String get weatherAddFarm => 'እርሻ ጨምር';
+
+  @override
+  String get weatherManageFarms => 'እርሻዎችን አስተዳድር';
+
+  @override
+  String get weatherSeasonTipBega =>
+      'ደረቅ ወቅት፦ መስኖን ያቅዱ፣ መሬቱን ያዘጋጁ፣ የተከማቸ እህልን ከተባይ ይጠብቁ።';
+
+  @override
+  String get weatherSeasonTipBelg =>
+      'አጭር የዝናብ ወቅት፦ ቀደምት ሰብሎችን ለመዝራትና ማዳበሪያ ለመጨመር ጥሩ ጊዜ ነው።';
+
+  @override
+  String get weatherSeasonTipKiremt =>
+      'ዋና የዝናብ ወቅት፦ የውሃ መቋጠርን፣ አረምንና የፈንገስ በሽታዎችን ይከታተሉ።';
+
+  @override
+  String get weatherSeasonTipMeher =>
+      'የመከር ወቅት፦ በደረቅ ቀናት ይሰብስቡና ከማከማቸትዎ በፊት እህሉን በደንብ ያድርቁ።';
+
+  @override
+  String get weatherAlertHeavyRainTitle => 'ከባድ ዝናብ ይጠበቃል';
+
+  @override
+  String weatherAlertHeavyRainBody(String amount, String day, String farm) {
+    return '$day በ$farm $amount ሚ.ሜ ዝናብ ይጠበቃል። የውሃ መውረጃን ያረጋግጡና መርጨትን ያዘግዩ።';
+  }
+
+  @override
+  String get weatherAlertHeatTitle => 'በጣም ሞቃታማ ቀናት ይጠበቃሉ';
+
+  @override
+  String weatherAlertHeatBody(String temperature, String day, String farm) {
+    return '$day በ$farm እስከ $temperature ይደርሳል። በማለዳ ውሃ ያጠጡና ወጣት ተክሎችን ይጠብቁ።';
+  }
+
+  @override
+  String get weatherAlertFrostTitle => 'የውርጭ ስጋት';
+
+  @override
+  String weatherAlertFrostBody(String temperature, String day, String farm) {
+    return '$day በ$farm የሙቀት መጠኑ እስከ $temperature ሊወርድ ይችላል። ስሱ ሰብሎችን በሌሊት ይጠብቁ።';
+  }
+
+  @override
+  String get weatherAlertWindTitle => 'ኃይለኛ ንፋስ';
+
+  @override
+  String weatherAlertWindBody(String speed, String day, String farm) {
+    return '$day በ$farm እስከ $speed ኪ.ሜ/ሰ የሚደርስ ንፋስ። መርጨትን ያስወግዱና መጠለያዎችን ያጠናክሩ።';
+  }
+
+  @override
+  String get weatherOpenDetails => 'የአየር ሁኔታ ዝርዝር ክፈት';
 }

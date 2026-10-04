@@ -25,6 +25,7 @@ List<Override> baseOverrides({
   Map<String, Object>? storage,
   SessionStore? sessionStore,
   AppConfig config = testConfig,
+  bool onboardingCompleted = true,
 }) {
   MockDelay.enabled = false;
   return [
@@ -32,7 +33,7 @@ List<Override> baseOverrides({
     keyValueStoreProvider.overrideWithValue(
       InMemoryKeyValueStore({
         StorageKeys.language: language.code,
-        StorageKeys.onboardingCompleted: true,
+        StorageKeys.onboardingCompleted: onboardingCompleted,
         ...?storage,
       }),
     ),

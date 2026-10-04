@@ -579,6 +579,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Current season'**
   String get seasonCurrent;
+
+  /// No description provided for @farmsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My farms'**
+  String get farmsTitle;
+
+  /// No description provided for @farmsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add farm'**
+  String get farmsAdd;
+
+  /// No description provided for @farmsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add farm location'**
+  String get farmsAddTitle;
+
+  /// No description provided for @farmsEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit farm location'**
+  String get farmsEditTitle;
+
+  /// No description provided for @farmsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No farms yet'**
+  String get farmsEmptyTitle;
+
+  /// No description provided for @farmsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your farm\'s location to get local weather and farming advice for it.'**
+  String get farmsEmptyMessage;
+
+  /// No description provided for @farmsActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active farm is used for weather and AI recommendations.'**
+  String get farmsActiveHint;
+
+  /// No description provided for @farmsActiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Active farm'**
+  String get farmsActiveBadge;
+
+  /// No description provided for @farmsSetActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as active'**
+  String get farmsSetActive;
+
+  /// No description provided for @farmsActiveChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now your active farm'**
+  String farmsActiveChanged(String name);
+
+  /// No description provided for @farmsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this farm?'**
+  String get farmsDeleteTitle;
+
+  /// No description provided for @farmsDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be removed from your farms.'**
+  String farmsDeleteMessage(String name);
+
+  /// No description provided for @farmsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm deleted'**
+  String get farmsDeleted;
+
+  /// No description provided for @farmsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm saved'**
+  String get farmsSaved;
+
+  /// No description provided for @farmsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm name'**
+  String get farmsNameLabel;
+
+  /// No description provided for @farmsNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Maize field near the river'**
+  String get farmsNameHint;
+
+  /// No description provided for @farmsLocationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm location'**
+  String get farmsLocationSection;
+
+  /// No description provided for @farmsLocationSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand on your farm and use your current location for the best accuracy.'**
+  String get farmsLocationSectionHint;
+
+  /// No description provided for @farmsUseCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get farmsUseCurrentLocation;
+
+  /// No description provided for @farmsLocationFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Location found'**
+  String get farmsLocationFound;
+
+  /// No description provided for @farmsManualEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Or enter the coordinates manually'**
+  String get farmsManualEntry;
+
+  /// No description provided for @farmsLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get farmsLatitude;
+
+  /// No description provided for @farmsLongitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get farmsLongitude;
+
+  /// No description provided for @farmsCoordinatesHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'In Ethiopia, latitude is about 3 to 15 and longitude about 33 to 48.'**
+  String get farmsCoordinatesHelper;
+
+  /// No description provided for @farmsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save farm'**
+  String get farmsSave;
+
+  /// No description provided for @farmsNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This farm no longer exists.'**
+  String get farmsNotFound;
+
+  /// No description provided for @farmsAddedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}'**
+  String farmsAddedOn(String date);
+
+  /// No description provided for @farmsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No farms} =1{1 farm} other{{count} farms}}'**
+  String farmsCount(int count);
+
+  /// No description provided for @farmsOpenOnMapTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm options'**
+  String get farmsOpenOnMapTooltip;
+
+  /// No description provided for @weatherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get weatherTitle;
+
+  /// No description provided for @weatherClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear sky'**
+  String get weatherClear;
+
+  /// No description provided for @weatherMainlyClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Mainly clear'**
+  String get weatherMainlyClear;
+
+  /// No description provided for @weatherPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly cloudy'**
+  String get weatherPartlyCloudy;
+
+  /// No description provided for @weatherOvercast.
+  ///
+  /// In en, this message translates to:
+  /// **'Overcast'**
+  String get weatherOvercast;
+
+  /// No description provided for @weatherFog.
+  ///
+  /// In en, this message translates to:
+  /// **'Fog'**
+  String get weatherFog;
+
+  /// No description provided for @weatherDrizzle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drizzle'**
+  String get weatherDrizzle;
+
+  /// No description provided for @weatherFreezingDrizzle.
+  ///
+  /// In en, this message translates to:
+  /// **'Freezing drizzle'**
+  String get weatherFreezingDrizzle;
+
+  /// No description provided for @weatherRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get weatherRain;
+
+  /// No description provided for @weatherFreezingRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Freezing rain'**
+  String get weatherFreezingRain;
+
+  /// No description provided for @weatherSnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow'**
+  String get weatherSnow;
+
+  /// No description provided for @weatherRainShowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain showers'**
+  String get weatherRainShowers;
+
+  /// No description provided for @weatherSnowShowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow showers'**
+  String get weatherSnowShowers;
+
+  /// No description provided for @weatherThunderstorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Thunderstorm'**
+  String get weatherThunderstorm;
+
+  /// No description provided for @weatherThunderstormHail.
+  ///
+  /// In en, this message translates to:
+  /// **'Thunderstorm with hail'**
+  String get weatherThunderstormHail;
+
+  /// No description provided for @weatherUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get weatherUnknown;
+
+  /// No description provided for @weatherFeelsLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels like {temperature}'**
+  String weatherFeelsLike(String temperature);
+
+  /// No description provided for @weatherHighLow.
+  ///
+  /// In en, this message translates to:
+  /// **'H {high} · L {low}'**
+  String weatherHighLow(String high, String low);
+
+  /// No description provided for @weatherHumidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity'**
+  String get weatherHumidity;
+
+  /// No description provided for @weatherWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind'**
+  String get weatherWind;
+
+  /// No description provided for @weatherRainfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainfall'**
+  String get weatherRainfall;
+
+  /// No description provided for @weatherRainChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Chance of rain'**
+  String get weatherRainChance;
+
+  /// No description provided for @weatherNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get weatherNow;
+
+  /// No description provided for @weatherNext24Hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 24 hours'**
+  String get weatherNext24Hours;
+
+  /// No description provided for @weatherDailyForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day forecast'**
+  String weatherDailyForecast(int days);
+
+  /// No description provided for @weatherWindSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed} km/h'**
+  String weatherWindSpeed(String speed);
+
+  /// No description provided for @weatherMillimeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} mm'**
+  String weatherMillimeters(String amount);
+
+  /// No description provided for @weatherNoFarmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your farm to see the weather'**
+  String get weatherNoFarmTitle;
+
+  /// No description provided for @weatherNoFarmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We show forecasts for the exact location of your farm.'**
+  String get weatherNoFarmMessage;
+
+  /// No description provided for @weatherAddFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add farm'**
+  String get weatherAddFarm;
+
+  /// No description provided for @weatherManageFarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage farms'**
+  String get weatherManageFarms;
+
+  /// No description provided for @weatherSeasonTipBega.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry season: plan irrigation, prepare land and protect stored grain from pests.'**
+  String get weatherSeasonTipBega;
+
+  /// No description provided for @weatherSeasonTipBelg.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rains: a good time to plant early crops and apply fertilizer.'**
+  String get weatherSeasonTipBelg;
+
+  /// No description provided for @weatherSeasonTipKiremt.
+  ///
+  /// In en, this message translates to:
+  /// **'Main rains: watch for waterlogging, weeds and fungal diseases.'**
+  String get weatherSeasonTipKiremt;
+
+  /// No description provided for @weatherSeasonTipMeher.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest season: harvest on dry days and dry grain well before storage.'**
+  String get weatherSeasonTipMeher;
+
+  /// No description provided for @weatherAlertHeavyRainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy rain expected'**
+  String get weatherAlertHeavyRainTitle;
+
+  /// No description provided for @weatherAlertHeavyRainBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} mm of rain is forecast {day} at {farm}. Check drainage and delay spraying.'**
+  String weatherAlertHeavyRainBody(String amount, String day, String farm);
+
+  /// No description provided for @weatherAlertHeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Very hot days ahead'**
+  String get weatherAlertHeatTitle;
+
+  /// No description provided for @weatherAlertHeatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {temperature} {day} at {farm}. Water early in the morning and protect young plants.'**
+  String weatherAlertHeatBody(String temperature, String day, String farm);
+
+  /// No description provided for @weatherAlertFrostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frost risk'**
+  String get weatherAlertFrostTitle;
+
+  /// No description provided for @weatherAlertFrostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperatures may drop to {temperature} {day} at {farm}. Protect sensitive crops overnight.'**
+  String weatherAlertFrostBody(String temperature, String day, String farm);
+
+  /// No description provided for @weatherAlertWindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong winds'**
+  String get weatherAlertWindTitle;
+
+  /// No description provided for @weatherAlertWindBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Winds up to {speed} km/h {day} at {farm}. Avoid spraying and secure shelters.'**
+  String weatherAlertWindBody(String speed, String day, String farm);
+
+  /// No description provided for @weatherOpenDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Open weather details'**
+  String get weatherOpenDetails;
 }
 
 class _AppLocalizationsDelegate
