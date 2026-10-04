@@ -86,7 +86,7 @@ class MessageBubble extends ConsumerWidget {
           mainAxisAlignment: isUser
               ? MainAxisAlignment.end
               : MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (!isUser) ...[
               const AiAvatar(size: 28),

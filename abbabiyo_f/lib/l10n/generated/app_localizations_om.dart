@@ -1189,7 +1189,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get authAccountSection => 'Bal\'ina akkaawuntii';
 
   @override
-  String get authLocationSection => 'Eessatti qonnaa qonnatta?';
+  String get authLocationSection => 'Eessatti qotatta?';
 
   @override
   String get authRegion => 'Naannoo';

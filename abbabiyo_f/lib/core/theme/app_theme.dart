@@ -15,7 +15,11 @@ abstract final class AppTheme {
 
   static ThemeData _build(ColorScheme scheme, AppSemanticColors semantic) {
     final base = ThemeData(colorScheme: scheme, useMaterial3: true);
-    final text = _textTheme(base.textTheme, scheme);
+    // ThemeData.textTheme only carries colors; sizes are added when the theme
+    // is localized. Component themes below need full styles, so start from
+    // the Material 3 size geometry.
+    final geometry = Typography.material2021(colorScheme: scheme).englishLike;
+    final text = _textTheme(geometry.merge(base.textTheme), scheme);
     final isDark = scheme.brightness == Brightness.dark;
 
     return base.copyWith(

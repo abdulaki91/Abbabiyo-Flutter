@@ -53,24 +53,27 @@ class QuickActionsGrid extends StatelessWidget {
       ),
     ];
 
+    final tiles = [
+      for (final (icon, label, color, onTap) in actions)
+        _ActionTile(icon: icon, label: label, color: color, onTap: onTap),
+    ];
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = constraints.maxWidth >= 560 ? 6 : 3;
-        const spacing = AppSpacing.sm;
-        final width =
-            (constraints.maxWidth - spacing * (columns - 1)) / columns;
-        return Wrap(
-          spacing: spacing,
-          runSpacing: spacing,
+        // Rows of equal-height tiles, even when one label wraps to 2 lines.
+        return Column(
+          spacing: AppSpacing.sm,
           children: [
-            for (final (icon, label, color, onTap) in actions)
-              SizedBox(
-                width: width,
-                child: _ActionTile(
-                  icon: icon,
-                  label: label,
-                  color: color,
-                  onTap: onTap,
+            for (var i = 0; i < tiles.length; i += columns)
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppSpacing.sm,
+                  children: [
+                    for (final tile in tiles.skip(i).take(columns))
+                      Expanded(child: tile),
+                  ],
                 ),
               ),
           ],
