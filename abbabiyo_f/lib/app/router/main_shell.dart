@@ -1,12 +1,14 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../features/notifications/providers/notifications_providers.dart';
 
 /// Bottom navigation (phones) / navigation rail (tablets) around the five
 /// main tabs. Each tab keeps its own navigation stack.
-class MainShell extends StatelessWidget {
+class MainShell extends ConsumerWidget {
   const MainShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
@@ -15,7 +17,9 @@ class MainShell extends StatelessWidget {
       shell.goBranch(index, initialLocation: index == shell.currentIndex);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Fills the notifications inbox from app events while signed in.
+    ref.watch(notificationGeneratorProvider);
     final l10n = context.l10n;
     final destinations = [
       (l10n.navHome, Icons.home_outlined, Icons.home_rounded),

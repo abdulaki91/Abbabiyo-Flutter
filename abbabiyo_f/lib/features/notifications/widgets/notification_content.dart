@@ -103,4 +103,3 @@ final class NotificationContent {
   /// Where tapping the notification navigates (null: nowhere).
   final String? route;
 }
-
