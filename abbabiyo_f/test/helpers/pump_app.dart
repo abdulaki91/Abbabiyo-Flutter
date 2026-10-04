@@ -26,16 +26,18 @@ List<Override> baseOverrides({
   SessionStore? sessionStore,
   AppConfig config = testConfig,
   bool onboardingCompleted = true,
+  KeyValueStore? keyValueStore,
 }) {
   MockDelay.enabled = false;
   return [
     appConfigProvider.overrideWithValue(config),
     keyValueStoreProvider.overrideWithValue(
-      InMemoryKeyValueStore({
-        StorageKeys.language: language.code,
-        StorageKeys.onboardingCompleted: onboardingCompleted,
-        ...?storage,
-      }),
+      keyValueStore ??
+          InMemoryKeyValueStore({
+            StorageKeys.language: language.code,
+            StorageKeys.onboardingCompleted: onboardingCompleted,
+            ...?storage,
+          }),
     ),
     sessionStoreProvider.overrideWithValue(
       sessionStore ?? InMemorySessionStore(),

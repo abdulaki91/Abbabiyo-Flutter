@@ -93,8 +93,7 @@ void main() {
       store = InMemoryKeyValueStore();
       final c = ProviderContainer(
         overrides: [
-          ...baseOverrides(),
-          keyValueStoreProvider.overrideWithValue(store),
+          ...baseOverrides(keyValueStore: store),
           currentUserIdProvider.overrideWithValue(3),
           chatRepositoryProvider.overrideWithValue(repository),
         ],
