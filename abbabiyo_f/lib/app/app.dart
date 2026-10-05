@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,6 +28,26 @@ class AbbAbiyoApp extends ConsumerWidget {
       supportedLocales: AppLanguage.supportedLocales,
       localizationsDelegates: appLocalizationsDelegates,
       routerConfig: router,
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: _systemBarsStyle(Theme.of(context).brightness),
+        child: child!,
+      ),
+    );
+  }
+
+  /// System bar icons that follow the app theme (not the OS theme). Android
+  /// keeps its contrast scrim behind 3-button navigation, and it now matches
+  /// the theme too.
+  static SystemUiOverlayStyle _systemBarsStyle(Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    final iconBrightness = isDark ? Brightness.light : Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: iconBrightness,
+      statusBarBrightness: brightness,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarDividerColor: Colors.transparent,
+      systemNavigationBarIconBrightness: iconBrightness,
     );
   }
 }

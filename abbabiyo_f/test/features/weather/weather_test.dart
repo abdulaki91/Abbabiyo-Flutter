@@ -131,6 +131,10 @@ void main() {
     // The mock repository's farms; the newest is active by default.
     expect(find.text('Teff field, Bishoftu'), findsWidgets);
     expect(find.text(enL10n.weatherNext24Hours), findsOneWidget);
-    expect(find.text('25°'), findsWidgets);
+    final current = WeatherMockData.forecast(
+      locationName: 'Teff field, Bishoftu',
+      now: DateTime.now(),
+    ).current;
+    expect(find.text('${current.temperature.round()}°'), findsWidgets);
   });
 }

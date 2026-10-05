@@ -69,7 +69,8 @@ enum WeatherCondition {
 
   IconData icon({bool isDay = true}) => switch (this) {
     clear => isDay ? Icons.wb_sunny_rounded : Icons.nightlight_round,
-    mainlyClear || partlyCloudy =>
+    mainlyClear => isDay ? Icons.wb_sunny_outlined : Icons.nightlight_outlined,
+    partlyCloudy =>
       isDay ? Icons.wb_cloudy_outlined : Icons.nights_stay_outlined,
     overcast => Icons.cloud_rounded,
     fog => Icons.foggy,

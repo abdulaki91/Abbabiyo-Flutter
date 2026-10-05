@@ -106,6 +106,9 @@ class _FarmWeather extends ConsumerWidget {
                     return ChoiceChip(
                       label: Text(item.name),
                       avatar: const Icon(Icons.agriculture_outlined, size: 18),
+                      // The selected color is enough; a checkmark would cover
+                      // the avatar icon.
+                      showCheckmark: false,
                       selected: item.id == farm.id,
                       onSelected: (_) => ref
                           .read(selectedFarmIdProvider.notifier)

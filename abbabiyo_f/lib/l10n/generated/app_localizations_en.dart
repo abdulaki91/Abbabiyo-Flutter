@@ -113,7 +113,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String commonUpdatedAt(String time) {
-    return 'Updated $time';
+    return 'Updated: $time';
   }
 
   @override

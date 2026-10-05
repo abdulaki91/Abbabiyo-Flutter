@@ -40,7 +40,7 @@
   "commonCopied": "Copied to clipboard",
   "commonShowMore": "Show more",
   "commonShowLess": "Show less",
-  "commonUpdatedAt": "Updated {time}",
+  "commonUpdatedAt": "Updated: {time}",
   "@commonUpdatedAt": {
     "description": "Last-updated label; time is an already formatted relative time.",
     "placeholders": {

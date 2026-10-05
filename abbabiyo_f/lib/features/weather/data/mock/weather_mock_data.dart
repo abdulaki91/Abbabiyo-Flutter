@@ -75,19 +75,22 @@ abstract final class WeatherMockData {
   }) {
     final today = DateTime(now.year, now.month, now.day);
     final hourStart = DateTime(now.year, now.month, now.day, now.hour);
+    // Current conditions follow the same daily curve as the hourly forecast,
+    // so "now" matches the first hourly slot.
+    final temperature = _hourlyTemperature(now.hour);
     return WeatherForecast(
       locationName: locationName,
       timezone: 'Africa/Addis_Ababa',
       fetchedAt: now,
       current: CurrentWeather(
         time: now,
-        temperature: 24.6,
-        apparentTemperature: 25.1,
+        temperature: temperature,
+        apparentTemperature: temperature + 0.5,
         humidity: 58,
         windSpeed: 14.4,
         windDirection: 120,
         precipitation: 0,
-        condition: WeatherCondition.partlyCloudy,
+        condition: _hourlyCondition(now.hour),
         isDay: now.hour >= 6 && now.hour < 19,
       ),
       hourly: [

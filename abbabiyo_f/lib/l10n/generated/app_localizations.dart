@@ -307,7 +307,7 @@ abstract class AppLocalizations {
   /// Last-updated label; time is an already formatted relative time.
   ///
   /// In en, this message translates to:
-  /// **'Updated {time}'**
+  /// **'Updated: {time}'**
   String commonUpdatedAt(String time);
 
   /// Banner shown when the app runs with mock data.
