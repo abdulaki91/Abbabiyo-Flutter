@@ -12,14 +12,12 @@ import '../../../core/storage/key_value_store.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../data/diagnosis_history_repository.dart';
 import '../data/disease_detection_api_repository.dart';
-import '../data/disease_detection_mock_repository.dart';
 import '../data/disease_detection_repository.dart';
 import '../models/diagnosis.dart';
 
 final diseaseDetectionRepositoryProvider = Provider<DiseaseDetectionRepository>(
   (ref) {
     final config = ref.watch(appConfigProvider);
-    if (config.useMockData) return MockDiseaseDetectionRepository();
     return ApiDiseaseDetectionRepository(
       client: ref.watch(apiClientProvider),
       dio: ref.watch(externalDioProvider),

@@ -16,6 +16,9 @@ enum ApiErrorCode {
   phoneAlreadyRegistered,
   currentPasswordIncorrect,
   passwordChangeUnavailable,
+  resetCodeInvalid,
+  tooManyRequests,
+  smsFailed,
   aiQuotaExceeded,
   aiRateLimited,
   aiUnavailable,
@@ -23,7 +26,6 @@ enum ApiErrorCode {
   invalidImage,
   imageTooLarge,
   farmCoordinatesMissing,
-  featureUnavailable,
   locationPermissionDenied,
   locationServiceDisabled,
   server,
@@ -33,10 +35,6 @@ enum ApiErrorCode {
 /// The single exception type thrown by repositories.
 final class ApiException implements Exception {
   const ApiException(this.code, {this.message, this.statusCode, this.cause});
-
-  /// Thrown by API implementations of features the backend does not support.
-  const ApiException.featureUnavailable([String? message])
-    : this(ApiErrorCode.featureUnavailable, message: message);
 
   final ApiErrorCode code;
 
@@ -61,10 +59,26 @@ final class ApiException implements Exception {
       'ApiException($code, status: $statusCode, message: $message)';
 }
 
-/// Maps the backend's status + message pairs to [ApiErrorCode]s.
-/// See CONTRACT.md §0 / docs/BACKEND_INTEGRATION.md.
+/// Maps backend errors to [ApiErrorCode]s: by `error.code` when the endpoint
+/// sends one (newer endpoints such as password reset), otherwise by the
+/// status + message pair. See docs/BACKEND_INTEGRATION.md.
 abstract final class ApiErrorMapper {
-  static ApiErrorCode fromResponse(int? status, String? message) {
+  static ApiErrorCode fromResponse(
+    int? status,
+    String? message, {
+    String? errorCode,
+  }) {
+    switch (errorCode) {
+      case 'RESET_CODE_INVALID':
+        return ApiErrorCode.resetCodeInvalid;
+      case 'TOO_MANY_REQUESTS':
+        return ApiErrorCode.tooManyRequests;
+      case 'SMS_SEND_FAILED':
+        return ApiErrorCode.smsFailed;
+      case 'VALIDATION_ERROR':
+        return ApiErrorCode.validation;
+    }
+
     final text = (message ?? '').toLowerCase();
 
     if (status == 401) return ApiErrorCode.unauthorized;

@@ -3,7 +3,9 @@ import 'package:abbabiyo_f/core/network/api_exception.dart';
 import 'package:abbabiyo_f/core/storage/session_store.dart';
 import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
 import 'package:abbabiyo_f/features/community/data/community_api_repository.dart';
-import 'package:abbabiyo_f/features/community/data/community_mock_repository.dart';
+
+import '../../fakes/community/fake_community_repository.dart';
+
 import 'package:abbabiyo_f/features/community/models/post.dart';
 import 'package:abbabiyo_f/features/community/providers/community_providers.dart';
 import 'package:abbabiyo_f/features/community/screens/community_screen.dart';
@@ -27,7 +29,7 @@ const _postJson = {
 };
 
 /// Mock repository whose like endpoint fails.
-final class _FailingLikes extends MockCommunityRepository {
+final class _FailingLikes extends FakeCommunityRepository {
   _FailingLikes() : super(me: const PostAuthor(id: 1, name: 'Chaltu'));
 
   @override
@@ -94,13 +96,13 @@ void main() {
   });
 
   group('CommunityFeedNotifier', () {
-    ProviderContainer container({MockCommunityRepository? repository}) {
+    ProviderContainer container({FakeCommunityRepository? repository}) {
       final c = ProviderContainer(
         overrides: [
-          ...baseOverrides(),
+          ...baseOverrides(
+            repositories: fakeRepositoryOverrides(community: repository),
+          ),
           currentUserIdProvider.overrideWithValue(1),
-          if (repository != null)
-            communityRepositoryProvider.overrideWithValue(repository),
         ],
       );
       addTearDown(c.dispose);

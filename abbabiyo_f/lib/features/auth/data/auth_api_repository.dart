@@ -1,5 +1,4 @@
 import '../../../core/network/api_client.dart';
-import '../../../core/network/api_exception.dart';
 import '../../../core/network/json.dart';
 import '../models/user.dart';
 import 'auth_repository.dart';
@@ -39,20 +38,42 @@ final class ApiAuthRepository implements AuthRepository {
   }
 }
 
-/// BACKEND GAP: no `/api/auth/forgot-password` or `/api/auth/reset-password`
-/// endpoints exist. Expected shapes are documented in
-/// docs/BACKEND_INTEGRATION.md; implement them here once available.
 final class ApiPasswordResetRepository implements PasswordResetRepository {
-  const ApiPasswordResetRepository();
+  ApiPasswordResetRepository(this._client);
+
+  final ApiClient _client;
+
+  /// Used when the response has no `resendAfterSeconds`.
+  static const defaultResendAfter = Duration(seconds: 60);
 
   @override
-  Future<void> requestResetCode(String phoneNumber) async =>
-      throw const ApiException.featureUnavailable('Password reset');
+  Future<Duration> requestResetCode(
+    String phoneNumber, {
+    required String languageCode,
+  }) async {
+    final data = await _client.post(
+      '/auth/forgot-password',
+      body: {'phoneNumber': phoneNumber, 'language': languageCode},
+      authenticated: false,
+    );
+    final seconds = asJsonMap(data).readIntOrNull('resendAfterSeconds');
+    return seconds == null ? defaultResendAfter : Duration(seconds: seconds);
+  }
 
   @override
   Future<void> resetPassword({
     required String phoneNumber,
     required String code,
     required String newPassword,
-  }) async => throw const ApiException.featureUnavailable('Password reset');
+  }) async {
+    await _client.post(
+      '/auth/reset-password',
+      body: {
+        'phoneNumber': phoneNumber,
+        'code': code,
+        'newPassword': newPassword,
+      },
+      authenticated: false,
+    );
+  }
 }

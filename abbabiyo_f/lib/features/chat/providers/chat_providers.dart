@@ -8,18 +8,14 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/storage/key_value_store.dart';
 import '../../auth/providers/auth_providers.dart';
-import '../data/chat_mock_repository.dart';
 import '../data/chat_repository.dart';
 import '../models/chat_models.dart';
 
 final chatRepositoryProvider = Provider<ChatRepository>((ref) {
-  final config = ref.watch(appConfigProvider);
-  return config.useMockData
-      ? const MockChatRepository()
-      : ApiChatRepository(
-          ref.watch(apiClientProvider),
-          timeout: config.aiReceiveTimeout,
-        );
+  return ApiChatRepository(
+    ref.watch(apiClientProvider),
+    timeout: ref.watch(appConfigProvider).aiReceiveTimeout,
+  );
 });
 
 final conversationStoreProvider = Provider<ConversationStore>(

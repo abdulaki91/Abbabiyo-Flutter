@@ -1,10 +1,10 @@
-import 'package:abbabiyo_f/core/config/app_config.dart';
 import 'package:abbabiyo_f/core/l10n/l10n.dart';
 import 'package:abbabiyo_f/core/storage/key_value_store.dart';
 import 'package:abbabiyo_f/core/theme/app_colors.dart';
 import 'package:abbabiyo_f/core/theme/app_semantic_colors.dart';
 import 'package:abbabiyo_f/core/utils/formatters.dart';
 import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo_f/features/notifications/data/notifications_repository.dart';
 import 'package:abbabiyo_f/features/notifications/models/app_notification.dart';
 import 'package:abbabiyo_f/features/notifications/providers/notifications_providers.dart';
 import 'package:abbabiyo_f/features/notifications/screens/notifications_screen.dart';
@@ -12,14 +12,8 @@ import 'package:abbabiyo_f/features/notifications/widgets/notification_content.d
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/notifications/notifications_test_data.dart';
 import '../../helpers/pump_app.dart';
-
-const _realConfig = AppConfig(
-  apiBaseUrl: 'https://api.test',
-  useMockData: false,
-  diseaseDetectorUrl: '',
-  openMeteoBaseUrl: '',
-);
 
 AppNotification _item(String id, {bool read = false}) => AppNotification(
   id: id,
@@ -35,7 +29,7 @@ void main() {
     ProviderContainer container({int userId = 1}) {
       final c = ProviderContainer(
         overrides: [
-          ...baseOverrides(config: _realConfig, keyValueStore: store),
+          ...baseOverrides(keyValueStore: store),
           currentUserIdProvider.overrideWithValue(userId),
         ],
       );
@@ -64,17 +58,6 @@ void main() {
           .add(_item('x'));
       expect(container(userId: 1).read(notificationsProvider), hasLength(1));
       expect(container(userId: 2).read(notificationsProvider), isEmpty);
-    });
-
-    test('demo mode seeds a realistic inbox', () {
-      final c = ProviderContainer(
-        overrides: [
-          ...baseOverrides(keyValueStore: store),
-          currentUserIdProvider.overrideWithValue(1),
-        ],
-      );
-      addTearDown(c.dispose);
-      expect(c.read(notificationsProvider), isNotEmpty);
     });
   });
 
@@ -133,9 +116,13 @@ void main() {
   testWidgets('notifications screen shows items and marks all read', (
     tester,
   ) async {
+    final store = InMemoryKeyValueStore();
+    await LocalNotificationsRepository(store)
+        .save(1, NotificationsTestData.seed(DateTime.now()));
     await pumpApp(
       tester,
       const NotificationsScreen(),
+      keyValueStore: store,
       overrides: [currentUserIdProvider.overrideWithValue(1)],
     );
     await tester.pumpAndSettle();
@@ -151,7 +138,6 @@ void main() {
     await pumpApp(
       tester,
       const NotificationsScreen(),
-      config: _realConfig,
       overrides: [currentUserIdProvider.overrideWithValue(1)],
     );
     await tester.pumpAndSettle();

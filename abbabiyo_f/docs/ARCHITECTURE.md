@@ -8,21 +8,20 @@ screens / widgets   →   providers (Riverpod)   →   repositories (interfaces)
 ```
 
 - **UI never talks to the network.** Screens and widgets read providers. Providers call repository interfaces. Only `data/*_api_repository.dart` files use the API client.
-- **One provider per repository picks the implementation:**
+- **One provider per repository** builds the real implementation:
   ```dart
-  final farmsRepositoryProvider = Provider<FarmsRepository>((ref) =>
-      ref.watch(appConfigProvider).useMockData
-          ? MockFarmsRepository()
-          : ApiFarmsRepository(ref.watch(apiClientProvider)));
+  final farmsRepositoryProvider = Provider<FarmsRepository>(
+    (ref) => ApiFarmsRepository(ref.watch(apiClientProvider)),
+  );
   ```
-  Tests override these providers with fakes.
+  The app ships no sample data. Tests replace these providers with the in-memory fakes in `test/fakes/` (`fakeRepositoryOverrides()` in `test/helpers/`).
 - **Features** (`lib/features/<name>/`) are vertical slices: `models/`, `data/`, `providers/`, `screens/`, `widgets/`. They import each other only through models and providers (e.g. the home dashboard watches `selectedFarmWeatherProvider` from `weather`).
 
 ## Core building blocks (`lib/core`)
 
 | Area | Files | Notes |
 |---|---|---|
-| Config | `config/app_config.dart` | `--dart-define` values (API URL, mock mode, timeouts) |
+| Config | `config/app_config.dart` | `--dart-define` values (API URL, external services, timeouts) |
 | Network | `network/api_client.dart`, `api_exception.dart`, `json.dart`, `multipart.dart` | Unwraps `{success, data}`; maps the backend's status + message pairs to `ApiErrorCode`; emits "unauthorized" on 401; tolerant JSON readers; image upload parts the backend accepts |
 | Storage | `storage/session_store.dart`, `key_value_store.dart` | JWT and cached user in secure storage; settings and on-device history in SharedPreferences (namespaced per user) |
 | Settings | `settings/app_settings.dart` | Language, theme, calendar, weather alerts, onboarding |
@@ -62,8 +61,8 @@ screens / widgets   →   providers (Riverpod)   →   repositories (interfaces)
 ## Adding a feature
 
 1. Create `lib/features/<name>/{models,data,providers,screens,widgets}`.
-2. Define the repository interface. Implement the API version (following the real backend contract) and a mock version with fixtures in `data/mock/`.
-3. Add one repository provider that picks the implementation, plus the state providers.
+2. Define the repository interface and implement the API version (following the real backend contract). Add an in-memory fake in `test/fakes/` and register it in `fakeRepositoryOverrides()`.
+3. Add the repository provider, plus the state providers.
 4. Add routes in `app/router/app_routes.dart` and `app_router.dart`, with a navigation helper.
 5. Add ARB keys in all three languages, then run `flutter gen-l10n`.
 6. Add tests: models from real JSON, API repository with `FakeHttpAdapter`, notifiers with fakes, and the main widget states.

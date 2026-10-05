@@ -57,6 +57,21 @@ class RecommendationsSection extends ConsumerWidget {
                       key: const ValueKey('empty'),
                     )
                   : _Tips(key: const ValueKey('tips'), recommendations: value),
+            // While reloading (e.g. after the first farm is added) the
+            // previous "no farm" result is kept, so check loading and errors
+            // before it.
+            AsyncValue(isLoading: true) => const _TipsLoading(
+              key: ValueKey('loading'),
+            ),
+            AsyncValue(:final error?) => AppCard(
+              key: const ValueKey('error'),
+              outlined: true,
+              child: ErrorView(
+                error: error,
+                compact: true,
+                onRetry: () => ref.invalidate(farmRecommendationsProvider),
+              ),
+            ),
             AsyncValue(hasValue: true) => AppCard(
               key: const ValueKey('no-farm'),
               outlined: true,
@@ -71,15 +86,6 @@ class RecommendationsSection extends ConsumerWidget {
                     onPressed: context.pushNewFarm,
                   ),
                 ],
-              ),
-            ),
-            AsyncValue(:final error?) => AppCard(
-              key: const ValueKey('error'),
-              outlined: true,
-              child: ErrorView(
-                error: error,
-                compact: true,
-                onRetry: () => ref.invalidate(farmRecommendationsProvider),
               ),
             ),
             _ => const _TipsLoading(key: ValueKey('loading')),

@@ -4,32 +4,21 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/config/app_config.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/json.dart';
 import '../../../core/storage/session_store.dart';
 import '../data/auth_api_repository.dart';
-import '../data/auth_mock_repository.dart';
 import '../data/auth_repository.dart';
 import '../models/user.dart';
 
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  final config = ref.watch(appConfigProvider);
-  return config.useMockData
-      ? MockAuthRepository()
-      : ApiAuthRepository(ref.watch(apiClientProvider));
-});
+final authRepositoryProvider = Provider<AuthRepository>(
+  (ref) => ApiAuthRepository(ref.watch(apiClientProvider)),
+);
 
-final passwordResetRepositoryProvider = Provider<PasswordResetRepository>((
-  ref,
-) {
-  final config = ref.watch(appConfigProvider);
-  // BACKEND GAP: no reset endpoints yet (docs/BACKEND_INTEGRATION.md).
-  return config.useMockData
-      ? const MockPasswordResetRepository()
-      : const ApiPasswordResetRepository();
-});
+final passwordResetRepositoryProvider = Provider<PasswordResetRepository>(
+  (ref) => ApiPasswordResetRepository(ref.watch(apiClientProvider)),
+);
 
 /// Why the user is signed out (shown on the login screen).
 enum AuthExitReason { loggedOut, sessionExpired, accountDeleted }

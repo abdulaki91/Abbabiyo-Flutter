@@ -180,7 +180,7 @@ class SettingsScreen extends ConsumerWidget {
                       const SizedBox(height: AppSpacing.md),
                       Text(
                         '${l10n.settingsDataSource}: '
-                        '${config.useMockData ? l10n.settingsDemoData : Uri.parse(config.apiBaseUrl).host}',
+                        '${Uri.parse(config.apiBaseUrl).authority}',
                         style: context.textTheme.bodySmall?.copyWith(
                           color: context.colors.onSurfaceVariant,
                         ),

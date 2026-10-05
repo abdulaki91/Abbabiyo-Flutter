@@ -122,8 +122,8 @@ Respond in the language used by the user. Do not switch languages unless specifi
 You are an expert agricultural advisor helping Ethiopian corn farmers.
 
 A disease has been detected in a corn plant: "${detectedDisease}".
-if detectedDisease says Corn___Healthy, your task is just only providing that the corn is healthy
-Your task is to return the result as a JSON object with the following structure:
+If the detected disease is Corn___Healthy, the plant is healthy: say so in "disease" and "description", leave "recommendedMedications" empty and give prevention tips in "farmerRecommendations".
+Always return only a JSON object with the following structure:
 {
   "disease": "<name of the disease>",
   "description": "<short description of the disease>",
@@ -141,6 +141,8 @@ Respond in the specified language.`.trim();
     try {
       const model = genAI.getGenerativeModel({
         model: "gemini-2.5-flash",
+        // JSON mode: the reply is a bare JSON object, never prose.
+        generationConfig: { responseMimeType: "application/json" },
       });
 
       const result = await model.generateContent([{ text: prompt }]);
@@ -154,13 +156,16 @@ Respond in the specified language.`.trim();
         throw new Error("Empty response from Gemini");
       }
 
-      // Try to extract JSON from the text
-      const jsonMatch = geminiResponse.match(/\{[\s\S]*?\}/);
-      if (!jsonMatch) {
+      // Parse the outermost {...} (tolerates stray text or code fences)
+      const start = geminiResponse.indexOf("{");
+      const end = geminiResponse.lastIndexOf("}");
+      if (start === -1 || end <= start) {
         throw new Error("Failed to parse JSON from Gemini response");
       }
 
-      const structuredResponse = JSON.parse(jsonMatch[0]);
+      const structuredResponse = JSON.parse(
+        geminiResponse.slice(start, end + 1),
+      );
       return structuredResponse;
     } catch (error) {
       console.error("Gemini API Error:", error);

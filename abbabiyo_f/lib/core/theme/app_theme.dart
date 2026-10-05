@@ -109,23 +109,44 @@ abstract final class AppTheme {
         labelStyle: text.labelLarge,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       ),
+      // Main navigation in the brand colors (navy + gold, like the logo) in
+      // both themes. Read by AppNavigationBar and NavigationRail.
       navigationBarTheme: NavigationBarThemeData(
-        height: 72,
-        elevation: 0,
-        backgroundColor: scheme.surfaceContainer,
-        indicatorColor: scheme.primaryContainer,
+        height: 68,
+        backgroundColor: AppColors.brandNavy,
+        indicatorColor: AppColors.brandGold,
+        shadowColor: AppColors.brandNavy,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        labelTextStyle: WidgetStateProperty.resolveWith(
-          (states) => text.labelMedium?.copyWith(
-            fontWeight: states.contains(WidgetState.selected)
-                ? FontWeight.w700
-                : FontWeight.w500,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            size: 24,
+            color: states.contains(WidgetState.selected)
+                ? AppColors.brandNavy
+                : _navUnselected,
           ),
         ),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return text.labelMedium?.copyWith(
+            fontSize: 11.5,
+            letterSpacing: 0.2,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected ? AppColors.brandGold : _navUnselected,
+          );
+        }),
       ),
       navigationRailTheme: NavigationRailThemeData(
-        backgroundColor: scheme.surfaceContainer,
-        indicatorColor: scheme.primaryContainer,
+        backgroundColor: AppColors.brandNavy,
+        indicatorColor: AppColors.brandGold,
+        selectedIconTheme: const IconThemeData(color: AppColors.brandNavy),
+        unselectedIconTheme: const IconThemeData(color: _navUnselected),
+        selectedLabelTextStyle: text.labelMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+          color: AppColors.brandGold,
+        ),
+        unselectedLabelTextStyle: text.labelMedium?.copyWith(
+          color: _navUnselected,
+        ),
         labelType: NavigationRailLabelType.all,
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -176,6 +197,9 @@ abstract final class AppTheme {
       ),
     );
   }
+
+  /// Unselected icons and labels on the navy navigation surfaces.
+  static const _navUnselected = Color(0xB3FFFFFF);
 
   static TextTheme _textTheme(TextTheme base, ColorScheme scheme) {
     TextStyle? weight(TextStyle? style, FontWeight w) =>

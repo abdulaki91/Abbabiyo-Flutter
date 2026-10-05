@@ -1,5 +1,7 @@
 import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
-import 'package:abbabiyo_f/features/weather/data/mock/weather_mock_data.dart';
+
+import '../../fakes/weather/weather_test_data.dart';
+
 import 'package:abbabiyo_f/features/weather/models/weather_alert.dart';
 import 'package:abbabiyo_f/features/weather/models/weather_condition.dart';
 import 'package:abbabiyo_f/features/weather/models/weather_forecast.dart';
@@ -112,7 +114,7 @@ void main() {
   });
 
   test('mock forecast has 14 days and 24 hours', () {
-    final forecast = WeatherMockData.forecast(
+    final forecast = WeatherTestData.forecast(
       locationName: 'Adama',
       now: DateTime(2026, 10, 4, 9),
     );
@@ -131,7 +133,7 @@ void main() {
     // The mock repository's farms; the newest is active by default.
     expect(find.text('Teff field, Bishoftu'), findsWidgets);
     expect(find.text(enL10n.weatherNext24Hours), findsOneWidget);
-    final current = WeatherMockData.forecast(
+    final current = WeatherTestData.forecast(
       locationName: 'Teff field, Bishoftu',
       now: DateTime.now(),
     ).current;

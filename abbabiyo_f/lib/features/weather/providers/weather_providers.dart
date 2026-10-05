@@ -7,19 +7,15 @@ import '../../../core/network/api_client.dart';
 import '../../farms/models/farm_location.dart';
 import '../../farms/providers/farms_providers.dart';
 import '../data/weather_api_repository.dart';
-import '../data/weather_mock_repository.dart';
 import '../data/weather_repository.dart';
 import '../models/weather_alert.dart';
 import '../models/weather_forecast.dart';
 
 final weatherRepositoryProvider = Provider<WeatherRepository>((ref) {
-  final config = ref.watch(appConfigProvider);
-  return config.useMockData
-      ? const MockWeatherRepository()
-      : OpenMeteoWeatherRepository(
-          ref.watch(externalDioProvider),
-          baseUrl: config.openMeteoBaseUrl,
-        );
+  return OpenMeteoWeatherRepository(
+    ref.watch(externalDioProvider),
+    baseUrl: ref.watch(appConfigProvider).openMeteoBaseUrl,
+  );
 });
 
 /// How long a forecast is reused before it is fetched again.

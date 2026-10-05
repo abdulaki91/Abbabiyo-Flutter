@@ -93,9 +93,11 @@ void main() {
       store = InMemoryKeyValueStore();
       final c = ProviderContainer(
         overrides: [
-          ...baseOverrides(keyValueStore: store),
+          ...baseOverrides(
+            keyValueStore: store,
+            repositories: fakeRepositoryOverrides(chat: repository),
+          ),
           currentUserIdProvider.overrideWithValue(3),
-          chatRepositoryProvider.overrideWithValue(repository),
         ],
       );
       addTearDown(c.dispose);
@@ -176,10 +178,8 @@ void main() {
       await pumpApp(
         tester,
         const ChatScreen(initialPrompt: 'Is my maize sick?', promptId: '1'),
-        overrides: [
-          currentUserIdProvider.overrideWithValue(1),
-          chatRepositoryProvider.overrideWithValue(repository),
-        ],
+        repositories: fakeRepositoryOverrides(chat: repository),
+        overrides: [currentUserIdProvider.overrideWithValue(1)],
       );
       await tester.pumpAndSettle();
       expect(repository.prompts, ['Is my maize sick?']);

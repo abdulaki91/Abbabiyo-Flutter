@@ -46,25 +46,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonConfirm => 'Confirm';
 
   @override
-  String get commonContinue => 'Continue';
-
-  @override
-  String get commonDone => 'Done';
-
-  @override
-  String get commonOk => 'OK';
-
-  @override
   String get commonClose => 'Close';
-
-  @override
-  String get commonBack => 'Back';
-
-  @override
-  String get commonNext => 'Next';
-
-  @override
-  String get commonSkip => 'Skip';
 
   @override
   String get commonSeeAll => 'See all';
@@ -79,9 +61,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonNoResults => 'No results found';
 
   @override
-  String get commonCamera => 'Camera';
-
-  @override
   String get commonGallery => 'Gallery';
 
   @override
@@ -94,13 +73,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonRemove => 'Remove';
 
   @override
-  String get commonYes => 'Yes';
-
-  @override
   String get commonNo => 'No';
-
-  @override
-  String get commonOptional => 'Optional';
 
   @override
   String get commonCopied => 'Copied to clipboard';
@@ -115,9 +88,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String commonUpdatedAt(String time) {
     return 'Updated: $time';
   }
-
-  @override
-  String get commonDemoMode => 'Demo mode: showing sample data';
 
   @override
   String get errorTitle => 'Something went wrong';
@@ -184,9 +154,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorFarmCoordinatesMissing =>
       'This farm has no location yet. Edit the farm and add its coordinates.';
-
-  @override
-  String get errorFeatureUnavailable => 'This feature isn\'t available yet.';
 
   @override
   String get errorLocationPermissionDenied =>
@@ -382,18 +349,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String farmsAddedOn(String date) {
     return 'Added $date';
-  }
-
-  @override
-  String farmsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count farms',
-      one: '1 farm',
-      zero: 'No farms',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -646,11 +601,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diagnosisConfidence => 'Confidence';
 
   @override
-  String diagnosisConfidenceValue(String percent) {
-    return '$percent confidence';
-  }
-
-  @override
   String get diagnosisLowConfidence =>
       'Low confidence. Retake a clear photo of a single affected leaf to confirm.';
 
@@ -715,18 +665,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get diagnosisCameraError =>
       'Couldn\'t open the camera or gallery. Please check the app\'s permissions.';
-
-  @override
-  String diagnosisCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count diagnoses',
-      one: '1 diagnosis',
-      zero: 'No diagnoses',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get diagnosisPhotoSemantic => 'Photo of the analyzed crop';
@@ -920,11 +858,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatYou => 'You';
 
   @override
-  String chatTooLong(int max) {
-    return 'Your message is too long (max $max characters).';
-  }
-
-  @override
   String get communityTitle => 'Community';
 
   @override
@@ -1066,22 +999,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityCommentOptions => 'Comment options';
 
   @override
-  String get communityViewPhoto => 'View photo';
-
-  @override
   String get communityLoadMoreError => 'Couldn\'t load more posts.';
-
-  @override
-  String communityPostsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count posts',
-      one: '1 post',
-      zero: 'No posts',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get communityEdited => 'Edited';
@@ -1148,11 +1066,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authAccountDeleted => 'Your account has been deleted.';
-
-  @override
-  String authDemoHint(String phone, String password) {
-    return 'Demo mode: log in with $phone and password $password';
-  }
 
   @override
   String get authLanguageMenu => 'Change language';
@@ -1249,10 +1162,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authResetSuccess => 'Your password has been reset. Please log in.';
 
   @override
-  String get authResetUnavailable =>
-      'Password reset by SMS isn\'t available yet. Please contact AbbAbiyo support or your local development agent to recover your account.';
-
-  @override
   String get authGoToLogin => 'Back to log in';
 
   @override
@@ -1320,16 +1229,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDataSource => 'Data source';
 
   @override
-  String get settingsDemoData => 'Demo mode (sample data)';
-
-  @override
   String get settingsLogout => 'Log out';
 
   @override
   String get settingsLogoutConfirm => 'Log out of AbbAbiyo?';
-
-  @override
-  String get profileTitle => 'Profile';
 
   @override
   String get profileEdit => 'Edit profile';
@@ -1391,9 +1294,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileSaveChanges => 'Save changes';
-
-  @override
-  String get profilePhotoSemantic => 'Profile photo';
 
   @override
   String get notificationsTitle => 'Notifications';
@@ -1543,4 +1443,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeActivityPost => 'Your post';
+
+  @override
+  String get errorResetCodeInvalid =>
+      'That code is wrong or has expired. Check the SMS or request a new code.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Too many attempts. Please wait a minute and try again.';
+
+  @override
+  String get errorSmsFailed =>
+      'We couldn\'t send the SMS right now. Please try again later.';
+
+  @override
+  String get authResendCode => 'Resend code';
+
+  @override
+  String authResendCodeIn(int seconds) {
+    return 'Resend code in $seconds s';
+  }
 }

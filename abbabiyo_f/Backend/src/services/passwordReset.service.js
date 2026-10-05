@@ -26,7 +26,7 @@ const resetMessage = (code, language) => {
     case "am":
       return `የAbbAbiyo የይለፍ ቃል መቀየሪያ ኮድ፦ ${code}። ኮዱ ለ${minutes} ደቂቃ ብቻ ያገለግላል። ለማንም አያጋሩ።`;
     case "om":
-      return `Koodii jecha darbii AbbAbiyo haaromsuu: ${code}. Daqiiqaa ${minutes} qofaaf hojjeta. Nama kamiifuu hin kenninaa.`;
+      return `Koodii jecha darbii AbbAbiyo haaromsuu: ${code}. Daqiiqaa ${minutes} qofaaf hojjeta. Nama kamiifuu hin kenniin.`;
     default:
       return `AbbAbiyo password reset code: ${code}. It expires in ${minutes} minutes. Do not share it with anyone.`;
   }

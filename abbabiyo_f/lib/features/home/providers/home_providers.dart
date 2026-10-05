@@ -14,20 +14,16 @@ import '../../diagnosis/models/diagnosis.dart';
 import '../../diagnosis/providers/diagnosis_providers.dart';
 import '../../farms/providers/farms_providers.dart';
 import '../data/recommendations_api_repository.dart';
-import '../data/recommendations_mock_repository.dart';
 import '../data/recommendations_repository.dart';
 import '../models/farm_recommendations.dart';
 
 final recommendationsRepositoryProvider = Provider<RecommendationsRepository>((
   ref,
 ) {
-  final config = ref.watch(appConfigProvider);
-  return config.useMockData
-      ? const MockRecommendationsRepository()
-      : ApiRecommendationsRepository(
-          ref.watch(apiClientProvider),
-          timeout: config.aiReceiveTimeout,
-        );
+  return ApiRecommendationsRepository(
+    ref.watch(apiClientProvider),
+    timeout: ref.watch(appConfigProvider).aiReceiveTimeout,
+  );
 });
 
 /// Recommendations for the active farm in the current language (null when

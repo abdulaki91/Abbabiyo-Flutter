@@ -172,47 +172,11 @@ abstract class AppLocalizations {
   /// **'Confirm'**
   String get commonConfirm;
 
-  /// No description provided for @commonContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get commonContinue;
-
-  /// No description provided for @commonDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get commonDone;
-
-  /// No description provided for @commonOk.
-  ///
-  /// In en, this message translates to:
-  /// **'OK'**
-  String get commonOk;
-
   /// No description provided for @commonClose.
   ///
   /// In en, this message translates to:
   /// **'Close'**
   String get commonClose;
-
-  /// No description provided for @commonBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get commonBack;
-
-  /// No description provided for @commonNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get commonNext;
-
-  /// No description provided for @commonSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get commonSkip;
 
   /// No description provided for @commonSeeAll.
   ///
@@ -238,12 +202,6 @@ abstract class AppLocalizations {
   /// **'No results found'**
   String get commonNoResults;
 
-  /// No description provided for @commonCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'Camera'**
-  String get commonCamera;
-
   /// No description provided for @commonGallery.
   ///
   /// In en, this message translates to:
@@ -268,23 +226,11 @@ abstract class AppLocalizations {
   /// **'Remove'**
   String get commonRemove;
 
-  /// No description provided for @commonYes.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes'**
-  String get commonYes;
-
   /// No description provided for @commonNo.
   ///
   /// In en, this message translates to:
   /// **'No'**
   String get commonNo;
-
-  /// No description provided for @commonOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional'**
-  String get commonOptional;
 
   /// No description provided for @commonCopied.
   ///
@@ -309,12 +255,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updated: {time}'**
   String commonUpdatedAt(String time);
-
-  /// Banner shown when the app runs with mock data.
-  ///
-  /// In en, this message translates to:
-  /// **'Demo mode: showing sample data'**
-  String get commonDemoMode;
 
   /// No description provided for @errorTitle.
   ///
@@ -423,12 +363,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This farm has no location yet. Edit the farm and add its coordinates.'**
   String get errorFarmCoordinatesMissing;
-
-  /// No description provided for @errorFeatureUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'This feature isn\'t available yet.'**
-  String get errorFeatureUnavailable;
 
   /// No description provided for @errorLocationPermissionDenied.
   ///
@@ -735,12 +669,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Added {date}'**
   String farmsAddedOn(String date);
-
-  /// No description provided for @farmsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No farms} =1{1 farm} other{{count} farms}}'**
-  String farmsCount(int count);
 
   /// No description provided for @farmsOpenOnMapTooltip.
   ///
@@ -1186,12 +1114,6 @@ abstract class AppLocalizations {
   /// **'Confidence'**
   String get diagnosisConfidence;
 
-  /// No description provided for @diagnosisConfidenceValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent} confidence'**
-  String diagnosisConfidenceValue(String percent);
-
   /// No description provided for @diagnosisLowConfidence.
   ///
   /// In en, this message translates to:
@@ -1305,12 +1227,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open the camera or gallery. Please check the app\'s permissions.'**
   String get diagnosisCameraError;
-
-  /// No description provided for @diagnosisCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No diagnoses} =1{1 diagnosis} other{{count} diagnoses}}'**
-  String diagnosisCount(int count);
 
   /// No description provided for @diagnosisPhotoSemantic.
   ///
@@ -1618,12 +1534,6 @@ abstract class AppLocalizations {
   /// **'You'**
   String get chatYou;
 
-  /// No description provided for @chatTooLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Your message is too long (max {max} characters).'**
-  String chatTooLong(int max);
-
   /// No description provided for @communityTitle.
   ///
   /// In en, this message translates to:
@@ -1858,23 +1768,11 @@ abstract class AppLocalizations {
   /// **'Comment options'**
   String get communityCommentOptions;
 
-  /// No description provided for @communityViewPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'View photo'**
-  String get communityViewPhoto;
-
   /// No description provided for @communityLoadMoreError.
   ///
   /// In en, this message translates to:
   /// **'Couldn\'t load more posts.'**
   String get communityLoadMoreError;
-
-  /// No description provided for @communityPostsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No posts} =1{1 post} other{{count} posts}}'**
-  String communityPostsCount(int count);
 
   /// No description provided for @communityEdited.
   ///
@@ -2001,12 +1899,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account has been deleted.'**
   String get authAccountDeleted;
-
-  /// No description provided for @authDemoHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Demo mode: log in with {phone} and password {password}'**
-  String authDemoHint(String phone, String password);
 
   /// No description provided for @authLanguageMenu.
   ///
@@ -2188,12 +2080,6 @@ abstract class AppLocalizations {
   /// **'Your password has been reset. Please log in.'**
   String get authResetSuccess;
 
-  /// No description provided for @authResetUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Password reset by SMS isn\'t available yet. Please contact AbbAbiyo support or your local development agent to recover your account.'**
-  String get authResetUnavailable;
-
   /// No description provided for @authGoToLogin.
   ///
   /// In en, this message translates to:
@@ -2314,12 +2200,6 @@ abstract class AppLocalizations {
   /// **'Data source'**
   String get settingsDataSource;
 
-  /// No description provided for @settingsDemoData.
-  ///
-  /// In en, this message translates to:
-  /// **'Demo mode (sample data)'**
-  String get settingsDemoData;
-
   /// No description provided for @settingsLogout.
   ///
   /// In en, this message translates to:
@@ -2331,12 +2211,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out of AbbAbiyo?'**
   String get settingsLogoutConfirm;
-
-  /// No description provided for @profileTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get profileTitle;
 
   /// No description provided for @profileEdit.
   ///
@@ -2451,12 +2325,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save changes'**
   String get profileSaveChanges;
-
-  /// No description provided for @profilePhotoSemantic.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile photo'**
-  String get profilePhotoSemantic;
 
   /// No description provided for @notificationsTitle.
   ///
@@ -2683,6 +2551,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your post'**
   String get homeActivityPost;
+
+  /// No description provided for @errorResetCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is wrong or has expired. Check the SMS or request a new code.'**
+  String get errorResetCodeInvalid;
+
+  /// No description provided for @errorTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a minute and try again.'**
+  String get errorTooManyRequests;
+
+  /// No description provided for @errorSmsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send the SMS right now. Please try again later.'**
+  String get errorSmsFailed;
+
+  /// No description provided for @authResendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get authResendCode;
+
+  /// Disabled resend button while the cooldown runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds} s'**
+  String authResendCodeIn(int seconds);
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,17 +7,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/extensions.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/feedback.dart';
-import '../../../core/widgets/state_views.dart';
 import '../providers/auth_providers.dart';
 import '../widgets/auth_widgets.dart';
 
-/// Step 2 of password recovery: code + new password. BACKEND GAP (see
-/// [ForgotPasswordScreen]).
+/// Step 2 of password recovery: the SMS code + a new password. The code can
+/// be sent again once the resend countdown ends.
 class ResetPasswordScreen extends ConsumerStatefulWidget {
   const ResetPasswordScreen({super.key, required this.phone});
 
@@ -32,10 +34,54 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
   final _password = TextEditingController();
   final _confirm = TextEditingController();
   var _submitting = false;
-  var _unavailable = false;
+  var _resending = false;
+
+  /// The backend allows a new code once a minute.
+  static const _resendDelay = Duration(seconds: 60);
+  Timer? _resendTimer;
+  var _resendSeconds = _resendDelay.inSeconds;
+
+  @override
+  void initState() {
+    super.initState();
+    _startResendCountdown(_resendDelay);
+  }
+
+  void _startResendCountdown(Duration delay) {
+    _resendTimer?.cancel();
+    setState(() => _resendSeconds = delay.inSeconds);
+    _resendTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_resendSeconds <= 1) timer.cancel();
+      setState(() => _resendSeconds--);
+    });
+  }
+
+  Future<void> _resend() async {
+    setState(() => _resending = true);
+    try {
+      final delay = await ref
+          .read(passwordResetRepositoryProvider)
+          .requestResetCode(
+            widget.phone,
+            languageCode: ref.read(appLanguageProvider).code,
+          );
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        context.l10n.authCodeSent,
+        type: SnackType.success,
+      );
+      _startResendCountdown(delay);
+    } on ApiException catch (error) {
+      if (mounted) showErrorSnackBar(context, error);
+    } finally {
+      if (mounted) setState(() => _resending = false);
+    }
+  }
 
   @override
   void dispose() {
+    _resendTimer?.cancel();
     _code.dispose();
     _password.dispose();
     _confirm.dispose();
@@ -62,11 +108,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
       context.goLogin();
     } on ApiException catch (error) {
       if (!mounted) return;
-      if (error.code == ApiErrorCode.featureUnavailable) {
-        setState(() => _unavailable = true);
-      } else {
-        showErrorSnackBar(context, error);
-      }
+      showErrorSnackBar(context, error);
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -85,14 +127,6 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
             title: l10n.authResetTitle,
             subtitle: l10n.authResetSubtitle(widget.phone),
           ),
-          if (_unavailable) ...[
-            InfoBanner(
-              message: l10n.authResetUnavailable,
-              tone: InfoBannerTone.warning,
-              icon: Icons.construction_rounded,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-          ],
           Form(
             key: _formKey,
             child: Column(
@@ -143,6 +177,13 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
             onPressed: _submit,
           ),
           const SizedBox(height: AppSpacing.md),
+          AppButton.text(
+            label: _resendSeconds > 0
+                ? l10n.authResendCodeIn(_resendSeconds)
+                : l10n.authResendCode,
+            isLoading: _resending,
+            onPressed: _resendSeconds > 0 ? null : _resend,
+          ),
           AppButton.text(label: l10n.authGoToLogin, onPressed: context.goLogin),
         ],
       ),

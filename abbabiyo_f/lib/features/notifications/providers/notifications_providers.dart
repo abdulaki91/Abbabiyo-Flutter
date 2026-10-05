@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/config/app_config.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/storage/key_value_store.dart';
 import '../../auth/providers/auth_providers.dart';
@@ -10,7 +9,6 @@ import '../../diagnosis/models/diagnosis.dart';
 import '../../diagnosis/providers/diagnosis_providers.dart';
 import '../../weather/models/weather_alert.dart';
 import '../../weather/providers/weather_providers.dart';
-import '../data/mock/notifications_mock_data.dart';
 import '../data/notifications_repository.dart';
 import '../models/app_notification.dart';
 
@@ -27,14 +25,7 @@ final class NotificationsNotifier extends Notifier<List<AppNotification>> {
   List<AppNotification> build() {
     final userId = ref.watch(currentUserIdProvider);
     if (userId == null) return const [];
-    final repository = ref.watch(notificationsRepositoryProvider);
-    final stored = repository.load(userId);
-    if (stored.isEmpty && ref.watch(appConfigProvider).useMockData) {
-      final seed = NotificationsMockData.seed(DateTime.now());
-      repository.save(userId, seed);
-      return seed;
-    }
-    return stored;
+    return ref.watch(notificationsRepositoryProvider).load(userId);
   }
 
   /// Adds a notification unless one with the same id exists.

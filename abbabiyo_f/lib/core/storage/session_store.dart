@@ -4,7 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// Persists the auth session (JWT + cached user JSON).
 ///
 /// The token is sensitive, so the app stores it with [SecureSessionStore]
-/// (Android Keystore / iOS Keychain). Tests and mock mode use
+/// (Android Keystore / iOS Keychain). Tests use
 /// [InMemorySessionStore].
 abstract interface class SessionStore {
   Future<String?> readToken();

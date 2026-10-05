@@ -1,28 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/config/app_config.dart';
 import '../../../core/network/api_client.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../data/community_api_repository.dart';
-import '../data/community_mock_repository.dart';
 import '../data/community_repository.dart';
 import '../models/post.dart';
 
-final communityRepositoryProvider = Provider<CommunityRepository>((ref) {
-  if (ref.watch(appConfigProvider).useMockData) {
-    final userId = ref.watch(currentUserIdProvider) ?? 1;
-    final user = ref.read(currentUserProvider);
-    return MockCommunityRepository(
-      me: PostAuthor(
-        id: userId,
-        name: user?.name ?? 'Farmer',
-        profilePicture: user?.profilePicture ?? '',
-      ),
-    );
-  }
-  return ApiCommunityRepository(ref.watch(apiClientProvider));
-});
+final communityRepositoryProvider = Provider<CommunityRepository>(
+  (ref) => ApiCommunityRepository(ref.watch(apiClientProvider)),
+);
 
 const feedPageSize = 20;
 

@@ -11,11 +11,11 @@ final class FakeResponse {
   factory FakeResponse.ok(Object? data, {int statusCode = 200}) =>
       FakeResponse(statusCode, {'success': true, 'data': data});
 
-  /// Error envelope: `{"success": false, "error": {"message": message}}`.
-  factory FakeResponse.error(int statusCode, String message) =>
+  /// Error envelope: `{"success": false, "error": {"message", "code"?}}`.
+  factory FakeResponse.error(int statusCode, String message, {String? code}) =>
       FakeResponse(statusCode, {
         'success': false,
-        'error': {'message': message},
+        'error': {'message': message, 'code': ?code},
       });
 
   final int statusCode;

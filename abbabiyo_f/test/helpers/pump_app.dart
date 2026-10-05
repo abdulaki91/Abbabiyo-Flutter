@@ -4,22 +4,25 @@ import 'package:abbabiyo_f/core/l10n/l10n.dart';
 import 'package:abbabiyo_f/core/storage/key_value_store.dart';
 import 'package:abbabiyo_f/core/storage/session_store.dart';
 import 'package:abbabiyo_f/core/theme/app_theme.dart';
-import 'package:abbabiyo_f/core/utils/mock_delay.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Configuration used by tests: mock repositories, fake base URL.
+import 'fake_repositories.dart';
+
+export 'fake_repositories.dart';
+
+/// Configuration used by tests (no request ever reaches these URLs).
 const testConfig = AppConfig(
   apiBaseUrl: 'https://api.test',
-  useMockData: true,
   diseaseDetectorUrl: 'https://detector.test/predict',
   openMeteoBaseUrl: 'https://weather.test/v1',
 );
 
 /// Base overrides for any test that builds providers: in-memory storage,
-/// mock data, the given language.
+/// fake repositories ([fakeRepositoryOverrides] unless [repositories] is
+/// given), the given language.
 List<Override> baseOverrides({
   AppLanguage language = AppLanguage.english,
   Map<String, Object>? storage,
@@ -27,9 +30,10 @@ List<Override> baseOverrides({
   AppConfig config = testConfig,
   bool onboardingCompleted = true,
   KeyValueStore? keyValueStore,
+  List<Override>? repositories,
 }) {
-  MockDelay.enabled = false;
   return [
+    ...repositories ?? fakeRepositoryOverrides(),
     appConfigProvider.overrideWithValue(config),
     keyValueStoreProvider.overrideWithValue(
       keyValueStore ??
@@ -56,6 +60,7 @@ Future<void> pumpApp(
   Map<String, Object>? storage,
   KeyValueStore? keyValueStore,
   AppConfig config = testConfig,
+  List<Override>? repositories,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -66,6 +71,7 @@ Future<void> pumpApp(
           storage: storage,
           keyValueStore: keyValueStore,
           config: config,
+          repositories: repositories,
         ),
         ...overrides,
       ],

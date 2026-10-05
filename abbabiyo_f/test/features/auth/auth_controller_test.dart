@@ -1,10 +1,11 @@
 import 'dart:convert';
 
-import 'package:abbabiyo_f/core/config/app_config.dart';
 import 'package:abbabiyo_f/core/network/api_client.dart';
 import 'package:abbabiyo_f/core/network/api_exception.dart';
 import 'package:abbabiyo_f/core/storage/session_store.dart';
-import 'package:abbabiyo_f/features/auth/data/mock/auth_mock_data.dart';
+
+import '../../fakes/auth/auth_test_data.dart';
+
 import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,13 +40,13 @@ void main() {
     await container
         .read(authControllerProvider.notifier)
         .login(
-          phoneNumber: AuthMockData.demoPhone,
-          password: AuthMockData.demoPassword,
+          phoneNumber: AuthTestData.demoPhone,
+          password: AuthTestData.demoPassword,
         );
 
     expect(container.read(currentUserProvider)?.name, 'Chaltu Gemechu');
-    expect(await store.readToken(), AuthMockData.token);
-    expect(container.read(tokenHolderProvider).token, AuthMockData.token);
+    expect(await store.readToken(), AuthTestData.token);
+    expect(container.read(tokenHolderProvider).token, AuthTestData.token);
   });
 
   test('wrong credentials surface as invalidCredentials', () async {
@@ -56,7 +57,7 @@ void main() {
     expect(
       () => container
           .read(authControllerProvider.notifier)
-          .login(phoneNumber: AuthMockData.demoPhone, password: 'nope'),
+          .login(phoneNumber: AuthTestData.demoPhone, password: 'nope'),
       throwsA(
         isA<ApiException>().having(
           (e) => e.code,
@@ -73,19 +74,12 @@ void main() {
     });
     final store = InMemorySessionStore(
       token: 'old',
-      userJson: jsonEncode(AuthMockData.demoUser.toJson()),
+      userJson: jsonEncode(AuthTestData.demoUser.toJson()),
     );
     final container = ProviderContainer(
       overrides: [
-        ...baseOverrides(
-          sessionStore: store,
-          config: const AppConfig(
-            apiBaseUrl: 'https://api.test',
-            useMockData: false,
-            diseaseDetectorUrl: '',
-            openMeteoBaseUrl: '',
-          ),
-        ),
+        // The real ApiAuthRepository, backed by a fake HTTP adapter.
+        ...baseOverrides(sessionStore: store, repositories: const []),
         apiClientProvider.overrideWith(
           (ref) => ApiClient(
             dio: fakeDio(adapter),

@@ -30,6 +30,21 @@ class WeatherSummaryCard extends ConsumerWidget {
           key: const ValueKey('data'),
           forecast: forecast,
         ),
+        // While reloading (e.g. after the first farm is added) the previous
+        // "no farm" result is kept, so check loading and errors before it.
+        AsyncValue(isLoading: true) => const SkeletonCard(
+          key: ValueKey('loading'),
+          height: 168,
+        ),
+        AsyncValue(:final error?) => AppCard(
+          key: const ValueKey('error'),
+          outlined: true,
+          child: ErrorView(
+            error: error,
+            compact: true,
+            onRetry: () => ref.invalidate(selectedFarmWeatherProvider),
+          ),
+        ),
         AsyncValue(hasValue: true) => AppCard(
           key: const ValueKey('empty'),
           outlined: true,
@@ -62,15 +77,6 @@ class WeatherSummaryCard extends ConsumerWidget {
                 ),
               ),
             ],
-          ),
-        ),
-        AsyncValue(:final error?) => AppCard(
-          key: const ValueKey('error'),
-          outlined: true,
-          child: ErrorView(
-            error: error,
-            compact: true,
-            onRetry: () => ref.invalidate(selectedFarmWeatherProvider),
           ),
         ),
         _ => const SkeletonCard(key: ValueKey('loading'), height: 168),

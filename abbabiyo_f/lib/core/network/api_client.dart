@@ -137,10 +137,14 @@ final class ApiClient {
     final succeeded = json['success'] != false && status >= 200 && status < 300;
     if (succeeded) return json['data'];
 
+    final error = asJsonMap(json['error']);
     final message =
-        asJsonMap(json['error']).readStringOrNull('message') ??
-        json.readStringOrNull('message');
-    final code = ApiErrorMapper.fromResponse(status, message);
+        error.readStringOrNull('message') ?? json.readStringOrNull('message');
+    final code = ApiErrorMapper.fromResponse(
+      status,
+      message,
+      errorCode: error.readStringOrNull('code'),
+    );
     if (code == ApiErrorCode.unauthorized && sentToken) {
       _unauthorized.add(null);
     }

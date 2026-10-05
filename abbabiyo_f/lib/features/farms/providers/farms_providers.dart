@@ -1,26 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/config/app_config.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/storage/key_value_store.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../data/farms_api_repository.dart';
-import '../data/farms_mock_repository.dart';
 import '../data/farms_repository.dart';
 import '../data/location_service.dart';
 import '../models/farm_location.dart';
 
-final farmsRepositoryProvider = Provider<FarmsRepository>((ref) {
-  return ref.watch(appConfigProvider).useMockData
-      ? MockFarmsRepository()
-      : ApiFarmsRepository(ref.watch(apiClientProvider));
-});
+final farmsRepositoryProvider = Provider<FarmsRepository>(
+  (ref) => ApiFarmsRepository(ref.watch(apiClientProvider)),
+);
 
-final locationServiceProvider = Provider<LocationService>((ref) {
-  return ref.watch(appConfigProvider).useMockData
-      ? const MockLocationService()
-      : const GeolocatorLocationService();
-});
+final locationServiceProvider = Provider<LocationService>(
+  (ref) => const GeolocatorLocationService(),
+);
 
 /// The signed-in user's farms (newest first).
 final class FarmsNotifier extends AsyncNotifier<List<FarmLocation>> {

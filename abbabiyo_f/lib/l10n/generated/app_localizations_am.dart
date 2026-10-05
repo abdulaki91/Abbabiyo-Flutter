@@ -10,7 +10,7 @@ class AppLocalizationsAm extends AppLocalizations {
   AppLocalizationsAm([String locale = 'am']) : super(locale);
 
   @override
-  String get appTagline => 'የእርስዎ የ AI የግብርና ረዳት';
+  String get appTagline => 'የእርስዎ የAI የግብርና ረዳት';
 
   @override
   String get navHome => 'መነሻ';
@@ -46,25 +46,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get commonConfirm => 'አረጋግጥ';
 
   @override
-  String get commonContinue => 'ቀጥል';
-
-  @override
-  String get commonDone => 'ተጠናቋል';
-
-  @override
-  String get commonOk => 'እሺ';
-
-  @override
   String get commonClose => 'ዝጋ';
-
-  @override
-  String get commonBack => 'ተመለስ';
-
-  @override
-  String get commonNext => 'ቀጣይ';
-
-  @override
-  String get commonSkip => 'ዝለል';
 
   @override
   String get commonSeeAll => 'ሁሉንም እይ';
@@ -79,10 +61,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get commonNoResults => 'ምንም ውጤት አልተገኘም';
 
   @override
-  String get commonCamera => 'ካሜራ';
-
-  @override
-  String get commonGallery => 'የፎቶ ማዕከል';
+  String get commonGallery => 'ጋለሪ';
 
   @override
   String get commonChoosePhoto => 'ፎቶ ይምረጡ';
@@ -94,13 +73,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get commonRemove => 'አስወግድ';
 
   @override
-  String get commonYes => 'አዎ';
-
-  @override
   String get commonNo => 'አይ';
-
-  @override
-  String get commonOptional => 'አማራጭ';
 
   @override
   String get commonCopied => 'ተቀድቷል';
@@ -115,9 +88,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String commonUpdatedAt(String time) {
     return '$time ተዘምኗል';
   }
-
-  @override
-  String get commonDemoMode => 'የሙከራ ሁኔታ፦ የናሙና መረጃ እየታየ ነው';
 
   @override
   String get errorTitle => 'የሆነ ችግር ተፈጥሯል';
@@ -178,9 +148,6 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get errorFarmCoordinatesMissing =>
       'ይህ እርሻ ገና ቦታ የለውም። እርሻውን አርትዕ አድርገው ቦታውን ያክሉ።';
-
-  @override
-  String get errorFeatureUnavailable => 'ይህ አገልግሎት ገና አልቀረበም።';
 
   @override
   String get errorLocationPermissionDenied =>
@@ -376,18 +343,6 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String farmsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count እርሻዎች',
-      one: '1 እርሻ',
-      zero: 'ምንም እርሻ የለም',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get farmsOpenOnMapTooltip => 'የእርሻ አማራጮች';
 
   @override
@@ -538,7 +493,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String weatherAlertWindBody(String speed, String day, String farm) {
-    return '$day በ$farm እስከ $speed ኪ.ሜ/ሰ የሚደርስ ንፋስ። መርጨትን ያስወግዱና መጠለያዎችን ያጠናክሩ።';
+    return '$day በ$farm እስከ $speed ኪ.ሜ/ሰ የሚደርስ ንፋስ ይጠበቃል። መርጨትን ያስወግዱና መጠለያዎችን ያጠናክሩ።';
   }
 
   @override
@@ -634,11 +589,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get diagnosisConfidence => 'የእርግጠኝነት መጠን';
 
   @override
-  String diagnosisConfidenceValue(String percent) {
-    return '$percent እርግጠኝነት';
-  }
-
-  @override
   String get diagnosisLowConfidence =>
       'ዝቅተኛ እርግጠኝነት። ለማረጋገጥ የአንድ የተጎዳ ቅጠል ጥርት ያለ ፎቶ እንደገና ያንሱ።';
 
@@ -702,18 +652,6 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get diagnosisCameraError =>
       'ካሜራውን ወይም ፎቶዎቹን መክፈት አልተቻለም። እባክዎ የመተግበሪያውን ፈቃዶች ያረጋግጡ።';
-
-  @override
-  String diagnosisCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ምርመራዎች',
-      one: '1 ምርመራ',
-      zero: 'ምንም ምርመራ የለም',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get diagnosisPhotoSemantic => 'የተመረመረው ሰብል ፎቶ';
@@ -898,11 +836,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get chatYou => 'እርስዎ';
 
   @override
-  String chatTooLong(int max) {
-    return 'መልዕክትዎ በጣም ረጅም ነው (ከፍተኛ $max ቁምፊዎች)።';
-  }
-
-  @override
   String get communityTitle => 'ማህበረሰብ';
 
   @override
@@ -1019,7 +952,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String communityUploading(String percent) {
-    return 'በመጫን ላይ… $percent';
+    return 'በመስቀል ላይ… $percent';
   }
 
   @override
@@ -1042,22 +975,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get communityCommentOptions => 'የአስተያየት አማራጮች';
 
   @override
-  String get communityViewPhoto => 'ፎቶ እይ';
-
-  @override
   String get communityLoadMoreError => 'ተጨማሪ ልጥፎችን መጫን አልተቻለም።';
-
-  @override
-  String communityPostsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ልጥፎች',
-      one: '1 ልጥፍ',
-      zero: 'ልጥፍ የለም',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get communityEdited => 'ተስተካክሏል';
@@ -1092,7 +1010,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get authHaveAccount => 'መለያ አለኝ';
 
   @override
-  String get authLoginTitle => 'እንኳን ደህና መጡ';
+  String get authLoginTitle => 'እንኳን በደህና ተመለሱ';
 
   @override
   String get authLoginSubtitle => 'በስልክ ቁጥርዎ ይግቡ';
@@ -1110,7 +1028,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get authHidePassword => 'የይለፍ ቃሉን ደብቅ';
 
   @override
-  String get authForgotPassword => 'የይለፍ ቃል ረሱ?';
+  String get authForgotPassword => 'የይለፍ ቃልዎን ረሱ?';
 
   @override
   String get authLoginButton => 'ግባ';
@@ -1123,11 +1041,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get authAccountDeleted => 'መለያዎ ተሰርዟል።';
-
-  @override
-  String authDemoHint(String phone, String password) {
-    return 'የሙከራ ሁኔታ፦ በ$phone እና በይለፍ ቃል $password ይግቡ';
-  }
 
   @override
   String get authLanguageMenu => 'ቋንቋ ቀይር';
@@ -1223,10 +1136,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get authResetSuccess => 'የይለፍ ቃልዎ ተቀይሯል። እባክዎ ይግቡ።';
 
   @override
-  String get authResetUnavailable =>
-      'በኤስኤምኤስ የይለፍ ቃል ዳግም ማስጀመር ገና አልቀረበም። መለያዎን ለማስመለስ የአባቢዮ ድጋፍን ወይም የአካባቢዎን የልማት ሰራተኛ ያነጋግሩ።';
-
-  @override
   String get authGoToLogin => 'ወደ መግቢያ ተመለስ';
 
   @override
@@ -1294,16 +1203,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsDataSource => 'የመረጃ ምንጭ';
 
   @override
-  String get settingsDemoData => 'የሙከራ ሁኔታ (የናሙና መረጃ)';
-
-  @override
   String get settingsLogout => 'ውጣ';
 
   @override
   String get settingsLogoutConfirm => 'ከአባቢዮ ይውጡ?';
-
-  @override
-  String get profileTitle => 'መገለጫ';
 
   @override
   String get profileEdit => 'መገለጫ አርትዕ';
@@ -1364,9 +1267,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get profileSaveChanges => 'ለውጦችን አስቀምጥ';
-
-  @override
-  String get profilePhotoSemantic => 'የመገለጫ ፎቶ';
 
   @override
   String get notificationsTitle => 'ማሳወቂያዎች';
@@ -1515,4 +1415,23 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get homeActivityPost => 'የእርስዎ ልጥፍ';
+
+  @override
+  String get errorResetCodeInvalid =>
+      'ኮዱ ትክክል አይደለም ወይም ጊዜው አልፏል። መልዕክቱን ያረጋግጡ ወይም አዲስ ኮድ ይጠይቁ።';
+
+  @override
+  String get errorTooManyRequests =>
+      'በጣም ብዙ ሙከራዎች ተደርገዋል። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get errorSmsFailed => 'መልዕክቱን አሁን መላክ አልተቻለም። እባክዎ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get authResendCode => 'ኮዱን እንደገና ላክ';
+
+  @override
+  String authResendCodeIn(int seconds) {
+    return 'እንደገና ለመላክ $seconds ሰከንድ ይጠብቁ';
+  }
 }

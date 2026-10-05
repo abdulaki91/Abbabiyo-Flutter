@@ -46,40 +46,19 @@ class AppLocalizationsOm extends AppLocalizations {
   String get commonConfirm => 'Mirkaneessi';
 
   @override
-  String get commonContinue => 'Itti fufi';
-
-  @override
-  String get commonDone => 'Xumurameera';
-
-  @override
-  String get commonOk => 'Tole';
-
-  @override
   String get commonClose => 'Cufi';
-
-  @override
-  String get commonBack => 'Deebi\'i';
-
-  @override
-  String get commonNext => 'Itti aanu';
-
-  @override
-  String get commonSkip => 'Irra darbi';
 
   @override
   String get commonSeeAll => 'Hunda ilaali';
 
   @override
-  String get commonLoading => 'Fe\'aa jira…';
+  String get commonLoading => 'Fe\'amaa jira…';
 
   @override
   String get commonSearch => 'Barbaadi';
 
   @override
   String get commonNoResults => 'Bu\'aan hin argamne';
-
-  @override
-  String get commonCamera => 'Kaameraa';
 
   @override
   String get commonGallery => 'Kuusaa suuraa';
@@ -94,31 +73,21 @@ class AppLocalizationsOm extends AppLocalizations {
   String get commonRemove => 'Balleessi';
 
   @override
-  String get commonYes => 'Eeyyee';
-
-  @override
   String get commonNo => 'Lakki';
 
   @override
-  String get commonOptional => 'Dirqama miti';
-
-  @override
-  String get commonCopied => 'Garagalfameera';
+  String get commonCopied => 'Waraabameera';
 
   @override
   String get commonShowMore => 'Dabalataan agarsiisi';
 
   @override
-  String get commonShowLess => 'Xiqqeessi';
+  String get commonShowLess => 'Muraasa agarsiisi';
 
   @override
   String commonUpdatedAt(String time) {
     return '$time haaromfame';
   }
-
-  @override
-  String get commonDemoMode =>
-      'Haala yaalii: odeeffannoo fakkeenyaa agarsiisaa jira';
 
   @override
   String get errorTitle => 'Rakkoon uumameera';
@@ -187,9 +156,6 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get errorFarmCoordinatesMissing =>
       'Qonni kun ammaaf bakka hin qabu. Qonna gulaaliitii bakka isaa dabali.';
-
-  @override
-  String get errorFeatureUnavailable => 'Tajaajilli kun ammaaf hin jiru.';
 
   @override
   String get errorLocationPermissionDenied =>
@@ -292,7 +258,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get seasonKiremt => 'Ganna (roobni guddaa)';
 
   @override
-  String get seasonMeher => 'Birraa (waqtii galanii)';
+  String get seasonMeher => 'Birraa (yeroo sassaabbii)';
 
   @override
   String get seasonCurrent => 'Waqtii ammaa';
@@ -359,13 +325,13 @@ class AppLocalizationsOm extends AppLocalizations {
       'Sirriitti argachuuf qonna kee irra dhaabadhuu bakka amma jirtu fayyadami.';
 
   @override
-  String get farmsUseCurrentLocation => 'Bakka amma jiru fayyadami';
+  String get farmsUseCurrentLocation => 'Bakka ani amma jiru fayyadami';
 
   @override
   String get farmsLocationFound => 'Bakki argameera';
 
   @override
-  String get farmsManualEntry => 'Ykn qindoominaa harkaan galchi';
+  String get farmsManualEntry => 'Ykn koordineetii harkaan galchi';
 
   @override
   String get farmsLatitude => 'Laatiitiyuudii';
@@ -385,19 +351,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String farmsAddedOn(String date) {
-    return 'Kan dabalame $date';
-  }
-
-  @override
-  String farmsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Qonna $count',
-      one: 'Qonna 1',
-      zero: 'Qonni hin jiru',
-    );
-    return '$_temp0';
+    return '$date dabalame';
   }
 
   @override
@@ -422,10 +376,10 @@ class AppLocalizationsOm extends AppLocalizations {
   String get weatherFog => 'Hurrii';
 
   @override
-  String get weatherDrizzle => 'Roobaa xixiqqaa';
+  String get weatherDrizzle => 'Rooba xixiqqaa';
 
   @override
-  String get weatherFreezingDrizzle => 'Roobaa xixiqqaa qorraa';
+  String get weatherFreezingDrizzle => 'Rooba xixiqqaa qorraa';
 
   @override
   String get weatherRain => 'Rooba';
@@ -486,7 +440,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String weatherWindSpeed(String speed) {
-    return '$speed km/s';
+    return '$speed km/h';
   }
 
   @override
@@ -521,7 +475,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get weatherSeasonTipMeher =>
-      'Waqtii galanii: guyyaa goggogaa galfadhuu midhaan osoo hin kuusin dura sirriitti goggogsi.';
+      'Yeroo sassaabbii: guyyaa goggogaa sassaabiitii midhaan osoo hin kuusin dura sirriitti goggogsi.';
 
   @override
   String get weatherAlertHeavyRainTitle => 'Roobni cimaan ni eegama';
@@ -544,7 +498,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String weatherAlertFrostBody(String temperature, String day, String farm) {
-    return '$day $farm irratti ho\'i hanga $temperature gadi bu\'uu danda\'a. Halkan midhaan miira qabu eegi.';
+    return '$day $farm irratti ho\'i hanga $temperature gadi bu\'uu danda\'a. Halkan midhaan qorraaf saaxilamaa ta\'e eegi.';
   }
 
   @override
@@ -552,7 +506,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String weatherAlertWindBody(String speed, String day, String farm) {
-    return '$day $farm irratti qilleensa hanga $speed km/s. Biifuu dhiisi, gaaddisa jabeessi.';
+    return '$day $farm irratti qilleensi hanga $speed km/h ni bubbisa. Biifuu dhiisi, gaaddisa jabeessi.';
   }
 
   @override
@@ -643,18 +597,13 @@ class AppLocalizationsOm extends AppLocalizations {
   String get diagnosisDeleted => 'Qorannoon haqameera';
 
   @override
-  String get diagnosisHealthyTitle => 'Midhaan kee fayyaa fakkaata';
+  String get diagnosisHealthyTitle => 'Midhaan kee fayyaa qabeessa fakkaata';
 
   @override
   String get diagnosisDiseaseDetected => 'Dhukkubni argameera';
 
   @override
   String get diagnosisConfidence => 'Sadarkaa amanamummaa';
-
-  @override
-  String diagnosisConfidenceValue(String percent) {
-    return '$percent amanamummaa';
-  }
 
   @override
   String get diagnosisLowConfidence =>
@@ -682,7 +631,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get diagnosisSafetyNotice =>
-      'Yeroo hunda gochaa oomishaa dubbisiitii meeshaa eegumsaa uffadhu. Yaalaalee ogeessa misooma qonnaa ykn daldalaa galtee qonnaa hayyama qabu waliin mirkaneeffadhu.';
+      'Yeroo hunda asxaa oomishaa dubbisiitii meeshaa eegumsaa uffadhu. Yaalaalee ogeessa misooma qonnaa ykn daldalaa galtee qonnaa hayyama qabu waliin mirkaneeffadhu.';
 
   @override
   String get diagnosisAskAi => 'Waa\'ee kanaa AI gaafadhu';
@@ -694,7 +643,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String diagnosisAskAiHealthyPrompt(String crop) {
-    return '$crop koo fayyaa fakkaata. Waqtii kana akka fayyaa ta\'ee turuuf maal gochuu qaba?';
+    return '$crop koo fayyaa qabeessa fakkaata. Waqtii kana akka fayyaa qabeessa ta\'ee turuuf maal gochuu qaba?';
   }
 
   @override
@@ -707,7 +656,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get diagnosisCropMaize => 'Boqqolloo';
 
   @override
-  String get diagnosisHealthy => 'Fayyaa';
+  String get diagnosisHealthy => 'Fayyaa qabeessa';
 
   @override
   String get diagnosisCommonRust => 'Daamee boqqolloo';
@@ -721,18 +670,6 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get diagnosisCameraError =>
       'Kaameraa ykn kuusaa suuraa banuun hin danda\'amne. Maaloo hayyama appichaa mirkaneeffadhu.';
-
-  @override
-  String diagnosisCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Qorannoo $count',
-      one: 'Qorannoo 1',
-      zero: 'Qorannoon hin jiru',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get diagnosisPhotoSemantic => 'Suuraa midhaan qorameeti';
@@ -753,7 +690,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get treatmentsSafetySummary =>
-      'Uffata eegumsaa uffadhu, hamma gochaa irra jiru hordofi, keemikaalota daa\'imman, horii fi bishaan irraa fageessi.';
+      'Uffata eegumsaa uffadhu, hamma asxaa irratti ibsame hordofi, keemikaalota daa\'imman, horii fi bishaan irraa fageessi.';
 
   @override
   String treatmentsMedicineCount(int count) {
@@ -771,7 +708,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get treatmentsNoInstructions =>
-      'Bal\'inni hammaa hin kennamne. Gochaa oomishaa hordofi.';
+      'Hammi qorichaa hin kennamne. Qajeelfama asxaa oomishaa irra jiru hordofi.';
 
   @override
   String get treatmentsRelatedDisease => 'Dhukkuba walqabatu';
@@ -784,11 +721,11 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get treatmentsWarningPpe =>
-      'Yeroo makaa fi biiftu gaawantii, maaskii fi uffata harka dheeraa uffadhu.';
+      'Yeroo qoricha maktuu fi biiftu gaawantii, maaskii fi uffata harka dheeraa uffadhu.';
 
   @override
   String get treatmentsWarningLabel =>
-      'Hammaa fi yeroo gochaa oomishaa irra jiru hordofi. Kan gorfame caalaa gonkumaa hin fayyadamin.';
+      'Hammaa fi yeroo asxaa oomishaa irratti ibsame hordofi. Kan gorfame caalaa gonkumaa hin fayyadamin.';
 
   @override
   String get treatmentsWarningHarvest =>
@@ -796,7 +733,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get treatmentsWarningChildren =>
-      'Keemikaalota daa\'imman, horii fi nyaata irraa fagaatee iddoo cufaa keessa kaa\'i.';
+      'Keemikaalota daa\'imman, horii fi nyaata irraa fageessiitii iddoo cufamaa keessa kaa\'i.';
 
   @override
   String get treatmentsWarningWater =>
@@ -812,14 +749,14 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get treatmentsAiNotice =>
-      'Odeeffannoon hammaa gargaaraa AI irraa waan dhufeef guutuu dhiisuu danda\'a. Yeroo hunda gochaa oomishaa mirkaneeffadhu.';
+      'Odeeffannoon hammaa gargaaraa AI irraa waan dhufeef guutuu dhiisuu danda\'a. Yeroo hunda asxaa oomishaa ilaali.';
 
   @override
   String get treatmentsAskAi => 'Waa\'ee qoricha kanaa AI gaafadhu';
 
   @override
   String treatmentsAskAiPrompt(String medicine, String disease) {
-    return '$medicine $disease irratti akkamitti nageenyaan fayyadama? Hammi fi yeroon biifuu gorfamu maali?';
+    return '$medicine $disease irratti akkamitti nageenyaan fayyadamuu danda\'a? Hammi fi yeroon biifuu gorfamu maali?';
   }
 
   @override
@@ -880,7 +817,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get chatNotSent => 'Hin ergamne';
 
   @override
-  String get chatCopy => 'Garagalchi';
+  String get chatCopy => 'Waraabi';
 
   @override
   String get chatDisclaimer =>
@@ -927,11 +864,6 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get chatYou => 'Ati';
-
-  @override
-  String chatTooLong(int max) {
-    return 'Ergaan kee baay\'ee dheeraa dha (qubee $max hin caalin).';
-  }
 
   @override
   String get communityTitle => 'Hawaasa';
@@ -1053,7 +985,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String communityUploading(String percent) {
-    return 'Olkaa\'aa jira… $percent';
+    return 'Ol fe\'amaa jira… $percent';
   }
 
   @override
@@ -1076,23 +1008,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get communityCommentOptions => 'Filannoowwan yaadaa';
 
   @override
-  String get communityViewPhoto => 'Suuraa ilaali';
-
-  @override
   String get communityLoadMoreError =>
       'Maxxansaalee dabalataa fe\'uun hin danda\'amne.';
-
-  @override
-  String communityPostsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Maxxansa $count',
-      one: 'Maxxansa 1',
-      zero: 'Maxxansi hin jiru',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get communityEdited => 'Gulaalameera';
@@ -1161,11 +1078,6 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get authAccountDeleted => 'Akkaawuntiin kee haqameera.';
-
-  @override
-  String authDemoHint(String phone, String password) {
-    return 'Haala yaalii: $phone fi jecha darbii $password\'n seeni';
-  }
 
   @override
   String get authLanguageMenu => 'Afaan jijjiiri';
@@ -1263,10 +1175,6 @@ class AppLocalizationsOm extends AppLocalizations {
       'Jechi darbii kee haaromfameera. Maaloo seeni.';
 
   @override
-  String get authResetUnavailable =>
-      'Jecha darbii SMS\'n haaromsuun ammaaf hin jiru. Akkaawuntii kee deebisuuf deeggarsa AbbAbiyo ykn hojjetaa misoomaa naannoo kee qunnami.';
-
-  @override
   String get authGoToLogin => 'Gara seensaatti deebi\'i';
 
   @override
@@ -1334,16 +1242,10 @@ class AppLocalizationsOm extends AppLocalizations {
   String get settingsDataSource => 'Madda odeeffannoo';
 
   @override
-  String get settingsDemoData => 'Haala yaalii (odeeffannoo fakkeenyaa)';
-
-  @override
   String get settingsLogout => 'Ba\'i';
 
   @override
   String get settingsLogoutConfirm => 'AbbAbiyo keessaa ba\'uu?';
-
-  @override
-  String get profileTitle => 'Profaayilii';
 
   @override
   String get profileEdit => 'Profaayilii gulaali';
@@ -1387,7 +1289,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get profileDeleteAccountMessage =>
-      'Kun akkaawuntii kee, maxxansaalee, yaadotaa fi qonnaawwan kee bara baraan haqa. Deebi\'uu hin danda\'u.';
+      'Kun akkaawuntii kee, maxxansaalee, yaadotaa fi qonnaawwan kee bara baraan haqa. Kana booda deebisuun hin danda\'amu.';
 
   @override
   String get profileCurrentPassword => 'Jecha darbii ammaa';
@@ -1406,9 +1308,6 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get profileSaveChanges => 'Jijjiirama olkaa\'i';
-
-  @override
-  String get profilePhotoSemantic => 'Suuraa profaayilii';
 
   @override
   String get notificationsTitle => 'Beeksisa';
@@ -1463,7 +1362,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String notificationsDiagnosisHealthyBody(String crop, String percent) {
-    return '${crop}n kee fayyaa fakkaata · amanamummaa $percent';
+    return '${crop}n kee fayyaa qabeessa fakkaata · amanamummaa $percent';
   }
 
   @override
@@ -1504,7 +1403,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String homeGreetingEvening(String name) {
-    return 'Galgala gaarii, $name';
+    return 'Akkam galgalte, $name';
   }
 
   @override
@@ -1533,7 +1432,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get homeRecommendationsNoFarm =>
-      'Gorsa waqtii fi haala qilleensaa keetiin argachuuf qonna kee dabali.';
+      'Gorsa waqtii fi haala qilleensaa naannoo keetii irratti hundaa\'e argachuuf qonna kee dabali.';
 
   @override
   String get homeRecommendationsEmpty =>
@@ -1560,4 +1459,24 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get homeActivityPost => 'Maxxansa kee';
+
+  @override
+  String get errorResetCodeInvalid =>
+      'Koodiin kun dogoggora ykn yeroon isaa darbeera. Ergaa SMS ilaali ykn koodii haaraa gaafadhu.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Yaaliin baay\'ee taasifameera. Maaloo daqiiqaa tokko eegiitii irra deebi\'ii yaali.';
+
+  @override
+  String get errorSmsFailed =>
+      'Ergaa SMS amma erguu hin dandeenye. Maaloo booda irra deebi\'ii yaali.';
+
+  @override
+  String get authResendCode => 'Koodii irra deebi\'ii ergi';
+
+  @override
+  String authResendCodeIn(int seconds) {
+    return 'Irra deebi\'ii erguuf sekondii $seconds eegi';
+  }
 }

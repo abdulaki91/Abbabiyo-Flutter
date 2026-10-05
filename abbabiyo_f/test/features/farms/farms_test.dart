@@ -2,7 +2,9 @@ import 'package:abbabiyo_f/core/network/api_client.dart';
 import 'package:abbabiyo_f/core/storage/session_store.dart';
 import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
 import 'package:abbabiyo_f/features/farms/data/farms_api_repository.dart';
-import 'package:abbabiyo_f/features/farms/data/farms_mock_repository.dart';
+
+import '../../fakes/farms/fake_farms_repository.dart';
+
 import 'package:abbabiyo_f/features/farms/models/farm_location.dart';
 import 'package:abbabiyo_f/features/farms/providers/farms_providers.dart';
 import 'package:abbabiyo_f/features/farms/screens/farms_screen.dart';
@@ -71,11 +73,12 @@ void main() {
   test('adding the first farm makes it the active farm', () async {
     final container = ProviderContainer(
       overrides: [
-        ...baseOverrides(),
-        currentUserIdProvider.overrideWithValue(1),
-        farmsRepositoryProvider.overrideWithValue(
-          MockFarmsRepository(const []),
+        ...baseOverrides(
+          repositories: fakeRepositoryOverrides(
+            farms: FakeFarmsRepository(const []),
+          ),
         ),
+        currentUserIdProvider.overrideWithValue(1),
       ],
     );
     addTearDown(container.dispose);
@@ -109,12 +112,10 @@ void main() {
     await pumpApp(
       tester,
       const FarmsScreen(),
-      overrides: [
-        currentUserIdProvider.overrideWithValue(1),
-        farmsRepositoryProvider.overrideWithValue(
-          MockFarmsRepository(const []),
-        ),
-      ],
+      repositories: fakeRepositoryOverrides(
+        farms: FakeFarmsRepository(const []),
+      ),
+      overrides: [currentUserIdProvider.overrideWithValue(1)],
     );
     await tester.pumpAndSettle();
     expect(find.text(enL10n.farmsEmptyTitle), findsOneWidget);

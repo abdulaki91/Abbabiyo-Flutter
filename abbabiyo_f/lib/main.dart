@@ -2,8 +2,7 @@ import 'app/bootstrap.dart';
 
 /// AbbAbiyo, an AI-powered agricultural assistant for Ethiopian farmers.
 ///
-/// Run against a local backend:
-///   flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000
-/// Run with mock data (no backend needed):
-///   flutter run --dart-define=USE_MOCK_DATA=true
+/// Debug builds talk to the local backend (Backend/, port 6000); release
+/// builds to production. Override with:
+///   flutter run --dart-define=API_BASE_URL=http://192.168.1.10:6000
 void main() => bootstrap();

@@ -40,6 +40,9 @@ extension ErrorMessageContext on BuildContext {
         l10n.errorCurrentPasswordIncorrect,
       ApiErrorCode.passwordChangeUnavailable =>
         l10n.errorPasswordChangeUnavailable,
+      ApiErrorCode.resetCodeInvalid => l10n.errorResetCodeInvalid,
+      ApiErrorCode.tooManyRequests => l10n.errorTooManyRequests,
+      ApiErrorCode.smsFailed => l10n.errorSmsFailed,
       ApiErrorCode.aiQuotaExceeded => l10n.errorAiQuotaExceeded,
       ApiErrorCode.aiRateLimited => l10n.errorAiRateLimited,
       ApiErrorCode.aiUnavailable => l10n.errorAiUnavailable,
@@ -47,7 +50,6 @@ extension ErrorMessageContext on BuildContext {
       ApiErrorCode.invalidImage => l10n.errorInvalidImage,
       ApiErrorCode.imageTooLarge => l10n.errorImageTooLarge,
       ApiErrorCode.farmCoordinatesMissing => l10n.errorFarmCoordinatesMissing,
-      ApiErrorCode.featureUnavailable => l10n.errorFeatureUnavailable,
       ApiErrorCode.locationPermissionDenied =>
         l10n.errorLocationPermissionDenied,
       ApiErrorCode.locationServiceDisabled => l10n.errorLocationServiceDisabled,
@@ -70,7 +72,6 @@ extension ErrorMessageContext on BuildContext {
       ApiErrorCode.aiFailed => Icons.smart_toy_outlined,
       ApiErrorCode.locationPermissionDenied ||
       ApiErrorCode.locationServiceDisabled => Icons.location_off_outlined,
-      ApiErrorCode.featureUnavailable => Icons.construction_rounded,
       _ => Icons.error_outline_rounded,
     };
   }

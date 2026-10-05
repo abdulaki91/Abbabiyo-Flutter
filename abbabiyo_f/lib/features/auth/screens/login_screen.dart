@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
-import '../../../core/config/app_config.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -13,7 +12,6 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/state_views.dart';
-import '../data/mock/auth_mock_data.dart';
 import '../providers/auth_providers.dart';
 import '../widgets/auth_widgets.dart';
 
@@ -71,7 +69,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final l10n = context.l10n;
     final validators = context.validators;
     final auth = ref.watch(authControllerProvider);
-    final isDemo = ref.watch(appConfigProvider).useMockData;
     final exitReason = auth is Unauthenticated ? auth.reason : null;
 
     return Scaffold(
@@ -90,14 +87,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           if (exitReason == AuthExitReason.accountDeleted)
             _Banner(
               message: l10n.authAccountDeleted,
-              tone: InfoBannerTone.info,
-            ),
-          if (isDemo)
-            _Banner(
-              message: l10n.authDemoHint(
-                AuthMockData.demoPhone,
-                AuthMockData.demoPassword,
-              ),
               tone: InfoBannerTone.info,
             ),
           AutofillGroup(

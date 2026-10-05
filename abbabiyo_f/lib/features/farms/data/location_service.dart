@@ -3,9 +3,7 @@ import 'dart:async';
 import 'package:geolocator/geolocator.dart';
 
 import '../../../core/network/api_exception.dart';
-import '../../../core/utils/mock_delay.dart';
 import '../models/farm_location.dart';
-import 'mock/farms_mock_data.dart';
 
 /// The device's current position, used to capture farm coordinates.
 abstract interface class LocationService {
@@ -41,15 +39,5 @@ final class GeolocatorLocationService implements LocationService {
     } on TimeoutException catch (error) {
       throw ApiException(ApiErrorCode.timeout, cause: error);
     }
-  }
-}
-
-final class MockLocationService implements LocationService {
-  const MockLocationService();
-
-  @override
-  Future<GeoPoint> currentPosition() async {
-    await MockDelay.medium();
-    return FarmsMockData.devicePosition;
   }
 }

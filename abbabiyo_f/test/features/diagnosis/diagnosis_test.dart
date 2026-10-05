@@ -197,9 +197,10 @@ void main() {
     ProviderContainer container(_FakeDetection detection) {
       final c = ProviderContainer(
         overrides: [
-          ...baseOverrides(),
+          ...baseOverrides(
+            repositories: fakeRepositoryOverrides(detection: detection),
+          ),
           currentUserIdProvider.overrideWithValue(1),
-          diseaseDetectionRepositoryProvider.overrideWithValue(detection),
           diagnosisPhotosDirectoryProvider.overrideWithValue(
             () async => tempDir,
           ),

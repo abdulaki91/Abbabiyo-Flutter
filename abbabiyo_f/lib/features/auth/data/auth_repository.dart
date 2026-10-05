@@ -16,14 +16,20 @@ abstract interface class AuthRepository {
   Future<User> fetchCurrentUser();
 }
 
-/// Password recovery. BACKEND GAP: the backend has no reset endpoints yet
-/// (see docs/BACKEND_INTEGRATION.md); the API implementation reports the
-/// feature as unavailable and mock mode simulates the SMS-code flow.
+/// Password recovery with a 6-digit code sent by SMS.
 abstract interface class PasswordResetRepository {
-  /// Sends a 6-digit reset code to [phoneNumber].
-  Future<void> requestResetCode(String phoneNumber);
+  /// `POST /api/auth/forgot-password`. Sends a reset code to [phoneNumber],
+  /// with the SMS written in [languageCode]. Succeeds for unregistered
+  /// numbers too (the backend never reveals which numbers have accounts).
+  ///
+  /// Returns how long to wait before another code can be requested.
+  Future<Duration> requestResetCode(
+    String phoneNumber, {
+    required String languageCode,
+  });
 
-  /// Sets a new password using the code the user received.
+  /// `POST /api/auth/reset-password`. Sets a new password using the code
+  /// the user received. A code works once and expires after 10 minutes.
   Future<void> resetPassword({
     required String phoneNumber,
     required String code,
