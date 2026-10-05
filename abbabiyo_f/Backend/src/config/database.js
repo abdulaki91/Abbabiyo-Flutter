@@ -107,6 +107,21 @@ export const createTables = async () => {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
+    // Password reset codes (only a keyed hash of each code is stored)
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS password_resets (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        userId INT NOT NULL,
+        codeHash CHAR(64) NOT NULL,
+        attempts INT NOT NULL DEFAULT 0,
+        expiresAt DATETIME NOT NULL,
+        usedAt DATETIME NULL,
+        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE,
+        INDEX idx_userId_createdAt (userId, createdAt)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
     logger.success("All database tables created successfully");
   } catch (error) {
     logger.error("Error creating tables", error);

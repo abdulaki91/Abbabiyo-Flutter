@@ -1,8 +1,19 @@
 import logger from "../utils/logger.js";
 import multer from "multer";
+import { AppError } from "../utils/appError.js";
 
 export const errorHandler = (err, req, res, next) => {
   logger.error(`Error: ${err.message}`, err);
+
+  // Expected errors with a stable code for clients
+  if (err instanceof AppError) {
+    return res.status(err.statusCode).json({
+      success: false,
+      error: err.code
+        ? { message: err.message, code: err.code }
+        : { message: err.message },
+    });
+  }
 
   // Handle Multer errors
   if (err instanceof multer.MulterError) {

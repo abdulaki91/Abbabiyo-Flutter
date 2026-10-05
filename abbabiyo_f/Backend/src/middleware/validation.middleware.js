@@ -78,3 +78,35 @@ export const validateFarmLocation = (req, res, next) => {
 
   next();
 };
+
+const validationError = (res, message) =>
+  res.status(400).json({
+    success: false,
+    error: { message, code: "VALIDATION_ERROR" },
+  });
+
+export const validateForgotPassword = (req, res, next) => {
+  const { phoneNumber } = req.body;
+
+  if (typeof phoneNumber !== "string" || phoneNumber.trim().length === 0) {
+    return validationError(res, "Phone number is required");
+  }
+
+  next();
+};
+
+export const validateResetPassword = (req, res, next) => {
+  const { phoneNumber, code, newPassword } = req.body;
+
+  if (typeof phoneNumber !== "string" || phoneNumber.trim().length === 0) {
+    return validationError(res, "Phone number is required");
+  }
+  if (typeof code !== "string" || !/^\d{6}$/.test(code.trim())) {
+    return validationError(res, "Reset code must be 6 digits");
+  }
+  if (typeof newPassword !== "string" || newPassword.length < 6) {
+    return validationError(res, "Password must be at least 6 characters");
+  }
+
+  next();
+};

@@ -1,3 +1,4 @@
+import { AppError, ERROR_CODES } from "../utils/appError.js";
 import { UserModel } from "../models/index.js";
 
 const UserService = {
@@ -50,12 +51,17 @@ const UserService = {
       throw new Error("Current password is incorrect");
     }
 
-    // Hash new password
-    const hashedPassword = await UserModel.hashPassword(newPassword);
+    if (newPassword.length < 6) {
+      throw new AppError(
+        "Password must be at least 6 characters",
+        400,
+        ERROR_CODES.VALIDATION_ERROR,
+      );
+    }
 
-    // Update password
+    // UserModel.update hashes the password
     const updatedUser = await UserModel.update(userId, {
-      password: hashedPassword,
+      password: newPassword,
     });
     return updatedUser;
   },
