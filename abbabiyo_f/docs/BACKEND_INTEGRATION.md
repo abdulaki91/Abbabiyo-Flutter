@@ -1,6 +1,6 @@
 # Backend integration
 
-The app talks to the Node.js backend in `Backend/`. REST base: `${API_BASE_URL}/api` (see the README for the defaults).
+The app talks to the Node.js backend in `Backend/`, hosted at `https://abbabiyobackflut.abdulaki.com`. REST base: `${API_BASE_URL}/api` (see the README to use a local backend). Health checks: `GET /health`, `/health/db`, `/health/ai`.
 
 - Responses use the envelope `{success, data, message?}`.
 - Errors use `{success: false, error: {message, code?}}`.
@@ -90,15 +90,18 @@ Each gap below has a clearly separated on-device implementation, marked `BACKEND
 
 ## Backend issues
 
-**Fixed:** change password always failed with `500 UserModel.hashPassword is not a function`. `user.service.js` now passes the plain password to `UserModel.update`, which hashes it. It also rejects new passwords shorter than 6 characters.
+**Fixed:**
+- Change password always failed with `500 UserModel.hashPassword is not a function`. `user.service.js` now passes the plain password to `UserModel.update`, which hashes it, and rejects new passwords shorter than 6 characters.
+- `/health/db` and `/health/ai` were registered after the 404 handler and never answered. They now live in `src/app.js`.
+- Unknown routes answered `500`; they now answer `404`.
+- AI prescriptions sometimes failed with "Failed to parse JSON from Gemini response". Gemini now runs in JSON mode.
 
 Still open:
 1. **Business errors use HTTP 500.** Validation, not-found and permission errors in the older endpoints are thrown as plain `Error`s. Throwing `AppError` (`src/utils/appError.js`) with a status and `code`, as the password reset does, would let clients stop matching message text.
-2. **Socket events are never emitted.** `req.io` is attached in `index.js` after `app.js` mounted the routes and error handlers. `/health/db` and `/health/ai` are unreachable for the same reason.
+2. **Socket events are never emitted.** `req.io` is attached in `index.js` after `app.js` mounted the routes and error handlers, so no route sees it.
 3. **Ownership and authorization are not enforced:**
    - `DELETE /posts/:id` has no ownership check. The app only offers delete to the post's author.
    - Farm-location and recommendation endpoints trust the `userId`/`farmerId` sent in the request body.
 4. **Sessions survive a password change.** JWTs issued before a reset or a password change stay valid until they expire (`JWT_EXPIRES_IN`, 10 days locally). A `passwordChangedAt` column checked in `auth.middleware.js` would sign out other devices.
 5. **Image URLs are absolute and built from the request host**, so changing the domain breaks old image links.
-6. **`DB_HOST` is misspelled in the local `.env`** (`B_HOST=localhost`). It works only because `localhost` is also the default.
-7. **Production host was down when checked.** On 2026-10-04, `https://abbabiyo-backend.abdulaki.com` returned a hosting 404 page.
+6. **The Gemini free tier is small.** The AI features share one daily request quota per model. When it is used up they answer `429` until it resets; enable billing on the API key for production use.

@@ -19,30 +19,41 @@ AbbAbiyo is an AI-powered agricultural assistant for Ethiopian farmers, in **Afa
 
 Requirements: Flutter 3.47+ (Dart 3.13), Android SDK or Xcode.
 
+The app talks to the hosted backend, **https://abbabiyobackflut.abdulaki.com**, by default:
+
+```bash
+flutter pub get
+flutter run
+```
+
+To work against a backend running on this computer instead:
+
 ```bash
 # 1. Start the backend (MySQL running, Backend/.env configured; PORT=6000)
 cd Backend && npm install && npm run dev
 
-# 2. Run the app. Debug builds use the local backend by default:
-#    http://10.0.2.2:6000 on the Android emulator, http://localhost:6000 elsewhere.
-flutter pub get
-flutter run
-
-# A physical phone needs your computer's LAN address:
-flutter run --dart-define=API_BASE_URL=http://192.168.1.10:6000
+# 2. Point the app at it (10.0.2.2 = this computer, seen from the Android emulator;
+#    on a physical phone use the computer's LAN address, e.g. http://192.168.1.10:6000)
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:6000
 ```
 
-VS Code users can pick the local or production backend from **Run and Debug** (`.vscode/launch.json`).
+VS Code users can pick either setup from **Run and Debug** (`.vscode/launch.json`).
 
 | `--dart-define` | Default | Purpose |
 |---|---|---|
-| `API_BASE_URL` | debug: local backend (see above); release: `https://abbabiyo-backend.abdulaki.com` | Backend origin (REST under `/api`) |
+| `API_BASE_URL` | `https://abbabiyobackflut.abdulaki.com` | Backend origin (REST under `/api`) |
 | `DISEASE_DETECTOR_URL` | Hugging Face maize classifier | Image classifier used for disease detection |
 | `OPEN_METEO_BASE_URL` | `https://api.open-meteo.com/v1` | Weather API |
 
-Password reset codes are sent by SMS. Locally the backend writes them to `Backend/logs/sms-outbox.log` instead (`SMS_PROVIDER=log`); see [docs/BACKEND_INTEGRATION.md](docs/BACKEND_INTEGRATION.md#password-reset) to configure a real SMS gateway.
+### Is the backend healthy?
 
-> On 2026-10-04 the production host returned a hosting-provider 404 page, so the backend did not appear to be deployed.
+| Check | Healthy answer |
+|---|---|
+| `GET /health` | `200`: the Node.js server is running |
+| `GET /health/db` | `200` `"Database connected"`; `503` with a MySQL error `code` otherwise |
+| `GET /health/ai` | `200` when Gemini answers; `429` when the daily AI quota is used up. Each call uses AI quota, so don't poll it |
+
+Password reset codes are sent by SMS. With `SMS_PROVIDER=log` (the default) the backend writes them to `Backend/logs/sms-outbox.log` instead; see [docs/BACKEND_INTEGRATION.md](docs/BACKEND_INTEGRATION.md#password-reset) to configure a real SMS gateway.
 
 ### Windows: keep the pub cache on the project's drive
 
@@ -56,8 +67,8 @@ flutter gen-l10n          # after editing lib/l10n/*.arb
 flutter analyze           # must report: No issues found!
 flutter test              # unit + widget tests (offline, with fakes)
 
-# End-to-end check against the running local backend (creates test data):
-flutter test test/live --dart-define=LIVE_API_URL=http://localhost:6000
+# End-to-end check against a running backend (creates and then deletes a test account):
+flutter test test/live --dart-define=LIVE_API_URL=https://abbabiyobackflut.abdulaki.com
 ```
 
 ## Project structure
