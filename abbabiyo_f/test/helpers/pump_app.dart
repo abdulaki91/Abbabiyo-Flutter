@@ -1,9 +1,9 @@
-import 'package:abbabiyo_f/core/config/app_config.dart';
-import 'package:abbabiyo_f/core/l10n/fallback_localizations.dart';
-import 'package:abbabiyo_f/core/l10n/l10n.dart';
-import 'package:abbabiyo_f/core/storage/key_value_store.dart';
-import 'package:abbabiyo_f/core/storage/session_store.dart';
-import 'package:abbabiyo_f/core/theme/app_theme.dart';
+import 'package:abbabiyo/core/config/app_config.dart';
+import 'package:abbabiyo/core/l10n/fallback_localizations.dart';
+import 'package:abbabiyo/core/l10n/l10n.dart';
+import 'package:abbabiyo/core/storage/key_value_store.dart';
+import 'package:abbabiyo/core/storage/session_store.dart';
+import 'package:abbabiyo/core/theme/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';

@@ -1,13 +1,13 @@
-import 'package:abbabiyo_f/core/network/api_client.dart';
-import 'package:abbabiyo_f/core/storage/session_store.dart';
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
-import 'package:abbabiyo_f/features/farms/data/farms_api_repository.dart';
+import 'package:abbabiyo/core/network/api_client.dart';
+import 'package:abbabiyo/core/storage/session_store.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/features/farms/data/farms_api_repository.dart';
 
 import '../../fakes/farms/fake_farms_repository.dart';
 
-import 'package:abbabiyo_f/features/farms/models/farm_location.dart';
-import 'package:abbabiyo_f/features/farms/providers/farms_providers.dart';
-import 'package:abbabiyo_f/features/farms/screens/farms_screen.dart';
+import 'package:abbabiyo/features/farms/models/farm_location.dart';
+import 'package:abbabiyo/features/farms/providers/farms_providers.dart';
+import 'package:abbabiyo/features/farms/screens/farms_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

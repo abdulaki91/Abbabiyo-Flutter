@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 
-import 'package:abbabiyo_f/core/network/api_exception.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
 
-import 'package:abbabiyo_f/features/diagnosis/models/diagnosis.dart';
-import 'package:abbabiyo_f/features/diagnosis/data/disease_detection_repository.dart';
+import 'package:abbabiyo/features/diagnosis/models/diagnosis.dart';
+import 'package:abbabiyo/features/diagnosis/data/disease_detection_repository.dart';
 
 import 'diagnosis_test_data.dart';
 

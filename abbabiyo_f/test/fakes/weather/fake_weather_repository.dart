@@ -1,8 +1,8 @@
-import 'package:abbabiyo_f/features/weather/models/weather_forecast.dart';
+import 'package:abbabiyo/features/weather/models/weather_forecast.dart';
 
 import 'weather_test_data.dart';
 
-import 'package:abbabiyo_f/features/weather/data/weather_repository.dart';
+import 'package:abbabiyo/features/weather/data/weather_repository.dart';
 
 /// Deterministic highland weather for tests.
 final class FakeWeatherRepository implements WeatherRepository {

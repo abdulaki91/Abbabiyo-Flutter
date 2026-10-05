@@ -1,27 +1,29 @@
 // End-to-end checks against a running backend, through the same providers
 // and repositories the app uses. Skipped unless LIVE_API_URL is set:
 //
+//   flutter test test/live --dart-define=LIVE_API_URL=https://abbabiyobackflut.abdulaki.com
 //   flutter test test/live --dart-define=LIVE_API_URL=http://localhost:6000
 //
-// Creates a throwaway account (deleted at the end). The password reset check
-// reads the code from Backend/logs/sms-outbox.log, so the backend must run
-// with SMS_PROVIDER=log (the default). AI and disease-detection checks are
+// Creates a throwaway account (deleted at the end). Completing a password
+// reset needs the SMS code, which is only readable when the backend runs on
+// this computer with SMS_PROVIDER=log (Backend/logs/sms-outbox.log); against
+// a hosted backend that step is skipped. AI and disease-detection checks are
 // skipped, not failed, when Gemini or the classifier is unavailable.
 import 'dart:io';
 
-import 'package:abbabiyo_f/core/config/app_config.dart';
-import 'package:abbabiyo_f/core/network/api_exception.dart';
-import 'package:abbabiyo_f/core/storage/session_store.dart';
-import 'package:abbabiyo_f/features/auth/models/user.dart';
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
-import 'package:abbabiyo_f/features/chat/providers/chat_providers.dart';
-import 'package:abbabiyo_f/features/community/providers/community_providers.dart';
-import 'package:abbabiyo_f/features/diagnosis/providers/diagnosis_providers.dart';
-import 'package:abbabiyo_f/features/farms/models/farm_location.dart';
-import 'package:abbabiyo_f/features/farms/providers/farms_providers.dart';
-import 'package:abbabiyo_f/features/home/providers/home_providers.dart';
-import 'package:abbabiyo_f/features/profile/providers/profile_providers.dart';
-import 'package:abbabiyo_f/features/weather/providers/weather_providers.dart';
+import 'package:abbabiyo/core/config/app_config.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
+import 'package:abbabiyo/core/storage/session_store.dart';
+import 'package:abbabiyo/features/auth/models/user.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/features/chat/providers/chat_providers.dart';
+import 'package:abbabiyo/features/community/providers/community_providers.dart';
+import 'package:abbabiyo/features/diagnosis/providers/diagnosis_providers.dart';
+import 'package:abbabiyo/features/farms/models/farm_location.dart';
+import 'package:abbabiyo/features/farms/providers/farms_providers.dart';
+import 'package:abbabiyo/features/home/providers/home_providers.dart';
+import 'package:abbabiyo/features/profile/providers/profile_providers.dart';
+import 'package:abbabiyo/features/weather/providers/weather_providers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -73,10 +75,16 @@ void main() {
     }
   }
 
-  Future<String> latestResetCode() async {
-    final lines = await File('Backend/logs/sms-outbox.log').readAsLines();
-    final message = lines.lastWhere((l) => l.split('\t')[1] == phone);
-    return RegExp(r'\b\d{6}\b').firstMatch(message.split('\t')[2])!.group(0)!;
+  /// The last reset code sent to [phone], if the backend runs locally.
+  Future<String?> latestResetCode() async {
+    final outbox = File('Backend/logs/sms-outbox.log');
+    if (!outbox.existsSync()) return null;
+    final fields = (await outbox.readAsLines())
+        .map((line) => line.split('\t'))
+        .where((f) => f.length == 3 && f[1] == phone)
+        .lastOrNull;
+    if (fields == null) return null;
+    return RegExp(r'\b\d{6}\b').firstMatch(fields[2])?.group(0);
   }
 
   Future<ApiErrorCode?> loginError(String password) async {
@@ -301,7 +309,27 @@ void main() {
           languageCode: 'am',
         );
         expect(resendAfter, const Duration(seconds: 60));
+
+        // An immediate second request hits the per-number cooldown.
+        await expectLater(
+          reset.requestResetCode(phone, languageCode: 'en'),
+          throwsA(
+            isA<ApiException>().having(
+              (e) => e.code,
+              'code',
+              ApiErrorCode.tooManyRequests,
+            ),
+          ),
+        );
+
         final code = await latestResetCode();
+        if (code == null) {
+          markTestSkipped(
+            'Code sent, but it is only readable when the backend runs on '
+            'this computer (Backend/logs/sms-outbox.log).',
+          );
+          return;
+        }
 
         await expectLater(
           reset.resetPassword(
@@ -325,18 +353,6 @@ void main() {
         expect(await loginError(password), ApiErrorCode.invalidCredentials);
         password = 'live-pass-3';
         expect(await loginError(password), isNull);
-
-        // An immediate second request hits the per-number cooldown.
-        await expectLater(
-          reset.requestResetCode(phone, languageCode: 'en'),
-          throwsA(
-            isA<ApiException>().having(
-              (e) => e.code,
-              'code',
-              ApiErrorCode.tooManyRequests,
-            ),
-          ),
-        );
       });
 
       test('deletes the account', () async {

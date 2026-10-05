@@ -1,4 +1,4 @@
-package com.example.abbabiyo_f
+package com.abdulaki.abbabiyo
 
 import io.flutter.embedding.android.FlutterActivity
 

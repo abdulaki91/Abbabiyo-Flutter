@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.abbabiyo_f"
+    namespace = "com.abdulaki.abbabiyo"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,10 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.abbabiyo_f"
+        // Same ID as the earlier React Native release of Abbabiyo (versionCode 8),
+        // so this app updates it on the Play Store. It may differ from
+        // `namespace` (the Kotlin package), which follows the lowercase convention.
+        applicationId = "com.abdulaki.Abbabiyo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

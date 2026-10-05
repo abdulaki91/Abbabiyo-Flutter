@@ -1,8 +1,8 @@
-import 'package:abbabiyo_f/core/l10n/l10n.dart';
-import 'package:abbabiyo_f/core/utils/ethiopian_calendar.dart';
-import 'package:abbabiyo_f/core/utils/formatters.dart';
-import 'package:abbabiyo_f/core/utils/validators.dart';
-import 'package:abbabiyo_f/core/widgets/simple_markdown.dart';
+import 'package:abbabiyo/core/l10n/l10n.dart';
+import 'package:abbabiyo/core/utils/ethiopian_calendar.dart';
+import 'package:abbabiyo/core/utils/formatters.dart';
+import 'package:abbabiyo/core/utils/validators.dart';
+import 'package:abbabiyo/core/widgets/simple_markdown.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_test/flutter_test.dart';

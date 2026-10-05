@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 
-import 'package:abbabiyo_f/core/network/api_exception.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
 
-import 'package:abbabiyo_f/features/community/models/post.dart';
-import 'package:abbabiyo_f/features/community/data/community_repository.dart';
+import 'package:abbabiyo/features/community/models/post.dart';
+import 'package:abbabiyo/features/community/data/community_repository.dart';
 
 import 'community_test_data.dart';
 

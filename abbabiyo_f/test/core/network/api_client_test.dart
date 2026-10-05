@@ -1,6 +1,6 @@
-import 'package:abbabiyo_f/core/network/api_client.dart';
-import 'package:abbabiyo_f/core/network/api_exception.dart';
-import 'package:abbabiyo_f/core/storage/session_store.dart';
+import 'package:abbabiyo/core/network/api_client.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
+import 'package:abbabiyo/core/storage/session_store.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

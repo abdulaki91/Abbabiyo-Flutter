@@ -1,7 +1,7 @@
-import 'package:abbabiyo_f/core/utils/ethiopian_calendar.dart';
+import 'package:abbabiyo/core/utils/ethiopian_calendar.dart';
 
-import 'package:abbabiyo_f/features/home/models/farm_recommendations.dart';
-import 'package:abbabiyo_f/features/home/data/recommendations_repository.dart';
+import 'package:abbabiyo/features/home/models/farm_recommendations.dart';
+import 'package:abbabiyo/features/home/data/recommendations_repository.dart';
 
 /// Realistic advice for tests (current season, three languages).
 final class FakeRecommendationsRepository implements RecommendationsRepository {

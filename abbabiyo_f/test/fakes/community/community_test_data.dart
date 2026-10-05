@@ -1,4 +1,4 @@
-import 'package:abbabiyo_f/features/community/models/post.dart';
+import 'package:abbabiyo/features/community/models/post.dart';
 
 /// Realistic posts by Ethiopian farmers (English, Afaan Oromo, Amharic).
 abstract final class CommunityTestData {

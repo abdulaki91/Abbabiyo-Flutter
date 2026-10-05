@@ -1,7 +1,7 @@
-import 'package:abbabiyo_f/core/network/api_client.dart';
-import 'package:abbabiyo_f/core/network/api_exception.dart';
-import 'package:abbabiyo_f/core/storage/session_store.dart';
-import 'package:abbabiyo_f/features/auth/data/auth_api_repository.dart';
+import 'package:abbabiyo/core/network/api_client.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
+import 'package:abbabiyo/core/storage/session_store.dart';
+import 'package:abbabiyo/features/auth/data/auth_api_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_http_adapter.dart';

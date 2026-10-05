@@ -1,20 +1,18 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Runtime configuration, supplied at build time with `--dart-define`
 /// (or `--dart-define-from-file=config/<env>.json`).
 ///
-/// | Define                 | Default                                     |
-/// |------------------------|---------------------------------------------|
-/// | `API_BASE_URL`         | release: [productionApiBaseUrl]; debug and  |
-/// |                        | profile: the local backend (see below)      |
-/// | `DISEASE_DETECTOR_URL` | Hugging Face corn classifier                |
-/// | `OPEN_METEO_BASE_URL`  | `https://api.open-meteo.com/v1`             |
+/// | Define                 | Default                                 |
+/// |------------------------|-----------------------------------------|
+/// | `API_BASE_URL`         | [productionApiBaseUrl] (hosted backend) |
+/// | `DISEASE_DETECTOR_URL` | Hugging Face corn classifier            |
+/// | `OPEN_METEO_BASE_URL`  | `https://api.open-meteo.com/v1`         |
 ///
-/// The local backend default is `http://10.0.2.2:6000` on Android (the
-/// emulator's address for the host machine) and `http://localhost:6000`
-/// elsewhere. A physical phone needs the computer's LAN address, e.g.
-/// `--dart-define=API_BASE_URL=http://192.168.1.10:6000`.
+/// To use a backend running on this computer instead:
+/// `--dart-define=API_BASE_URL=http://10.0.2.2:6000` on the Android emulator
+/// (its address for the host machine), the computer's LAN address on a
+/// physical phone.
 final class AppConfig {
   const AppConfig({
     required this.apiBaseUrl,
@@ -26,15 +24,17 @@ final class AppConfig {
   });
 
   factory AppConfig.fromEnvironment() {
-    const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
-    return AppConfig(
-      apiBaseUrl: apiBaseUrl.isNotEmpty ? apiBaseUrl : _defaultApiBaseUrl(),
-      diseaseDetectorUrl: const String.fromEnvironment(
+    return const AppConfig(
+      apiBaseUrl: String.fromEnvironment(
+        'API_BASE_URL',
+        defaultValue: productionApiBaseUrl,
+      ),
+      diseaseDetectorUrl: String.fromEnvironment(
         'DISEASE_DETECTOR_URL',
         defaultValue:
             'https://yordanostefera-corndiseasedetector.hf.space/predict',
       ),
-      openMeteoBaseUrl: const String.fromEnvironment(
+      openMeteoBaseUrl: String.fromEnvironment(
         'OPEN_METEO_BASE_URL',
         defaultValue: 'https://api.open-meteo.com/v1',
       ),
@@ -59,18 +59,8 @@ final class AppConfig {
 
   String get apiUrl => '${_trimTrailingSlash(apiBaseUrl)}/api';
 
-  static const productionApiBaseUrl = 'https://abbabiyo-backend.abdulaki.com';
-
-  /// Port of the local backend (`PORT` in Backend/.env).
-  static const localApiPort = 6000;
-
-  static String _defaultApiBaseUrl() {
-    if (kReleaseMode) return productionApiBaseUrl;
-    final host = !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-        ? '10.0.2.2'
-        : 'localhost';
-    return 'http://$host:$localApiPort';
-  }
+  /// The hosted backend (Backend/ deployed on cPanel).
+  static const productionApiBaseUrl = 'https://abbabiyobackflut.abdulaki.com';
 
   static String _trimTrailingSlash(String value) =>
       value.endsWith('/') ? value.substring(0, value.length - 1) : value;

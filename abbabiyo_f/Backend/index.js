@@ -7,7 +7,6 @@ import app from "./src/app.js";
 import { connectDB, pool } from "./src/config/database.js";
 import { initializeSocket } from "./src/events/socket.js";
 import logger from "./src/utils/logger.js";
-import routes from "./src/routes/index.js";
 
 const server = http.createServer(app);
 
@@ -21,42 +20,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// Database health check
-app.get("/health/db", async (req, res) => {
-  try {
-    await pool.query("SELECT 1");
-    res.status(200).json({
-      status: "ok",
-      database: "connected",
-      timestamp: new Date().toISOString(),
-    });
-  } catch (error) {
-    res.status(503).json({
-      status: "error",
-      message: "Database health check failed",
-      error: error.message,
-    });
-  }
-});
-
-// AI service health check
-app.get("/health/ai", async (req, res) => {
-  try {
-    // Import here to avoid circular dependencies
-    const { checkAIHealth } =
-      await import("./src/controllers/health.controller.js");
-    await checkAIHealth(req, res);
-  } catch (error) {
-    res.status(503).json({
-      status: "error",
-      message: "AI service health check failed",
-      error: error.message,
-    });
-  }
-});
-
-// Mount API routes
-app.use("/api", routes);
+// Health checks (/health, /health/db, /health/ai) are defined in src/app.js.
 
 // Graceful shutdown
 process.on("SIGTERM", async () => {

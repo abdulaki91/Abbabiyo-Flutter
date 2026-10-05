@@ -1,4 +1,4 @@
-import 'package:abbabiyo_f/features/farms/models/farm_location.dart';
+import 'package:abbabiyo/features/farms/models/farm_location.dart';
 
 abstract final class FarmsTestData {
   static final farms = [

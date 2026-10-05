@@ -2,18 +2,18 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "AbbAbiyo (local backend)",
+      "name": "Abbabiyo (hosted backend)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart"
     },
     {
-      "name": "AbbAbiyo (production backend)",
+      "name": "Abbabiyo (local backend, Android emulator)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
       "args": [
-        "--dart-define=API_BASE_URL=https://abbabiyo-backend.abdulaki.com"
+        "--dart-define=API_BASE_URL=http://10.0.2.2:6000"
       ]
     }
   ]

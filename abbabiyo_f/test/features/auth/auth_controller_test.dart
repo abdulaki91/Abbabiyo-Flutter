@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-import 'package:abbabiyo_f/core/network/api_client.dart';
-import 'package:abbabiyo_f/core/network/api_exception.dart';
-import 'package:abbabiyo_f/core/storage/session_store.dart';
+import 'package:abbabiyo/core/network/api_client.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
+import 'package:abbabiyo/core/storage/session_store.dart';
 
 import '../../fakes/auth/auth_test_data.dart';
 
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

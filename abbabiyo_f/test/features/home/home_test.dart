@@ -1,9 +1,9 @@
 import '../../fakes/auth/auth_test_data.dart';
 
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
-import 'package:abbabiyo_f/features/home/models/farm_recommendations.dart';
-import 'package:abbabiyo_f/features/home/screens/home_screen.dart';
-import 'package:abbabiyo_f/core/utils/ethiopian_calendar.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/features/home/models/farm_recommendations.dart';
+import 'package:abbabiyo/features/home/screens/home_screen.dart';
+import 'package:abbabiyo/core/utils/ethiopian_calendar.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

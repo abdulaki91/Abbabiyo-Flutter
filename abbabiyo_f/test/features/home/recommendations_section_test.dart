@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
-import 'package:abbabiyo_f/features/farms/providers/farms_providers.dart';
-import 'package:abbabiyo_f/features/home/data/recommendations_repository.dart';
-import 'package:abbabiyo_f/features/home/models/farm_recommendations.dart';
-import 'package:abbabiyo_f/features/home/widgets/recommendations_section.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/features/farms/providers/farms_providers.dart';
+import 'package:abbabiyo/features/home/data/recommendations_repository.dart';
+import 'package:abbabiyo/features/home/models/farm_recommendations.dart';
+import 'package:abbabiyo/features/home/widgets/recommendations_section.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

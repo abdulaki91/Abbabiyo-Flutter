@@ -1,7 +1,7 @@
-import 'package:abbabiyo_f/app/router/app_router.dart';
-import 'package:abbabiyo_f/app/router/app_routes.dart';
-import 'package:abbabiyo_f/features/auth/models/user.dart';
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/app/router/app_router.dart';
+import 'package:abbabiyo/app/router/app_routes.dart';
+import 'package:abbabiyo/features/auth/models/user.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

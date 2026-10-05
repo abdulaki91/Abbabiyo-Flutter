@@ -1,4 +1,4 @@
-import 'package:abbabiyo_f/features/notifications/models/app_notification.dart';
+import 'package:abbabiyo/features/notifications/models/app_notification.dart';
 
 /// A sample inbox for tests.
 abstract final class NotificationsTestData {

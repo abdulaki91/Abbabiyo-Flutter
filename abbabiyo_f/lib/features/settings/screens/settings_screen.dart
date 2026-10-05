@@ -13,7 +13,7 @@ import '../../../core/widgets/layout.dart';
 import '../../auth/providers/auth_providers.dart';
 
 /// App version shown in About (keep in sync with pubspec.yaml).
-const appVersion = '1.0.0';
+const appVersion = '2.0.0';
 
 /// Language, appearance, calendar, alerts and about.
 class SettingsScreen extends ConsumerWidget {

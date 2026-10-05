@@ -1,7 +1,7 @@
-import 'package:abbabiyo_f/app/app.dart';
-import 'package:abbabiyo_f/core/l10n/l10n.dart';
-import 'package:abbabiyo_f/features/auth/screens/splash_screen.dart';
-import 'package:abbabiyo_f/features/auth/screens/welcome_screen.dart';
+import 'package:abbabiyo/app/app.dart';
+import 'package:abbabiyo/core/l10n/l10n.dart';
+import 'package:abbabiyo/features/auth/screens/splash_screen.dart';
+import 'package:abbabiyo/features/auth/screens/welcome_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

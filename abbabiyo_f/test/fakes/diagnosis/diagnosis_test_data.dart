@@ -1,4 +1,4 @@
-import 'package:abbabiyo_f/features/diagnosis/models/diagnosis.dart';
+import 'package:abbabiyo/features/diagnosis/models/diagnosis.dart';
 
 /// Realistic advice for tests, in the three app languages.
 abstract final class DiagnosisTestData {

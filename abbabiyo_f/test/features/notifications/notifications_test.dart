@@ -1,14 +1,14 @@
-import 'package:abbabiyo_f/core/l10n/l10n.dart';
-import 'package:abbabiyo_f/core/storage/key_value_store.dart';
-import 'package:abbabiyo_f/core/theme/app_colors.dart';
-import 'package:abbabiyo_f/core/theme/app_semantic_colors.dart';
-import 'package:abbabiyo_f/core/utils/formatters.dart';
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
-import 'package:abbabiyo_f/features/notifications/data/notifications_repository.dart';
-import 'package:abbabiyo_f/features/notifications/models/app_notification.dart';
-import 'package:abbabiyo_f/features/notifications/providers/notifications_providers.dart';
-import 'package:abbabiyo_f/features/notifications/screens/notifications_screen.dart';
-import 'package:abbabiyo_f/features/notifications/widgets/notification_content.dart';
+import 'package:abbabiyo/core/l10n/l10n.dart';
+import 'package:abbabiyo/core/storage/key_value_store.dart';
+import 'package:abbabiyo/core/theme/app_colors.dart';
+import 'package:abbabiyo/core/theme/app_semantic_colors.dart';
+import 'package:abbabiyo/core/utils/formatters.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/features/notifications/data/notifications_repository.dart';
+import 'package:abbabiyo/features/notifications/models/app_notification.dart';
+import 'package:abbabiyo/features/notifications/providers/notifications_providers.dart';
+import 'package:abbabiyo/features/notifications/screens/notifications_screen.dart';
+import 'package:abbabiyo/features/notifications/widgets/notification_content.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

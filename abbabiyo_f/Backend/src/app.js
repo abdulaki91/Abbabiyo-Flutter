@@ -7,6 +7,8 @@ import { fileURLToPath } from "url";
 import fs from "fs";
 import routes from "./routes/index.js";
 import { errorHandler, notFound } from "./middleware/error.middleware.js";
+import { pool } from "./config/database.js";
+import { checkAIHealth } from "./controllers/health.controller.js";
 import logger from "./utils/logger.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -87,7 +89,9 @@ app.get("/delete-account", (req, res) => {
   res.sendFile(path.join(__dirname, "../public/delete-account.html"));
 });
 
-// Health check
+// Health checks (registered before the 404 handler so they are reachable)
+
+// The Node.js server is up.
 app.get("/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -97,6 +101,31 @@ app.get("/health", (req, res) => {
     uptime: process.uptime(),
   });
 });
+
+// The database answers a query. On failure only the MySQL error code is
+// returned (e.g. ER_ACCESS_DENIED_ERROR); the full error goes to the log.
+app.get("/health/db", async (req, res) => {
+  try {
+    await pool.query("SELECT 1");
+    res.status(200).json({
+      success: true,
+      message: "Database connected",
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    logger.error(`Database health check failed: ${error.message}`);
+    res.status(503).json({
+      success: false,
+      error: {
+        message: "Database health check failed",
+        code: error.code || "UNKNOWN",
+      },
+    });
+  }
+});
+
+// Gemini answers a one-word prompt. Each call uses AI quota: don't poll it.
+app.get("/health/ai", checkAIHealth);
 
 // API routes
 app.use("/api", routes);

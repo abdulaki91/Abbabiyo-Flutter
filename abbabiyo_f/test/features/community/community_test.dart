@@ -1,15 +1,15 @@
-import 'package:abbabiyo_f/core/network/api_client.dart';
-import 'package:abbabiyo_f/core/network/api_exception.dart';
-import 'package:abbabiyo_f/core/storage/session_store.dart';
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
-import 'package:abbabiyo_f/features/community/data/community_api_repository.dart';
+import 'package:abbabiyo/core/network/api_client.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
+import 'package:abbabiyo/core/storage/session_store.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/features/community/data/community_api_repository.dart';
 
 import '../../fakes/community/fake_community_repository.dart';
 
-import 'package:abbabiyo_f/features/community/models/post.dart';
-import 'package:abbabiyo_f/features/community/providers/community_providers.dart';
-import 'package:abbabiyo_f/features/community/screens/community_screen.dart';
-import 'package:abbabiyo_f/features/community/screens/post_detail_screen.dart';
+import 'package:abbabiyo/features/community/models/post.dart';
+import 'package:abbabiyo/features/community/providers/community_providers.dart';
+import 'package:abbabiyo/features/community/screens/community_screen.dart';
+import 'package:abbabiyo/features/community/screens/post_detail_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

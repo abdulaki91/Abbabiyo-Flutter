@@ -1,4 +1,4 @@
-import 'package:abbabiyo_f/features/auth/models/user.dart';
+import 'package:abbabiyo/features/auth/models/user.dart';
 
 /// The account the fake auth repository accepts.
 abstract final class AuthTestData {

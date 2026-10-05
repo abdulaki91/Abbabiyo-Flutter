@@ -1,8 +1,8 @@
-import 'package:abbabiyo_f/core/network/api_exception.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
 
-import 'package:abbabiyo_f/features/farms/models/farm_location.dart';
-import 'package:abbabiyo_f/features/farms/data/farms_repository.dart';
-import 'package:abbabiyo_f/features/farms/data/location_service.dart';
+import 'package:abbabiyo/features/farms/models/farm_location.dart';
+import 'package:abbabiyo/features/farms/data/farms_repository.dart';
+import 'package:abbabiyo/features/farms/data/location_service.dart';
 
 import 'farms_test_data.dart';
 

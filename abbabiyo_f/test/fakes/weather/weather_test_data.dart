@@ -1,5 +1,5 @@
-import 'package:abbabiyo_f/features/weather/models/weather_condition.dart';
-import 'package:abbabiyo_f/features/weather/models/weather_forecast.dart';
+import 'package:abbabiyo/features/weather/models/weather_condition.dart';
+import 'package:abbabiyo/features/weather/models/weather_forecast.dart';
 
 /// Realistic Kiremt-season weather around Adama (1,600 m).
 abstract final class WeatherTestData {

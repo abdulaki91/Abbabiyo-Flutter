@@ -3,7 +3,7 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/response.js";
 
 /**
- * @route   GET /api/health/ai
+ * @route   GET /health/ai
  * @desc    Check AI service health
  * @access  Public
  */

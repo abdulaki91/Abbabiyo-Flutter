@@ -1,11 +1,11 @@
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
 
 import '../../fakes/weather/weather_test_data.dart';
 
-import 'package:abbabiyo_f/features/weather/models/weather_alert.dart';
-import 'package:abbabiyo_f/features/weather/models/weather_condition.dart';
-import 'package:abbabiyo_f/features/weather/models/weather_forecast.dart';
-import 'package:abbabiyo_f/features/weather/screens/weather_screen.dart';
+import 'package:abbabiyo/features/weather/models/weather_alert.dart';
+import 'package:abbabiyo/features/weather/models/weather_condition.dart';
+import 'package:abbabiyo/features/weather/models/weather_forecast.dart';
+import 'package:abbabiyo/features/weather/screens/weather_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';

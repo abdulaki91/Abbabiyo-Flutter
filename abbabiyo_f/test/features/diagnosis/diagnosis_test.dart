@@ -1,17 +1,17 @@
 import 'dart:io';
 
-import 'package:abbabiyo_f/core/network/api_client.dart';
-import 'package:abbabiyo_f/core/network/api_exception.dart';
-import 'package:abbabiyo_f/core/storage/key_value_store.dart';
-import 'package:abbabiyo_f/core/storage/session_store.dart';
-import 'package:abbabiyo_f/features/auth/providers/auth_providers.dart';
-import 'package:abbabiyo_f/features/diagnosis/data/diagnosis_history_repository.dart';
-import 'package:abbabiyo_f/features/diagnosis/data/disease_detection_api_repository.dart';
-import 'package:abbabiyo_f/features/diagnosis/data/disease_detection_repository.dart';
-import 'package:abbabiyo_f/features/diagnosis/models/diagnosis.dart';
-import 'package:abbabiyo_f/features/diagnosis/providers/diagnosis_providers.dart';
-import 'package:abbabiyo_f/features/diagnosis/screens/diagnosis_result_screen.dart';
-import 'package:abbabiyo_f/features/treatments/screens/treatment_detail_screen.dart';
+import 'package:abbabiyo/core/network/api_client.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
+import 'package:abbabiyo/core/storage/key_value_store.dart';
+import 'package:abbabiyo/core/storage/session_store.dart';
+import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
+import 'package:abbabiyo/features/diagnosis/data/diagnosis_history_repository.dart';
+import 'package:abbabiyo/features/diagnosis/data/disease_detection_api_repository.dart';
+import 'package:abbabiyo/features/diagnosis/data/disease_detection_repository.dart';
+import 'package:abbabiyo/features/diagnosis/models/diagnosis.dart';
+import 'package:abbabiyo/features/diagnosis/providers/diagnosis_providers.dart';
+import 'package:abbabiyo/features/diagnosis/screens/diagnosis_result_screen.dart';
+import 'package:abbabiyo/features/treatments/screens/treatment_detail_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -142,7 +142,8 @@ void main() {
       client: ApiClient(dio: fakeDio(backend), tokens: TokenHolder()),
       dio: fakeDio(classifier, baseUrl: ''),
       detectorUrl: 'https://detector.test/predict',
-      aiTimeout: const Duration(seconds: 5),
+      // Generous: a busy test machine must not trip the receive timeout.
+      aiTimeout: const Duration(seconds: 30),
     );
 
     final prediction = await repository.classify(photo.path);

@@ -1,7 +1,7 @@
-import 'package:abbabiyo_f/core/network/api_exception.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
 
-import 'package:abbabiyo_f/features/auth/models/user.dart';
-import 'package:abbabiyo_f/features/auth/data/auth_repository.dart';
+import 'package:abbabiyo/features/auth/models/user.dart';
+import 'package:abbabiyo/features/auth/data/auth_repository.dart';
 
 import 'auth_test_data.dart';
 

@@ -19,7 +19,7 @@ class AbbAbiyoApp extends ConsumerWidget {
 
     return MaterialApp.router(
       // Keep in sync with the launcher label (android:label / CFBundleName).
-      title: 'abbabiyo_f',
+      title: 'Abbabiyo',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,

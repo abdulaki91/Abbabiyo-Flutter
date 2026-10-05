@@ -1,9 +1,9 @@
-import 'package:abbabiyo_f/core/network/api_exception.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
 
 import '../auth/auth_test_data.dart';
 
-import 'package:abbabiyo_f/features/auth/models/user.dart';
-import 'package:abbabiyo_f/features/profile/data/profile_repository.dart';
+import 'package:abbabiyo/features/auth/models/user.dart';
+import 'package:abbabiyo/features/profile/data/profile_repository.dart';
 
 /// In-memory profile changes (the demo password is `abbabiyo`).
 final class FakeProfileRepository implements ProfileRepository {

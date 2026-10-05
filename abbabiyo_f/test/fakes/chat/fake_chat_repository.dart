@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 
-import 'package:abbabiyo_f/core/network/api_exception.dart';
+import 'package:abbabiyo/core/network/api_exception.dart';
 
-import 'package:abbabiyo_f/features/chat/data/chat_repository.dart';
+import 'package:abbabiyo/features/chat/data/chat_repository.dart';
 
 import 'chat_test_data.dart';
 
