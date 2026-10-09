@@ -26,9 +26,9 @@ android {
     }
 
     defaultConfig {
-        // Same ID as the earlier React Native release of Abbabiyo (versionCode 8),
-        // so this app updates it on the Play Store. It may differ from
-        // `namespace` (the Kotlin package), which follows the lowercase convention.
+        // The Play Store listing's package name: it can never change once the
+        // app is uploaded. It may differ from `namespace` (the Kotlin package),
+        // which follows the lowercase convention.
         applicationId = "com.abdulaki.Abbabiyo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.

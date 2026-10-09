@@ -46,27 +46,39 @@ On startup the server adds the new tables and columns by itself (`posts.hiddenAt
 
 App builds made before this backend version send no token to the AI endpoints, so their chat and disease detection answer "session expired". Rebuild any test installs.
 
-## 2. Signing key (once per machine)
+## 2. Signing key
 
-The Play Store listing `com.abdulaki.Abbabiyo` already exists (React Native app, versionCode 8). Updates must be signed with that listing's **upload key**:
+Abbabiyo is published as a new Play Store app, `com.abdulaki.Abbabiyo`, with **Play App Signing**: Google keeps the key that signs the APKs users install. You sign uploads with your own **upload key**.
 
-- **Built with Expo EAS:** run `eas credentials` in the old React Native project, choose Android → production → Keystore → *Download*. You get the `.jks` file, its alias and both passwords.
-- **Key lost:** Play Console → *Test and release* → *App integrity* → *App signing* → *Request upload key reset*. This only works when Play App Signing is on.
+The upload key was created on 2026-10-09:
 
-Keep the keystore **outside the repository** and back it up. Then create `android/key.properties` (git-ignored):
+| | |
+|---|---|
+| Keystore | `E:\keys\abbabiyo-upload.jks` (PKCS12, alias `upload`, valid until 2054) |
+| Passwords | in `android/key.properties` (git-ignored) |
+| SHA-1 | `C3:8C:50:05:4D:F5:35:3B:A1:C5:DF:DD:67:64:37:67:A3:FD:73:C9` |
+| SHA-256 | `97:C1:24:06:BE:C9:85:01:4B:AB:B6:90:B8:C0:4B:84:C2:0E:11:96:AE:50:E1:97:9C:8D:9C:ED:C2:6C:9E:A4` |
+
+**Back up the keystore and `key.properties` together**, outside this computer: a password manager, or an encrypted USB drive or cloud folder. Never commit them.
+
+If the upload key is lost or leaked, Play Console → *Test and release* → *App integrity* → *App signing* → *Request upload key reset* lets you register a new one.
+
+On another computer, copy the keystore and create `android/key.properties`:
 
 ```properties
 storeFile=E:/keys/abbabiyo-upload.jks
 storePassword=...
-keyAlias=...
+keyAlias=upload
 keyPassword=...
 ```
 
 `storeFile` is absolute, or relative to `android/app/`. Without this file, release builds are signed with the debug key, and Gradle prints a warning. That is fine for `flutter run --release`, but Play rejects the upload.
 
+APKs you build yourself are signed with the upload key, while the Play Store installs copies signed by Google's key. A phone with a self-built APK must uninstall it before installing from the Play Store, and the other way around.
+
 ## 3. Version
 
-In `pubspec.yaml`, set `version: <name>+<code>`. `<code>` (Android versionCode / iOS build number) must be higher than every build uploaded before; the React Native app reached 8. The app reads both values at runtime (Settings → About, error reports, update check).
+In `pubspec.yaml`, set `version: <name>+<code>`. `<code>` (Android versionCode / iOS build number) must be higher than every build uploaded before. The app reads both values at runtime (Settings → About, error reports, update check).
 
 After the release is live in the store, set `LATEST_APP_BUILD` / `LATEST_APP_VERSION` on the backend.
 
@@ -103,6 +115,24 @@ flutter build ipa --release --obfuscate --split-debug-info=build/symbols/ios-<na
 
 ## 5. Store listing and policy forms
 
+### First release: create the app
+
+1. **Create the app.** Play Console → *Create app*: name **Abbabiyo**, default language English, *App*, *Free*. The package name is taken from the first bundle you upload (`com.abdulaki.Abbabiyo`) and can never change.
+2. **App access.** Every feature needs a login, so reviewers need an account:
+   - Create a test account on the production backend (any 09… number and a password).
+   - Add it under *App content* → *App access* → *All or some functionality is restricted*, with a short note: register region, then use Community, Diagnose and AI Chat.
+   - Keep that account; don't delete it.
+3. **Testing before production.** Personal developer accounts created after November 2023 must run a **closed test with at least 12 testers for 14 days** before they can apply for production access. Organisation accounts and older personal accounts can upload to production directly. Either way, start with *Internal testing* to check the Play-installed build yourself.
+4. **Store listing.** You need:
+   - an app icon, 512 × 512 PNG;
+   - a feature graphic, 1024 × 500;
+   - at least 2 phone screenshots;
+   - a short description (80 characters) and a full description.
+
+   Material from the earlier React Native project may help (`Abbabiyo-Mobile-App/Frontend/store-listing-content.md`).
+
+### App content forms
+
 | Item | Value |
 |---|---|
 | Privacy policy URL | `https://abbabiyobackflut.abdulaki.com/privacy` (also linked in the app: Settings → About) |
@@ -124,6 +154,13 @@ Review `Backend/public/privacy-policy.html` and `terms.html` before publishing. 
 | App info and performance: crash logs, diagnostics (error reports) | yes | no | Analytics (fixing errors) |
 
 For every row: encrypted in transit, and users can request deletion. No data is used for ads.
+
+**Other forms:**
+- *Ads*: no.
+- *Content rating* (IARC questionnaire): users can interact and share content (the community); no violence, sexual content, gambling or purchases.
+- *Target audience*: 18 and over (farmers). This keeps the app out of the Families policy.
+- *News app*, *Government app*, *Financial features*: no.
+- *Health*: no. The app gives crop advice, not human health advice.
 
 ## 6. Moderating and monitoring (`/admin`)
 

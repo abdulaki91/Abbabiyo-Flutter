@@ -19,6 +19,8 @@ Future<void> reportContent(
 ) async {
   final choice = await showModalBottomSheet<(ReportReason, String)>(
     context: context,
+    // Above the tab bar when opened from the community tab.
+    useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (context) => _ReportSheet(target: target),
