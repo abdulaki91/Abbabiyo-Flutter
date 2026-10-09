@@ -48,27 +48,29 @@ App builds made before this backend version send no token to the AI endpoints, s
 
 ## 2. Signing key
 
-Abbabiyo is published as a new Play Store app, `com.abdulaki.Abbabiyo`, with **Play App Signing**: Google keeps the key that signs the APKs users install. You sign uploads with your own **upload key**.
+This app updates the existing Play Store listing `com.abdulaki.Abbabiyo` (the earlier React Native version, in closed testing). With **Play App Signing**, Google keeps the key that signs the APKs users install, and every bundle you upload must be signed with the listing's registered **upload key**.
 
-The upload key was created on 2026-10-09:
+The listing's upload key is the React Native app's key, which Expo EAS created and still stores (Expo account `abdulaki`, project Abbabiyo, build credentials `Hg2iqlN6_r (Default)`). It was downloaded on 2026-10-09:
 
 | | |
 |---|---|
-| Keystore | `E:\keys\abbabiyo-upload.jks` (PKCS12, alias `upload`, valid until 2054) |
+| Keystore | `E:\keys\abbabiyo-expo-upload.jks` (JKS, valid until 2052) |
+| Key alias | `c48357377ec2419855ec16a63de72adb` |
 | Passwords | in `android/key.properties` (git-ignored) |
-| SHA-1 | `C3:8C:50:05:4D:F5:35:3B:A1:C5:DF:DD:67:64:37:67:A3:FD:73:C9` |
-| SHA-256 | `97:C1:24:06:BE:C9:85:01:4B:AB:B6:90:B8:C0:4B:84:C2:0E:11:96:AE:50:E1:97:9C:8D:9C:ED:C2:6C:9E:A4` |
+| SHA-1 | `C7:53:A0:52:70:39:29:FF:A5:0B:C6:A7:34:C7:73:09:37:5E:13:21` |
+
+To download it again, run `npx eas-cli credentials -p android` in the React Native project, choose *production* → *Keystore* → *Download existing keystore* → the *(Default)* build credentials. The project's dependencies must be installed first (`npm ci`).
 
 **Back up the keystore and `key.properties` together**, outside this computer: a password manager, or an encrypted USB drive or cloud folder. Never commit them.
 
-If the upload key is lost or leaked, Play Console → *Test and release* → *App integrity* → *App signing* → *Request upload key reset* lets you register a new one.
+If the upload key is lost or leaked, create a new one (`keytool -genkeypair -keystore new-upload.jks -storetype PKCS12 -alias upload -keyalg RSA -keysize 4096 -validity 10000`) and export its certificate (`keytool -export -rfc -keystore new-upload.jks -alias upload -file upload_certificate.pem`). Then upload the certificate at Play Console → *Test and release* → *App integrity* → *App signing* → *Request upload key reset*.
 
 On another computer, copy the keystore and create `android/key.properties`:
 
 ```properties
-storeFile=E:/keys/abbabiyo-upload.jks
+storeFile=E:/keys/abbabiyo-expo-upload.jks
 storePassword=...
-keyAlias=upload
+keyAlias=c48357377ec2419855ec16a63de72adb
 keyPassword=...
 ```
 
@@ -78,7 +80,7 @@ APKs you build yourself are signed with the upload key, while the Play Store ins
 
 ## 3. Version
 
-In `pubspec.yaml`, set `version: <name>+<code>`. `<code>` (Android versionCode / iOS build number) must be higher than every build uploaded before. The app reads both values at runtime (Settings → About, error reports, update check).
+In `pubspec.yaml`, set `version: <name>+<code>`. `<code>` (Android versionCode / iOS build number) must be higher than every build uploaded before. The React Native app's EAS builds reached 17, so the first Flutter release is `2.0.0+18`. The app reads both values at runtime (Settings → About, error reports, update check).
 
 After the release is live in the store, set `LATEST_APP_BUILD` / `LATEST_APP_VERSION` on the backend.
 
