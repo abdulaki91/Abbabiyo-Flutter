@@ -12,6 +12,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/layout.dart';
+import '../../../core/widgets/links.dart';
 import '../../../core/widgets/location_fields.dart';
 import '../../../core/widgets/state_views.dart';
 import '../models/user.dart';
@@ -190,6 +191,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               color: context.colors.onSurfaceVariant,
             ),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          const LegalNotice(),
           const SizedBox(height: AppSpacing.lg),
           AppButton(
             label: l10n.authCreateAccount,

@@ -40,6 +40,32 @@ void main() {
       expect(adapter.requests.single.data, {'name': 'New Name'});
     });
 
+    test('returns the new session token after a password change', () async {
+      adapter.routes['PUT /users/change-password'] = FakeResponse.ok({
+        'user': {'id': 1, 'name': 'Abebe'},
+        'token': 'new-token',
+      });
+      expect(
+        await repository.changePassword(
+          currentPassword: 'a',
+          newPassword: 'bbbbbb',
+        ),
+        'new-token',
+      );
+
+      // Older backends sent no token (and kept old sessions valid).
+      adapter.routes['PUT /users/change-password'] = FakeResponse.ok({
+        'user': {'id': 1, 'name': 'Abebe'},
+      });
+      expect(
+        await repository.changePassword(
+          currentPassword: 'a',
+          newPassword: 'bbbbbb',
+        ),
+        isNull,
+      );
+    });
+
     test('maps the backend change-password bug to a friendly error', () {
       adapter.routes['PUT /users/change-password'] = FakeResponse.error(
         500,

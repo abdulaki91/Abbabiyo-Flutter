@@ -1203,6 +1203,14 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsDataSource => 'የመረጃ ምንጭ';
 
   @override
+  String get settingsPrivacyPolicy => 'የግላዊነት ፖሊሲ';
+
+  @override
+  String settingsLinkFailed(String url) {
+    return 'ገጹን መክፈት አልተቻለም። $url ን በአሳሽዎ ይክፈቱ።';
+  }
+
+  @override
   String get settingsLogout => 'ውጣ';
 
   @override
@@ -1434,4 +1442,145 @@ class AppLocalizationsAm extends AppLocalizations {
   String authResendCodeIn(int seconds) {
     return 'እንደገና ለመላክ $seconds ሰከንድ ይጠብቁ';
   }
+
+  @override
+  String get settingsTermsOfUse => 'የአጠቃቀም ደንቦች';
+
+  @override
+  String legalAgreement(String terms, String privacy) {
+    return 'መለያ በመፍጠር $termsን እና $privacyን ይቀበላሉ።';
+  }
+
+  @override
+  String get updateRequiredTitle => 'ማዘመን ያስፈልጋል';
+
+  @override
+  String get updateRequiredMessage =>
+      'ይህ የአባቢዮ ስሪት ከአሁን በኋላ አይደገፍም። መጠቀምዎን ለመቀጠል መተግበሪያውን ያዘምኑ።';
+
+  @override
+  String get updateAvailable => 'አዲስ የአባቢዮ ስሪት ወጥቷል።';
+
+  @override
+  String get updateNow => 'አዘምን';
+
+  @override
+  String get errorCommunityBanned =>
+      'ደንቦችን በመጣስዎ ምክንያት በማህበረሰቡ ውስጥ መለጠፍም ሆነ አስተያየት መስጠት አይችሉም። ስህተት ነው ብለው ካሰቡ ድጋፍ ሰጪውን ያነጋግሩ።';
+
+  @override
+  String get moderationReportPost => 'ልጥፉን ሪፖርት አድርግ';
+
+  @override
+  String get moderationReportComment => 'አስተያየቱን ሪፖርት አድርግ';
+
+  @override
+  String get moderationReportUser => 'ተጠቃሚውን ሪፖርት አድርግ';
+
+  @override
+  String get moderationReportQuestion => 'ይህን ለምን ሪፖርት ያደርጋሉ?';
+
+  @override
+  String get moderationReasonSpam => 'አይፈለጌ መልዕክት ወይም ማጭበርበር';
+
+  @override
+  String get moderationReasonAbuse => 'ትንኮሳ ወይም ጥላቻ';
+
+  @override
+  String get moderationReasonMisinformation => 'የተሳሳተ ወይም አደገኛ ምክር';
+
+  @override
+  String get moderationReasonInappropriate => 'ወሲባዊ ወይም ጥቃት የሚያሳይ ይዘት';
+
+  @override
+  String get moderationReasonOther => 'ሌላ';
+
+  @override
+  String get moderationReportDetailsHint => 'ዝርዝር ይጨምሩ (አማራጭ)';
+
+  @override
+  String get moderationReportSubmit => 'ሪፖርቱን ላክ';
+
+  @override
+  String get moderationReportSent => 'እናመሰግናለን። ሪፖርቱን እንገመግማለን።';
+
+  @override
+  String get moderationBlock => 'አግድ';
+
+  @override
+  String moderationBlockUser(String name) {
+    return '$nameን አግድ';
+  }
+
+  @override
+  String moderationBlockConfirmTitle(String name) {
+    return '$nameን ያግዱ?';
+  }
+
+  @override
+  String get moderationBlockConfirmMessage =>
+      'ልጥፎቻቸውንና አስተያየቶቻቸውን አያዩም። እነርሱ አይነገራቸውም።';
+
+  @override
+  String moderationBlocked(String name) {
+    return '$name ታግዷል።';
+  }
+
+  @override
+  String get moderationUnblock => 'እገዳ አንሳ';
+
+  @override
+  String moderationUnblocked(String name) {
+    return 'የ$name እገዳ ተነስቷል።';
+  }
+
+  @override
+  String get moderationBlockedUsersTitle => 'የታገዱ ተጠቃሚዎች';
+
+  @override
+  String get moderationBlockedUsersEmpty => 'ማንንም አላገዱም';
+
+  @override
+  String get moderationBlockedUsersHint =>
+      'ከልጥፋቸው ወይም ከአስተያየታቸው ምናሌ ማገድ ይችላሉ። የሚጽፉትን አያዩም።';
+
+  @override
+  String get moderationUnderReview => 'በግምገማ ላይ';
+
+  @override
+  String get moderationUnderReviewHint =>
+      'ሪፖርት ስለተደረገ አወያይ እስኪገመግመው ድረስ ከሌሎች ተደብቋል።';
+
+  @override
+  String get guidelinesTitle => 'የማህበረሰብ ደንቦች';
+
+  @override
+  String get guidelinesIntro =>
+      'ማህበረሰቡ ገበሬዎች እርስ በርስ የሚረዳዱበት ነው። ከመለጠፍዎ በፊት እነዚህን ደንቦች ይቀበሉ፦';
+
+  @override
+  String get guidelinesRuleRespect => 'አክብሮት ይኑርዎ፦ ስድብ፣ ዛቻ፣ ትንኮሳ ወይም ጥላቻ የለም።';
+
+  @override
+  String get guidelinesRuleSafe => 'ወሲባዊ፣ ጥቃት የሚያሳይ ወይም አስደንጋጭ ይዘት አይለጥፉ።';
+
+  @override
+  String get guidelinesRuleSpam => 'አይፈለጌ መልዕክት፣ ማጭበርበር ወይም ማስታወቂያ አይለጥፉ።';
+
+  @override
+  String get guidelinesRuleAdvice =>
+      'ታማኝ ምክር ያካፍሉ። አደገኛ የፀረ-ተባይ አጠቃቀምን በፍጹም አይምከሩ።';
+
+  @override
+  String get guidelinesRulePrivacy => 'የሌሎችን የግል መረጃ ወይም ፎቶ ያለፈቃዳቸው አያጋሩ።';
+
+  @override
+  String get guidelinesEnforcement =>
+      'ደንቦቹን የሚጥስ ነገር ሪፖርት ያድርጉ። የሚጥስ ይዘት ይወገዳል፤ የለጠፉትም ይታገዳሉ።';
+
+  @override
+  String get guidelinesReadTerms => 'ሙሉውን የአጠቃቀም ደንብ ያንብቡ';
+
+  @override
+  String get guidelinesAgree => 'እስማማለሁ';
 }

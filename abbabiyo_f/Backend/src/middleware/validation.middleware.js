@@ -1,14 +1,28 @@
+// Fields must be strings: mysql2 expands an object parameter into
+// `key = value` pairs, which would change the meaning of a query.
+const isText = (value) => typeof value === "string" && value.trim().length > 0;
+
 export const validateSignup = (req, res, next) => {
   const { name, phoneNumber, password, location } = req.body;
 
-  if (!name || !phoneNumber || !password || !location) {
+  if (
+    !isText(name) ||
+    !isText(phoneNumber) ||
+    !isText(password) ||
+    !location ||
+    typeof location !== "object"
+  ) {
     return res.status(400).json({
       success: false,
       error: { message: "All fields are required" },
     });
   }
 
-  if (!location.region || !location.zone || !location.woreda) {
+  if (
+    !isText(location.region) ||
+    !isText(location.zone) ||
+    !isText(location.woreda)
+  ) {
     return res.status(400).json({
       success: false,
       error: { message: "Complete location information is required" },
@@ -28,7 +42,7 @@ export const validateSignup = (req, res, next) => {
 export const validateLogin = (req, res, next) => {
   const { phoneNumber, password } = req.body;
 
-  if (!phoneNumber || !password) {
+  if (!isText(phoneNumber) || !isText(password)) {
     return res.status(400).json({
       success: false,
       error: { message: "Phone number and password are required" },
@@ -64,18 +78,30 @@ export const validateComment = (req, res, next) => {
   next();
 };
 
+/** Name and coordinates (a `userId` in the body is ignored). */
 export const validateFarmLocation = (req, res, next) => {
-  const { userId, name, lat, lon } = req.body;
+  const { name } = req.body;
+  const lat = Number(req.body.lat);
+  const lon = Number(req.body.lon);
 
-  if (!userId || !name || lat === undefined || lon === undefined) {
-    return res.status(400).json({
-      success: false,
-      error: {
-        message: "User ID, name, latitude, and longitude are required",
-      },
-    });
+  if (
+    !isText(name) ||
+    name.trim().length > 255 ||
+    req.body.lat == null ||
+    req.body.lon == null ||
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lon) ||
+    Math.abs(lat) > 90 ||
+    Math.abs(lon) > 180
+  ) {
+    return validationError(
+      res,
+      "A name and valid latitude and longitude are required",
+    );
   }
 
+  req.body.lat = lat;
+  req.body.lon = lon;
   next();
 };
 

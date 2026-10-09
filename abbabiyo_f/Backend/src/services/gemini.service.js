@@ -1,5 +1,11 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { GEMINI_API_KEY } from "../config/constants.js";
+import { AppError } from "../utils/appError.js";
+
+// The app sends at most a 2,000-character question plus a few earlier
+// exchanges as context.
+const MAX_PROMPT_LENGTH = 12000;
+const MAX_DISEASE_LABEL_LENGTH = 200;
 
 // Initialize with API version v1 (stable)
 const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
@@ -9,8 +15,13 @@ const GeminiService = {
    * Ask Gemini AI a question
    */
   async askGemini(prompt, language = "en") {
-    if (!prompt) {
-      throw new Error("Prompt is required");
+    if (typeof prompt !== "string" || !prompt.trim()) {
+      throw AppError.validation("Prompt is required");
+    }
+    if (prompt.length > MAX_PROMPT_LENGTH) {
+      throw AppError.validation(
+        `Prompt is too long (max ${MAX_PROMPT_LENGTH} characters)`,
+      );
     }
 
     let systemInstruction = `
@@ -114,8 +125,12 @@ Respond in the language used by the user. Do not switch languages unless specifi
    * Get disease prescription
    */
   async prescribeDisease(detectedDisease, language = "en") {
-    if (!detectedDisease) {
-      throw new Error("Detected disease is required");
+    if (
+      typeof detectedDisease !== "string" ||
+      !detectedDisease.trim() ||
+      detectedDisease.length > MAX_DISEASE_LABEL_LENGTH
+    ) {
+      throw AppError.validation("Detected disease is required");
     }
 
     let prompt = `

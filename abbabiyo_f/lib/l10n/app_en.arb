@@ -614,6 +614,15 @@
     }
   },
   "settingsDataSource": "Data source",
+  "settingsPrivacyPolicy": "Privacy policy",
+  "settingsLinkFailed": "Couldn't open the page. Visit {url} in your browser.",
+  "@settingsLinkFailed": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
   "settingsLogout": "Log out",
   "settingsLogoutConfirm": "Log out of AbbAbiyo?",
   "profileEdit": "Edit profile",
@@ -756,5 +765,84 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settingsTermsOfUse": "Terms of use",
+  "legalAgreement": "By creating an account, you agree to the {terms} and the {privacy}.",
+  "@legalAgreement": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "updateRequiredTitle": "Update required",
+  "updateRequiredMessage": "This version of Abbabiyo is no longer supported. Update the app to keep using it.",
+  "updateAvailable": "A new version of Abbabiyo is available.",
+  "updateNow": "Update",
+  "errorCommunityBanned": "You can no longer post or comment in the community because of rule violations. Contact support if you think this is a mistake.",
+  "moderationReportPost": "Report post",
+  "moderationReportComment": "Report comment",
+  "moderationReportUser": "Report user",
+  "moderationReportQuestion": "Why are you reporting this?",
+  "moderationReasonSpam": "Spam or scam",
+  "moderationReasonAbuse": "Harassment or hate",
+  "moderationReasonMisinformation": "False or dangerous advice",
+  "moderationReasonInappropriate": "Sexual or violent content",
+  "moderationReasonOther": "Something else",
+  "moderationReportDetailsHint": "Add details (optional)",
+  "moderationReportSubmit": "Send report",
+  "moderationReportSent": "Thank you. We will review this report.",
+  "moderationBlock": "Block",
+  "moderationBlockUser": "Block {name}",
+  "@moderationBlockUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationBlockConfirmTitle": "Block {name}?",
+  "@moderationBlockConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationBlockConfirmMessage": "You won't see their posts and comments. They won't be told.",
+  "moderationBlocked": "{name} is blocked.",
+  "@moderationBlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationUnblock": "Unblock",
+  "moderationUnblocked": "{name} is unblocked.",
+  "@moderationUnblocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationBlockedUsersTitle": "Blocked users",
+  "moderationBlockedUsersEmpty": "You haven't blocked anyone",
+  "moderationBlockedUsersHint": "Block someone from the menu on their post or comment. You won't see what they write.",
+  "moderationUnderReview": "Under review",
+  "moderationUnderReviewHint": "Hidden from others after reports, until a moderator reviews it.",
+  "guidelinesTitle": "Community rules",
+  "guidelinesIntro": "The community is for farmers to help each other. Please agree to these rules before you post:",
+  "guidelinesRuleRespect": "Be respectful: no insults, threats, harassment or hate.",
+  "guidelinesRuleSafe": "No sexual, violent or shocking content.",
+  "guidelinesRuleSpam": "No spam, scams or advertising.",
+  "guidelinesRuleAdvice": "Share honest advice. Never recommend unsafe pesticide use.",
+  "guidelinesRulePrivacy": "Don't share other people's personal information or photos without permission.",
+  "guidelinesEnforcement": "Report anything that breaks these rules. Content that breaks them is removed, and users who post it are banned.",
+  "guidelinesReadTerms": "Read the full terms of use",
+  "guidelinesAgree": "I agree"
 }

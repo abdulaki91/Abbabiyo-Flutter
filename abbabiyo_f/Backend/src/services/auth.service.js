@@ -1,6 +1,26 @@
+import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import { UserModel } from "../models/index.js";
 import { JWT_SECRET, JWT_EXPIRES_IN } from "../config/constants.js";
+import { AppError, ERROR_CODES } from "../utils/appError.js";
+
+/**
+ * Tokens carry a stamp derived from the user's password hash (`pv`). Changing
+ * or resetting the password changes the stamp, which signs out every session
+ * issued before (see auth.middleware.js). Keyed with JWT_SECRET, so the stamp
+ * reveals nothing about the hash.
+ */
+export const sessionStamp = (passwordHash) =>
+  crypto
+    .createHmac("sha256", JWT_SECRET)
+    .update(passwordHash)
+    .digest("hex")
+    .slice(0, 16);
+
+// Login answers with the same status for an unknown number and a wrong
+// password; the messages are kept for app builds that match on them.
+const invalidCredentials = (message) =>
+  new AppError(message, 400, ERROR_CODES.INVALID_CREDENTIALS);
 
 const AuthService = {
   /**
@@ -12,13 +32,17 @@ const AuthService = {
 
     // Validate location
     if (!region || !zone || !woreda) {
-      throw new Error("Please fill all location fields");
+      throw AppError.validation("Please fill all location fields");
     }
 
     // Check if user exists
     const existingUser = await UserModel.findByPhoneNumber(phoneNumber);
     if (existingUser) {
-      throw new Error("Phone number already exists");
+      throw new AppError(
+        "Phone number already exists",
+        409,
+        ERROR_CODES.PHONE_ALREADY_REGISTERED,
+      );
     }
 
     // Create user
@@ -31,8 +55,7 @@ const AuthService = {
       woreda,
     });
 
-    // Generate token
-    const token = this.generateToken(newUser.id);
+    const token = await this.issueToken(newUser.id);
 
     return { user: newUser, token };
   },
@@ -44,40 +67,39 @@ const AuthService = {
     // Find user with password
     const user = await UserModel.findByPhoneNumber(phoneNumber, true);
     if (!user) {
-      throw new Error("Invalid phone number");
+      throw invalidCredentials("Invalid phone number");
     }
 
     // Verify password
     const isMatch = await UserModel.comparePassword(password, user.password);
     if (!isMatch) {
-      throw new Error("Wrong password");
+      throw invalidCredentials("Wrong password");
     }
+
+    const token = this.generateToken(user.id, user.password);
 
     // Remove password from response
     delete user.password;
-
-    // Generate token
-    const token = this.generateToken(user.id);
 
     return { user, token };
   },
 
   /**
-   * Generate JWT token
+   * Generate a JWT for a user with the given password hash
    */
-  generateToken(userId) {
-    return jwt.sign({ userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+  generateToken(userId, passwordHash) {
+    return jwt.sign({ userId, pv: sessionStamp(passwordHash) }, JWT_SECRET, {
+      expiresIn: JWT_EXPIRES_IN,
+    });
   },
 
   /**
-   * Verify JWT token
+   * Generate a JWT for a user's current password
    */
-  verifyToken(token) {
-    try {
-      return jwt.verify(token, JWT_SECRET);
-    } catch (error) {
-      throw new Error("Invalid or expired token");
-    }
+  async issueToken(userId) {
+    const user = await UserModel.findById(userId, true);
+    if (!user) throw AppError.notFound("User not found");
+    return this.generateToken(user.id, user.password);
   },
 };
 

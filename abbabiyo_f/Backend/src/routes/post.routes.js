@@ -8,7 +8,11 @@ import {
   deletePost,
   likePost,
 } from "../controllers/post.controller.js";
-import { authenticateUser } from "../middleware/auth.middleware.js";
+import {
+  authenticateUser,
+  optionalAuth,
+} from "../middleware/auth.middleware.js";
+import { requireCommunityAccess } from "../middleware/community.middleware.js";
 import { upload } from "../middleware/upload.middleware.js";
 import { validatePost } from "../middleware/validation.middleware.js";
 
@@ -17,14 +21,22 @@ const router = express.Router();
 router.post(
   "/",
   authenticateUser,
+  requireCommunityAccess,
   upload.single("image"),
   validatePost,
   createPost,
 );
-router.get("/", getAllPosts);
+// Public; signed-in callers don't see hidden posts or users they blocked.
+router.get("/", optionalAuth, getAllPosts);
 router.get("/author/me", authenticateUser, getPostsByAuthor);
-router.get("/:postId", getPostById);
-router.put("/:postId", authenticateUser, upload.single("image"), updatePost);
+router.get("/:postId", optionalAuth, getPostById);
+router.put(
+  "/:postId",
+  authenticateUser,
+  requireCommunityAccess,
+  upload.single("image"),
+  updatePost,
+);
 router.delete("/:postId", authenticateUser, deletePost);
 router.post("/:postId/like", authenticateUser, likePost);
 

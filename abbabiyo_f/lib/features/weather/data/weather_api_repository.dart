@@ -31,18 +31,21 @@ final class OpenMeteoWeatherRepository implements WeatherRepository {
   }) async {
     final Response<Object?> response;
     try {
-      response = await _dio.get<Object?>(
-        '$baseUrl/forecast',
-        queryParameters: {
-          'latitude': lat,
-          'longitude': lon,
-          'current': _current,
-          'hourly': _hourly,
-          'daily': _daily,
-          'timezone': 'auto',
-          'forecast_days': 14,
-          'forecast_hours': 24,
-        },
+      // Open-Meteo occasionally answers 503 for a moment.
+      response = await withRetries(
+        () => _dio.get<Object?>(
+          '$baseUrl/forecast',
+          queryParameters: {
+            'latitude': lat,
+            'longitude': lon,
+            'current': _current,
+            'hourly': _hourly,
+            'daily': _daily,
+            'timezone': 'auto',
+            'forecast_days': 14,
+            'forecast_hours': 24,
+          },
+        ),
       );
     } on DioException catch (error) {
       throw mapDioException(error);

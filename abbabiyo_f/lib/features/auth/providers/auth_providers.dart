@@ -130,6 +130,14 @@ final class AuthController extends Notifier<AuthState> {
     if (ref.mounted) state = Authenticated(user);
   }
 
+  /// Keeps this device signed in after a password change, which invalidates
+  /// the previous token.
+  Future<void> replaceToken(String token) async {
+    if (state is! Authenticated) return;
+    _tokens.token = token;
+    await _store.writeToken(token);
+  }
+
   Future<void> logout() => _endSession(AuthExitReason.loggedOut);
 
   /// Called after `DELETE /api/users/account` succeeded.

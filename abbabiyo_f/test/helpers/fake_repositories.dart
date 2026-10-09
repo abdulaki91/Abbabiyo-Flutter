@@ -1,3 +1,4 @@
+import 'package:abbabiyo/core/update/app_update.dart';
 import 'package:abbabiyo/features/auth/data/auth_repository.dart';
 import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
 import 'package:abbabiyo/features/chat/data/chat_repository.dart';
@@ -12,6 +13,8 @@ import 'package:abbabiyo/features/farms/data/location_service.dart';
 import 'package:abbabiyo/features/farms/providers/farms_providers.dart';
 import 'package:abbabiyo/features/home/data/recommendations_repository.dart';
 import 'package:abbabiyo/features/home/providers/home_providers.dart';
+import 'package:abbabiyo/features/moderation/data/moderation_repository.dart';
+import 'package:abbabiyo/features/moderation/providers/moderation_providers.dart';
 import 'package:abbabiyo/features/profile/data/profile_repository.dart';
 import 'package:abbabiyo/features/profile/providers/profile_providers.dart';
 import 'package:abbabiyo/features/weather/data/weather_repository.dart';
@@ -23,8 +26,10 @@ import '../fakes/auth/fake_auth_repository.dart';
 import '../fakes/chat/fake_chat_repository.dart';
 import '../fakes/community/fake_community_repository.dart';
 import '../fakes/diagnosis/fake_disease_detection_repository.dart';
+import '../fakes/fake_app_update_repository.dart';
 import '../fakes/farms/fake_farms_repository.dart';
 import '../fakes/home/fake_recommendations_repository.dart';
+import '../fakes/moderation/fake_moderation_repository.dart';
 import '../fakes/profile/fake_profile_repository.dart';
 import '../fakes/weather/fake_weather_repository.dart';
 
@@ -42,6 +47,8 @@ List<Override> fakeRepositoryOverrides({
   RecommendationsRepository? recommendations,
   ProfileRepository? profile,
   WeatherRepository? weather,
+  ModerationRepository? moderation,
+  AppUpdateRepository? appUpdate,
 }) {
   return [
     authRepositoryProvider.overrideWith((ref) => auth ?? FakeAuthRepository()),
@@ -84,6 +91,12 @@ List<Override> fakeRepositoryOverrides({
     ),
     weatherRepositoryProvider.overrideWith(
       (ref) => weather ?? const FakeWeatherRepository(),
+    ),
+    moderationRepositoryProvider.overrideWith(
+      (ref) => moderation ?? FakeModerationRepository(),
+    ),
+    appUpdateRepositoryProvider.overrideWith(
+      (ref) => appUpdate ?? const FakeAppUpdateRepository(),
     ),
   ];
 }

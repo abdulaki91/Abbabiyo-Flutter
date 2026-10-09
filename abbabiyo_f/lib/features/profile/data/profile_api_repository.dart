@@ -38,17 +38,19 @@ final class ApiProfileRepository implements ProfileRepository {
     return User.fromJson(asJsonMap(data).readMapOrNull('user') ?? const {});
   }
 
-  /// Note: the backend currently fails after validating the current
-  /// password ("UserModel.hashPassword is not a function"); the error maps
-  /// to `passwordChangeUnavailable` (see docs/BACKEND_INTEGRATION.md).
+  /// `PUT /users/change-password` answers `{user, token}`.
   @override
-  Future<void> changePassword({
+  Future<String?> changePassword({
     required String currentPassword,
     required String newPassword,
-  }) => _client.put(
-    '/users/change-password',
-    body: {'currentPassword': currentPassword, 'newPassword': newPassword},
-  );
+  }) async {
+    final data = await _client.put(
+      '/users/change-password',
+      body: {'currentPassword': currentPassword, 'newPassword': newPassword},
+    );
+    final token = asJsonMap(data).readStringOrNull('token');
+    return token == null || token.isEmpty ? null : token;
+  }
 
   @override
   Future<void> deleteAccount() => _client.delete('/users/account');

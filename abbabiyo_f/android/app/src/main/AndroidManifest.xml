@@ -4,10 +4,15 @@
     <!-- Used to capture farm coordinates (farm locations drive weather and recommendations). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- Backups are off: restored flutter_secure_storage data cannot be
+         decrypted on another device (see res/xml/data_extraction_rules.xml). -->
     <application
         android:label="Abbabiyo"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules">
         <activity
             android:name=".MainActivity"
             android:exported="true"

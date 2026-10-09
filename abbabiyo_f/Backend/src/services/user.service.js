@@ -1,5 +1,7 @@
 import { AppError, ERROR_CODES } from "../utils/appError.js";
-import { UserModel } from "../models/index.js";
+import { UserModel, PostModel } from "../models/index.js";
+import { removeUpload } from "../middleware/upload.middleware.js";
+import AuthService from "./auth.service.js";
 
 const UserService = {
   /**
@@ -8,62 +10,68 @@ const UserService = {
   async getUserProfile(userId) {
     const user = await UserModel.findByIdWithFarmLocations(userId);
     if (!user) {
-      throw new Error("User not found");
+      throw AppError.notFound("User not found");
     }
     return user;
   },
 
   /**
-   * Update user profile
+   * Update user profile. A replaced profile picture is deleted.
    */
   async updateProfile(userId, updates) {
     // Get user
     const user = await UserModel.findById(userId);
     if (!user) {
-      throw new Error("User not found");
+      throw AppError.notFound("User not found");
     }
 
     // Update user
     const updatedUser = await UserModel.update(userId, updates);
+
+    if (
+      updates.profilePicture &&
+      user.profilePicture &&
+      updates.profilePicture !== user.profilePicture
+    ) {
+      await removeUpload(user.profilePicture);
+    }
     return updatedUser;
   },
 
   /**
-   * Change user password
+   * Change user password. Other sessions are signed out; the returned token
+   * replaces the caller's.
    */
   async changePassword(userId, currentPassword, newPassword) {
     // Get user with password
-    const user = await UserModel.findById(userId);
+    const user = await UserModel.findById(userId, true);
     if (!user) {
-      throw new Error("User not found");
+      throw AppError.notFound("User not found");
     }
 
     // Verify current password
-    const userWithPassword = await UserModel.findByPhoneNumber(
-      user.phoneNumber,
-      true,
-    );
     const isMatch = await UserModel.comparePassword(
       currentPassword,
-      userWithPassword.password,
+      user.password,
     );
     if (!isMatch) {
-      throw new Error("Current password is incorrect");
+      throw new AppError(
+        "Current password is incorrect",
+        400,
+        ERROR_CODES.CURRENT_PASSWORD_INCORRECT,
+      );
     }
 
     if (newPassword.length < 6) {
-      throw new AppError(
-        "Password must be at least 6 characters",
-        400,
-        ERROR_CODES.VALIDATION_ERROR,
-      );
+      throw AppError.validation("Password must be at least 6 characters");
     }
 
     // UserModel.update hashes the password
     const updatedUser = await UserModel.update(userId, {
       password: newPassword,
     });
-    return updatedUser;
+    const token = await AuthService.issueToken(userId);
+    return { user: updatedUser, token };
   },
 
   /**
@@ -71,7 +79,7 @@ const UserService = {
    */
   async updatePushToken(userId, expoPushToken) {
     if (!expoPushToken) {
-      throw new Error("Token is required");
+      throw AppError.validation("Token is required");
     }
 
     await UserModel.update(userId, { expoPushToken });
@@ -79,34 +87,26 @@ const UserService = {
   },
 
   /**
-   * Delete user account and all associated data
+   * Delete user account and all associated data. Posts, comments, likes,
+   * farm locations and reset codes are removed by the database (ON DELETE
+   * CASCADE); uploaded files are deleted here.
    */
   async deleteAccount(userId) {
     // Get user to verify existence
     const user = await UserModel.findById(userId);
     if (!user) {
-      throw new Error("User not found");
+      throw AppError.notFound("User not found");
     }
 
-    // Delete all associated data
-    // Note: You'll need to implement these delete methods in your models
-    try {
-      // Delete user's posts
-      // await PostModel.deleteByUserId(userId);
+    const files = [
+      user.profilePicture,
+      ...(await PostModel.findImagesByAuthor(userId)),
+    ];
 
-      // Delete user's comments
-      // await CommentModel.deleteByUserId(userId);
+    await UserModel.delete(userId);
+    await Promise.all(files.map(removeUpload));
 
-      // Delete user's farm locations
-      // await FarmLocationModel.deleteByUserId(userId);
-
-      // Finally delete the user
-      await UserModel.delete(userId);
-
-      return { success: true, message: "Account deleted successfully" };
-    } catch (error) {
-      throw new Error(`Failed to delete account: ${error.message}`);
-    }
+    return { success: true, message: "Account deleted successfully" };
   },
 };
 

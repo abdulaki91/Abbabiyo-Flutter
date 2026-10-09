@@ -11,6 +11,7 @@ import '../../../core/widgets/images.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../../moderation/widgets/moderation_actions.dart';
 import '../models/post.dart';
 import '../providers/community_providers.dart';
 
@@ -86,6 +87,7 @@ class _EditorState extends ConsumerState<_Editor> {
   Future<void> _submit() async {
     if (!_canSubmit) return;
     final l10n = context.l10n;
+    if (!await ensureGuidelinesAccepted(context, ref) || !mounted) return;
     try {
       await ref
           .read(postEditorProvider.notifier)

@@ -12,7 +12,10 @@ abstract interface class ProfileRepository {
     String? imagePath,
   });
 
-  Future<void> changePassword({
+  /// Returns the new session token: changing the password signs out every
+  /// earlier session, this one included. Null if the backend sent none
+  /// (older versions keep old sessions valid).
+  Future<String?> changePassword({
     required String currentPassword,
     required String newPassword,
   });

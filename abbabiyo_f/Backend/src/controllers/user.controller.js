@@ -2,6 +2,7 @@ import UserService from "../services/user.service.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/response.js";
 import { emitUserUpdate } from "../events/socket.js";
+import { AppError } from "../utils/appError.js";
 
 /**
  * @route   GET /api/users/profile
@@ -23,13 +24,8 @@ export const getUser = asyncHandler(async (req, res) => {
  * @access  Private
  */
 export const updateUser = asyncHandler(async (req, res) => {
-  const { name, phoneNumber, region, zone, woreda } = req.body;
+  const { name, region, zone, woreda } = req.body;
   let profilePicture = req.user.profilePicture;
-
-  console.log("Update user request body:", req.body);
-  console.log("Uploaded file:", req.file);
-  console.log("Request host:", req.get("host"));
-  console.log("Request protocol:", req.protocol);
 
   // Handle file upload
   if (req.file) {
@@ -37,23 +33,19 @@ export const updateUser = asyncHandler(async (req, res) => {
     const host = req.get("host");
     const protocol = req.protocol;
     profilePicture = `${protocol}://${host}/uploads/${req.file.filename}`;
-
-    console.log("New profile picture URL:", profilePicture);
   }
 
+  // Only non-empty strings are applied (the phone number cannot be changed).
+  const text = (value) =>
+    typeof value === "string" && value.trim() ? value.trim() : undefined;
   const updates = {};
-  if (name) updates.name = name;
-  if (phoneNumber) updates.phoneNumber = phoneNumber;
+  if (text(name)) updates.name = text(name);
   if (profilePicture) updates.profilePicture = profilePicture;
-  if (region) updates.region = region;
-  if (zone) updates.zone = zone;
-  if (woreda) updates.woreda = woreda;
-
-  console.log("Updates to apply:", updates);
+  if (text(region)) updates.region = text(region);
+  if (text(zone)) updates.zone = text(zone);
+  if (text(woreda)) updates.woreda = text(woreda);
 
   const updatedUser = await UserService.updateProfile(req.user.id, updates);
-
-  console.log("Updated user profilePicture:", updatedUser.profilePicture);
 
   // Emit WebSocket event
   emitUserUpdate(req.io, updatedUser);
@@ -74,17 +66,21 @@ export const changePassword = asyncHandler(async (req, res) => {
   const { currentPassword, newPassword } = req.body;
 
   if (!currentPassword || !newPassword) {
-    throw new Error("Current password and new password are required");
+    throw AppError.validation(
+      "Current password and new password are required",
+    );
   }
 
-  const updatedUser = await UserService.changePassword(
+  // { user, token }: the new token replaces the caller's, because changing
+  // the password signs out every earlier session.
+  const result = await UserService.changePassword(
     req.user.id,
     currentPassword,
     newPassword,
   );
 
   const { response, statusCode } = ApiResponse.success(
-    { user: updatedUser },
+    result,
     "Password changed successfully",
   );
   res.status(statusCode).json(response);

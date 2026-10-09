@@ -23,6 +23,7 @@ import '../../features/diagnosis/screens/diagnosis_result_screen.dart';
 import '../../features/farms/screens/farm_form_screen.dart';
 import '../../features/farms/screens/farms_screen.dart';
 import '../../features/home/screens/home_screen.dart';
+import '../../features/moderation/screens/blocked_users_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/profile/screens/change_password_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
@@ -227,6 +228,10 @@ final _routes = <RouteBase>[
   GoRoute(
     path: AppRoutes.changePassword,
     builder: (_, _) => const ChangePasswordScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.blockedUsers,
+    builder: (_, _) => const BlockedUsersScreen(),
   ),
   GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()),
 ];

@@ -11,6 +11,8 @@ import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../../moderation/models/moderation.dart';
+import '../../moderation/widgets/moderation_actions.dart';
 import '../models/post.dart';
 import '../providers/community_providers.dart';
 import '../widgets/comment_widgets.dart';
@@ -85,6 +87,19 @@ class PostDetailScreen extends ConsumerWidget {
                           );
                           if (deleted && context.mounted) context.pop();
                         },
+                        onReport: () => reportContent(
+                          context,
+                          ref,
+                          ReportTarget.post(value.id),
+                        ),
+                        onBlock: () async {
+                          final blocked = await confirmAndBlockUser(
+                            context,
+                            ref,
+                            value.author,
+                          );
+                          if (blocked && context.mounted) context.pop();
+                        },
                       ),
                     ),
                     PageBody(
@@ -95,7 +110,10 @@ class PostDetailScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            CommentComposer(onSubmit: addComment),
+            CommentComposer(
+              onSubmit: addComment,
+              canSubmit: () => ensureGuidelinesAccepted(context, ref),
+            ),
           ],
         ),
         AsyncValue(:final error?) =>
@@ -178,6 +196,13 @@ class _Comments extends ConsumerWidget {
                 isOwner: comment.isOwnedBy(userId),
                 onEdit: () => _edit(context, ref, comment),
                 onDelete: () => _delete(context, ref, comment),
+                onReport: () => reportContent(
+                  context,
+                  ref,
+                  ReportTarget.comment(comment.id),
+                ),
+                onBlock: () =>
+                    confirmAndBlockUser(context, ref, comment.author),
               ),
           ],
         ),

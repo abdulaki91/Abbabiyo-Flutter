@@ -26,6 +26,7 @@ enum ApiErrorCode {
   invalidImage,
   imageTooLarge,
   farmCoordinatesMissing,
+  communityBanned,
   locationPermissionDenied,
   locationServiceDisabled,
   server,
@@ -59,9 +60,9 @@ final class ApiException implements Exception {
       'ApiException($code, status: $statusCode, message: $message)';
 }
 
-/// Maps backend errors to [ApiErrorCode]s: by `error.code` when the endpoint
-/// sends one (newer endpoints such as password reset), otherwise by the
-/// status + message pair. See docs/BACKEND_INTEGRATION.md.
+/// Maps backend errors to [ApiErrorCode]s: by `error.code` when the backend
+/// sends one, otherwise by the status + message pair (older backend
+/// versions). See docs/BACKEND_INTEGRATION.md.
 abstract final class ApiErrorMapper {
   static ApiErrorCode fromResponse(
     int? status,
@@ -77,6 +78,24 @@ abstract final class ApiErrorMapper {
         return ApiErrorCode.smsFailed;
       case 'VALIDATION_ERROR':
         return ApiErrorCode.validation;
+      case 'INVALID_CREDENTIALS':
+        return ApiErrorCode.invalidCredentials;
+      case 'PHONE_ALREADY_REGISTERED':
+        return ApiErrorCode.phoneAlreadyRegistered;
+      case 'CURRENT_PASSWORD_INCORRECT':
+        return ApiErrorCode.currentPasswordIncorrect;
+      case 'SESSION_EXPIRED':
+        return ApiErrorCode.unauthorized;
+      case 'NOT_FOUND':
+        return ApiErrorCode.notFound;
+      case 'FORBIDDEN':
+        return ApiErrorCode.forbidden;
+      case 'FARM_COORDINATES_MISSING':
+        return ApiErrorCode.farmCoordinatesMissing;
+      case 'AI_RATE_LIMITED':
+        return ApiErrorCode.aiRateLimited;
+      case 'COMMUNITY_BANNED':
+        return ApiErrorCode.communityBanned;
     }
 
     final text = (message ?? '').toLowerCase();

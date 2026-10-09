@@ -12,6 +12,8 @@ import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../../moderation/models/moderation.dart';
+import '../../moderation/widgets/moderation_actions.dart';
 import '../providers/community_providers.dart';
 import '../widgets/post_actions.dart';
 import '../widgets/post_card.dart';
@@ -83,6 +85,10 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                     onOpen: () => context.pushPostDetail(post.id),
                     onEdit: () => context.pushEditPost(post.id),
                     onDelete: () => confirmAndDeletePost(context, ref, post),
+                    onReport: () =>
+                        reportContent(context, ref, ReportTarget.post(post.id)),
+                    onBlock: () =>
+                        confirmAndBlockUser(context, ref, post.author),
                   ),
                 ),
               );

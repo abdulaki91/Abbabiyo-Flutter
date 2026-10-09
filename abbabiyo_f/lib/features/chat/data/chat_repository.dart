@@ -33,7 +33,6 @@ final class ApiChatRepository implements ChatRepository {
     final data = await _client.post(
       '/gemini/ask',
       body: {'prompt': prompt, 'language': languageCode},
-      authenticated: false,
       receiveTimeout: timeout,
       cancelToken: cancelToken,
     );

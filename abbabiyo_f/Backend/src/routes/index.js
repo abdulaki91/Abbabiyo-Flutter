@@ -7,6 +7,9 @@ import farmLocationRoutes from "./farmLocation.routes.js";
 import geminiRoutes from "./gemini.routes.js";
 import recommendationRoutes from "./recommendation.routes.js";
 import deletionRoutes from "./deletion.routes.js";
+import reportRoutes from "./report.routes.js";
+import appRoutes from "./app.routes.js";
+import adminRoutes from "./admin.routes.js";
 
 const router = express.Router();
 
@@ -18,6 +21,9 @@ router.use("/comments", commentRoutes);
 router.use("/farm-locations", farmLocationRoutes);
 router.use("/gemini", geminiRoutes);
 router.use("/recommendations", recommendationRoutes);
+router.use("/reports", reportRoutes);
+router.use("/app", appRoutes);
+router.use("/admin", adminRoutes);
 router.use("/", deletionRoutes);
 
 export default router;

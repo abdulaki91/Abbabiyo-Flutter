@@ -34,6 +34,9 @@ final class FakeHttpAdapter implements HttpClientAdapter {
   /// Thrown instead of responding (e.g. a connection error).
   DioExceptionType? failWith;
 
+  /// With [failWith]: only this many requests fail, later ones are answered.
+  int? failTimes;
+
   @override
   Future<ResponseBody> fetch(
     RequestOptions options,
@@ -42,7 +45,9 @@ final class FakeHttpAdapter implements HttpClientAdapter {
   ) async {
     requests.add(options);
     final failure = failWith;
-    if (failure != null) {
+    final remaining = failTimes;
+    if (failure != null && (remaining == null || remaining > 0)) {
+      if (remaining != null) failTimes = remaining - 1;
       throw DioException(requestOptions: options, type: failure);
     }
     final path = options.uri.path.replaceFirst(

@@ -20,8 +20,8 @@ const CommentModel = {
    */
   async findById(id) {
     const [rows] = await pool.query(
-      `SELECT 
-        c.id, c.text, c.postId, c.createdAt, c.updatedAt,
+      `SELECT
+        c.id, c.text, c.postId, c.hiddenAt, c.createdAt, c.updatedAt,
         u.id as authorId, u.name as authorName, u.profilePicture as authorProfilePicture
        FROM comments c
        LEFT JOIN users u ON c.authorId = u.id
@@ -42,25 +42,42 @@ const CommentModel = {
         name: comment.authorName,
         profilePicture: comment.authorProfilePicture,
       },
+      hidden: comment.hiddenAt != null,
       createdAt: comment.createdAt,
       updatedAt: comment.updatedAt,
     };
   },
 
   /**
-   * Find all comments for a post
+   * Hide a comment (reported or moderated) or show it again
    */
-  async findByPostId(postId, limit = 100, offset = 0) {
+  async setHidden(id, hidden) {
+    await pool.query(
+      `UPDATE comments SET hiddenAt = ${hidden ? "COALESCE(hiddenAt, NOW())" : "NULL"} WHERE id = ?`,
+      [id],
+    );
+  },
+
+  /**
+   * Visible comments of a post, without those by users [viewerId] has
+   * blocked (no filtering when null)
+   */
+  async findByPostId(postId, limit = 100, offset = 0, viewerId = null) {
     const [rows] = await pool.query(
-      `SELECT 
+      `SELECT
         c.id, c.text, c.postId, c.createdAt, c.updatedAt,
         u.id as authorId, u.name as authorName, u.profilePicture as authorProfilePicture
        FROM comments c
        LEFT JOIN users u ON c.authorId = u.id
        WHERE c.postId = ?
+         AND c.hiddenAt IS NULL
+         AND NOT EXISTS (
+           SELECT 1 FROM user_blocks b
+           WHERE b.blockerId = ? AND b.blockedId = c.authorId
+         )
        ORDER BY c.createdAt ASC
        LIMIT ? OFFSET ?`,
-      [postId, limit, offset],
+      [postId, viewerId, limit, offset],
     );
 
     return rows.map((comment) => ({

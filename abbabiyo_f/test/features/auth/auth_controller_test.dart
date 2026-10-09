@@ -49,6 +49,30 @@ void main() {
     expect(container.read(tokenHolderProvider).token, AuthTestData.token);
   });
 
+  test('a password change keeps the session with the new token', () async {
+    final store = InMemorySessionStore();
+    final container = ProviderContainer(
+      overrides: baseOverrides(sessionStore: store),
+    );
+    addTearDown(container.dispose);
+    await settle(container);
+    final controller = container.read(authControllerProvider.notifier);
+
+    // Signed out: nothing to replace.
+    await controller.replaceToken('ignored');
+    expect(await store.readToken(), isNull);
+
+    await controller.login(
+      phoneNumber: AuthTestData.demoPhone,
+      password: AuthTestData.demoPassword,
+    );
+    await controller.replaceToken('after-password-change');
+
+    expect(container.read(authControllerProvider), isA<Authenticated>());
+    expect(await store.readToken(), 'after-password-change');
+    expect(container.read(tokenHolderProvider).token, 'after-password-change');
+  });
+
   test('wrong credentials surface as invalidCredentials', () async {
     final container = ProviderContainer(overrides: baseOverrides());
     addTearDown(container.dispose);

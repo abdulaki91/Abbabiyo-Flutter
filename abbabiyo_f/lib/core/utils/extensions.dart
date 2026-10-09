@@ -50,6 +50,7 @@ extension ErrorMessageContext on BuildContext {
       ApiErrorCode.invalidImage => l10n.errorInvalidImage,
       ApiErrorCode.imageTooLarge => l10n.errorImageTooLarge,
       ApiErrorCode.farmCoordinatesMissing => l10n.errorFarmCoordinatesMissing,
+      ApiErrorCode.communityBanned => l10n.errorCommunityBanned,
       ApiErrorCode.locationPermissionDenied =>
         l10n.errorLocationPermissionDenied,
       ApiErrorCode.locationServiceDisabled => l10n.errorLocationServiceDisabled,

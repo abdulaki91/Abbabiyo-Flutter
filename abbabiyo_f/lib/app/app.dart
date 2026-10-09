@@ -6,6 +6,7 @@ import '../core/l10n/fallback_localizations.dart';
 import '../core/l10n/l10n.dart';
 import '../core/settings/app_settings.dart';
 import '../core/theme/app_theme.dart';
+import '../core/update/update_widgets.dart';
 import 'router/app_router.dart';
 
 /// Root widget: theme, localization and routing.
@@ -30,7 +31,8 @@ class AbbAbiyoApp extends ConsumerWidget {
       routerConfig: router,
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: _systemBarsStyle(Theme.of(context).brightness),
-        child: child!,
+        // Blocks the app when this build is below the backend's minimum.
+        child: UpdateGate(child: child!),
       ),
     );
   }

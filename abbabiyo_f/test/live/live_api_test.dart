@@ -12,6 +12,7 @@
 import 'dart:io';
 
 import 'package:abbabiyo/core/config/app_config.dart';
+import 'package:abbabiyo/core/network/api_client.dart';
 import 'package:abbabiyo/core/network/api_exception.dart';
 import 'package:abbabiyo/core/storage/session_store.dart';
 import 'package:abbabiyo/features/auth/models/user.dart';
@@ -156,6 +157,18 @@ void main() {
           (await farms.fetchFarms(user.id)).map((f) => f.id),
           contains(farm.id),
         );
+
+        // Farm coordinates are private to their owner.
+        await expectLater(
+          farms.fetchFarms(user.id + 1),
+          throwsA(
+            isA<ApiException>().having(
+              (e) => e.code,
+              'code',
+              ApiErrorCode.forbidden,
+            ),
+          ),
+        );
       });
 
       test('updates the profile and uploads a photo', () async {
@@ -291,12 +304,38 @@ void main() {
       );
 
       test('changes the password', () async {
-        await container
+        final oldToken = container.read(tokenHolderProvider).token;
+        final newToken = await container
             .read(profileRepositoryProvider)
             .changePassword(
               currentPassword: password,
               newPassword: 'live-pass-2',
             );
+        expect(newToken, isNotNull);
+        await container
+            .read(authControllerProvider.notifier)
+            .replaceToken(newToken!);
+
+        // Other sessions are signed out. A separate client, so the 401 does
+        // not end this test's session.
+        await expectLater(
+          ApiClient(
+            dio: Dio(BaseOptions(baseUrl: '$_liveUrl/api')),
+            tokens: TokenHolder()..token = oldToken,
+          ).get('/users/profile'),
+          throwsA(
+            isA<ApiException>().having(
+              (e) => e.code,
+              'code',
+              ApiErrorCode.unauthorized,
+            ),
+          ),
+        );
+        expect(
+          await container.read(authRepositoryProvider).fetchCurrentUser(),
+          isA<User>(),
+        );
+
         expect(await loginError(password), ApiErrorCode.invalidCredentials);
         password = 'live-pass-2';
         expect(await loginError(password), isNull);
@@ -352,7 +391,11 @@ void main() {
         );
         expect(await loginError(password), ApiErrorCode.invalidCredentials);
         password = 'live-pass-3';
-        expect(await loginError(password), isNull);
+        // The reset signed out every session: sign in again.
+        await container
+            .read(authControllerProvider.notifier)
+            .login(phoneNumber: phone, password: password);
+        expect(container.read(currentUserProvider)?.id, user.id);
       });
 
       test('deletes the account', () async {

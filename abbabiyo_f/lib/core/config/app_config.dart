@@ -59,6 +59,13 @@ final class AppConfig {
 
   String get apiUrl => '${_trimTrailingSlash(apiBaseUrl)}/api';
 
+  /// Privacy policy page served by the backend (also the store listing's
+  /// privacy policy URL).
+  String get privacyPolicyUrl => '${_trimTrailingSlash(apiBaseUrl)}/privacy';
+
+  /// Terms of use and community rules, accepted when registering.
+  String get termsUrl => '${_trimTrailingSlash(apiBaseUrl)}/terms';
+
   /// The hosted backend (Backend/ deployed on cPanel).
   static const productionApiBaseUrl = 'https://abbabiyobackflut.abdulaki.com';
 

@@ -55,7 +55,7 @@ void main() {
     });
   });
 
-  test('ApiChatRepository posts to the public ask endpoint', () async {
+  test('ApiChatRepository posts to the ask endpoint as the user', () async {
     final adapter = FakeHttpAdapter({
       'POST /gemini/ask': FakeResponse.ok({'response': '**Plant early**'}),
     });
@@ -68,10 +68,8 @@ void main() {
     final answer = await repository.ask('Hi', languageCode: 'am');
     expect(answer, '**Plant early**');
     expect(adapter.requests.single.data, {'prompt': 'Hi', 'language': 'am'});
-    expect(
-      adapter.requests.single.headers.containsKey('Authorization'),
-      isFalse,
-    );
+    // The backend limits AI requests per signed-in user.
+    expect(adapter.requests.single.headers['Authorization'], 'Bearer secret');
 
     adapter.routes['POST /gemini/ask'] = FakeResponse.ok({'response': ''});
     expect(

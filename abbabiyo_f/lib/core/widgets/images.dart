@@ -1,14 +1,17 @@
 import 'dart:io';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../network/media_url.dart';
 import '../theme/app_colors.dart';
 import '../utils/extensions.dart';
 
 /// Network image with a tonal placeholder and a graceful error state.
 /// Empty or null URLs render the placeholder (the backend uses `''` for
-/// "no image").
-class AppNetworkImage extends StatelessWidget {
+/// "no image"). Uploaded files are loaded from the current backend (see
+/// [resolveMediaUrl]).
+class AppNetworkImage extends ConsumerWidget {
   const AppNetworkImage({
     super.key,
     required this.url,
@@ -26,10 +29,11 @@ class AppNetworkImage extends StatelessWidget {
       url != null && url.trim().isNotEmpty && url.startsWith('http');
 
   @override
-  Widget build(BuildContext context) {
-    if (!hasImage(url)) return _Placeholder(icon: placeholderIcon);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final resolved = ref.watch(mediaUrlResolverProvider)(url);
+    if (!hasImage(resolved)) return _Placeholder(icon: placeholderIcon);
     return Image.network(
-      url!,
+      resolved,
       fit: fit,
       semanticLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
@@ -100,7 +104,7 @@ class _Placeholder extends StatelessWidget {
 }
 
 /// Circular avatar: the profile picture when available, otherwise initials.
-class UserAvatar extends StatelessWidget {
+class UserAvatar extends ConsumerWidget {
   const UserAvatar({
     super.key,
     required this.name,
@@ -113,18 +117,19 @@ class UserAvatar extends StatelessWidget {
   final double radius;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final initials = name.initials;
+    final url = ref.watch(mediaUrlResolverProvider)(imageUrl);
     return ExcludeSemantics(
       child: CircleAvatar(
         radius: radius,
         backgroundColor: colors.primaryContainer,
         foregroundColor: colors.onPrimaryContainer,
-        foregroundImage: AppNetworkImage.hasImage(imageUrl)
-            ? NetworkImage(imageUrl!)
+        foregroundImage: AppNetworkImage.hasImage(url)
+            ? NetworkImage(url)
             : null,
-        onForegroundImageError: AppNetworkImage.hasImage(imageUrl)
+        onForegroundImageError: AppNetworkImage.hasImage(url)
             ? (_, _) {}
             : null,
         child: initials.isEmpty

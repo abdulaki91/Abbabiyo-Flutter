@@ -1,4 +1,5 @@
 import express from "express";
+import compression from "compression";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
@@ -9,6 +10,7 @@ import routes from "./routes/index.js";
 import { errorHandler, notFound } from "./middleware/error.middleware.js";
 import { pool } from "./config/database.js";
 import { checkAIHealth } from "./controllers/health.controller.js";
+import { aiHealthLimiter } from "./middleware/rateLimit.middleware.js";
 import logger from "./utils/logger.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,6 +34,9 @@ app.use(
   }),
 );
 
+// Gzip responses: many users are on slow mobile connections
+app.use(compression());
+
 // CORS configuration
 const corsOrigins = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim())
@@ -46,9 +51,10 @@ app.use(
   }),
 );
 
-// Body parsing middleware
-app.use(express.json({ limit: "10mb" }));
-app.use(express.urlencoded({ extended: true, limit: "10mb" }));
+// Body parsing middleware (images are uploaded as multipart, see
+// upload.middleware.js, so JSON and form bodies stay small)
+app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
 // Logging middleware
 const isProduction = process.env.NODE_ENV === "production";
@@ -89,6 +95,22 @@ app.get("/delete-account", (req, res) => {
   res.sendFile(path.join(__dirname, "../public/delete-account.html"));
 });
 
+// Privacy policy (linked from the app's Settings and the store listing)
+app.get("/privacy", (req, res) => {
+  res.sendFile(path.join(__dirname, "../public/privacy-policy.html"));
+});
+
+// Terms of use and community rules (accepted when registering)
+app.get("/terms", (req, res) => {
+  res.sendFile(path.join(__dirname, "../public/terms.html"));
+});
+
+// Moderation and monitoring page (needs ADMIN_TOKEN, see admin.routes.js)
+app.get("/admin", (req, res) => {
+  res.set({ "X-Robots-Tag": "noindex", "Cache-Control": "no-store" });
+  res.sendFile(path.join(__dirname, "../public/admin.html"));
+});
+
 // Health checks (registered before the 404 handler so they are reachable)
 
 // The Node.js server is up.
@@ -124,8 +146,9 @@ app.get("/health/db", async (req, res) => {
   }
 });
 
-// Gemini answers a one-word prompt. Each call uses AI quota: don't poll it.
-app.get("/health/ai", checkAIHealth);
+// Gemini answers a one-word prompt. Each call uses AI quota: don't poll it
+// (limited to a few calls per hour for everyone).
+app.get("/health/ai", aiHealthLimiter, checkAIHealth);
 
 // API routes
 app.use("/api", routes);

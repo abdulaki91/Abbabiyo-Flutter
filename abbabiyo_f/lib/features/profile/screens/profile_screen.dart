@@ -125,6 +125,11 @@ class ProfileScreen extends ConsumerWidget {
                         title: l10n.profileChangePassword,
                         onTap: context.pushChangePassword,
                       ),
+                      _MenuTile(
+                        icon: Icons.block_rounded,
+                        title: l10n.moderationBlockedUsersTitle,
+                        onTap: context.pushBlockedUsers,
+                      ),
                     ],
                   ),
                   SectionHeader(title: l10n.profileFarmingSection),

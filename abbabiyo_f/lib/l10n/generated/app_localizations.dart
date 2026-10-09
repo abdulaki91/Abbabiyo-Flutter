@@ -2200,6 +2200,18 @@ abstract class AppLocalizations {
   /// **'Data source'**
   String get settingsDataSource;
 
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the page. Visit {url} in your browser.'**
+  String settingsLinkFailed(String url);
+
   /// No description provided for @settingsLogout.
   ///
   /// In en, this message translates to:
@@ -2581,6 +2593,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resend code in {seconds} s'**
   String authResendCodeIn(int seconds);
+
+  /// No description provided for @settingsTermsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get settingsTermsOfUse;
+
+  /// No description provided for @legalAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'By creating an account, you agree to the {terms} and the {privacy}.'**
+  String legalAgreement(String terms, String privacy);
+
+  /// No description provided for @updateRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get updateRequiredTitle;
+
+  /// No description provided for @updateRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of Abbabiyo is no longer supported. Update the app to keep using it.'**
+  String get updateRequiredMessage;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of Abbabiyo is available.'**
+  String get updateAvailable;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
+  /// No description provided for @errorCommunityBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'You can no longer post or comment in the community because of rule violations. Contact support if you think this is a mistake.'**
+  String get errorCommunityBanned;
+
+  /// No description provided for @moderationReportPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Report post'**
+  String get moderationReportPost;
+
+  /// No description provided for @moderationReportComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Report comment'**
+  String get moderationReportComment;
+
+  /// No description provided for @moderationReportUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Report user'**
+  String get moderationReportUser;
+
+  /// No description provided for @moderationReportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this?'**
+  String get moderationReportQuestion;
+
+  /// No description provided for @moderationReasonSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or scam'**
+  String get moderationReasonSpam;
+
+  /// No description provided for @moderationReasonAbuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or hate'**
+  String get moderationReasonAbuse;
+
+  /// No description provided for @moderationReasonMisinformation.
+  ///
+  /// In en, this message translates to:
+  /// **'False or dangerous advice'**
+  String get moderationReasonMisinformation;
+
+  /// No description provided for @moderationReasonInappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Sexual or violent content'**
+  String get moderationReasonInappropriate;
+
+  /// No description provided for @moderationReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get moderationReasonOther;
+
+  /// No description provided for @moderationReportDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details (optional)'**
+  String get moderationReportDetailsHint;
+
+  /// No description provided for @moderationReportSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get moderationReportSubmit;
+
+  /// No description provided for @moderationReportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. We will review this report.'**
+  String get moderationReportSent;
+
+  /// No description provided for @moderationBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get moderationBlock;
+
+  /// No description provided for @moderationBlockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}'**
+  String moderationBlockUser(String name);
+
+  /// No description provided for @moderationBlockConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}?'**
+  String moderationBlockConfirmTitle(String name);
+
+  /// No description provided for @moderationBlockConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see their posts and comments. They won\'t be told.'**
+  String get moderationBlockConfirmMessage;
+
+  /// No description provided for @moderationBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is blocked.'**
+  String moderationBlocked(String name);
+
+  /// No description provided for @moderationUnblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get moderationUnblock;
+
+  /// No description provided for @moderationUnblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is unblocked.'**
+  String moderationUnblocked(String name);
+
+  /// No description provided for @moderationBlockedUsersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked users'**
+  String get moderationBlockedUsersTitle;
+
+  /// No description provided for @moderationBlockedUsersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t blocked anyone'**
+  String get moderationBlockedUsersEmpty;
+
+  /// No description provided for @moderationBlockedUsersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Block someone from the menu on their post or comment. You won\'t see what they write.'**
+  String get moderationBlockedUsersHint;
+
+  /// No description provided for @moderationUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get moderationUnderReview;
+
+  /// No description provided for @moderationUnderReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from others after reports, until a moderator reviews it.'**
+  String get moderationUnderReviewHint;
+
+  /// No description provided for @guidelinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community rules'**
+  String get guidelinesTitle;
+
+  /// No description provided for @guidelinesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The community is for farmers to help each other. Please agree to these rules before you post:'**
+  String get guidelinesIntro;
+
+  /// No description provided for @guidelinesRuleRespect.
+  ///
+  /// In en, this message translates to:
+  /// **'Be respectful: no insults, threats, harassment or hate.'**
+  String get guidelinesRuleRespect;
+
+  /// No description provided for @guidelinesRuleSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'No sexual, violent or shocking content.'**
+  String get guidelinesRuleSafe;
+
+  /// No description provided for @guidelinesRuleSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'No spam, scams or advertising.'**
+  String get guidelinesRuleSpam;
+
+  /// No description provided for @guidelinesRuleAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Share honest advice. Never recommend unsafe pesticide use.'**
+  String get guidelinesRuleAdvice;
+
+  /// No description provided for @guidelinesRulePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t share other people\'s personal information or photos without permission.'**
+  String get guidelinesRulePrivacy;
+
+  /// No description provided for @guidelinesEnforcement.
+  ///
+  /// In en, this message translates to:
+  /// **'Report anything that breaks these rules. Content that breaks them is removed, and users who post it are banned.'**
+  String get guidelinesEnforcement;
+
+  /// No description provided for @guidelinesReadTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the full terms of use'**
+  String get guidelinesReadTerms;
+
+  /// No description provided for @guidelinesAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree'**
+  String get guidelinesAgree;
 }
 
 class _AppLocalizationsDelegate

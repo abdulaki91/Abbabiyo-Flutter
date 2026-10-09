@@ -14,7 +14,11 @@ void main() {
   setUp(() {
     adapter = FakeHttpAdapter();
     tokens = TokenHolder();
-    client = ApiClient(dio: fakeDio(adapter), tokens: tokens);
+    client = ApiClient(
+      dio: fakeDio(adapter),
+      tokens: tokens,
+      retryDelays: const [Duration.zero, Duration.zero],
+    );
   });
 
   test('unwraps the success envelope and returns data', () async {
@@ -99,6 +103,41 @@ void main() {
         isA<ApiException>().having((e) => e.code, 'code', ApiErrorCode.network),
       ),
     );
+    // The first try and both retries.
+    expect(adapter.requests, hasLength(3));
+  });
+
+  test('retries a GET after a dropped connection', () async {
+    adapter
+      ..failWith = DioExceptionType.connectionError
+      ..failTimes = 1
+      ..routes['GET /posts'] = FakeResponse.ok({'posts': <Object>[]});
+    expect(await client.get('/posts'), {'posts': <Object>[]});
+    expect(adapter.requests, hasLength(2));
+  });
+
+  test('retries a GET after gateway errors, then reports them', () async {
+    adapter.routes['GET /posts'] = const FakeResponse(
+      502,
+      '<html>Bad gateway</html>',
+      contentType: 'html',
+    );
+    await expectLater(
+      client.get('/posts'),
+      throwsA(
+        isA<ApiException>().having((e) => e.code, 'code', ApiErrorCode.server),
+      ),
+    );
+    expect(adapter.requests, hasLength(3));
+  });
+
+  test('never retries other methods', () async {
+    adapter.failWith = DioExceptionType.connectionError;
+    await expectLater(
+      client.post('/posts', body: {'text': 'x'}),
+      throwsA(isA<ApiException>()),
+    );
+    expect(adapter.requests, hasLength(1));
   });
 
   group('ApiErrorMapper', () {
@@ -146,6 +185,48 @@ void main() {
       );
       expect(map(400, 'Post text is required'), ApiErrorCode.validation);
       expect(map(500, 'Something odd'), ApiErrorCode.server);
+    });
+
+    test('prefers the error code when the backend sends one', () {
+      ApiErrorCode mapCode(int status, String code) =>
+          ApiErrorMapper.fromResponse(status, 'Any text', errorCode: code);
+
+      expect(
+        mapCode(400, 'INVALID_CREDENTIALS'),
+        ApiErrorCode.invalidCredentials,
+      );
+      expect(
+        mapCode(409, 'PHONE_ALREADY_REGISTERED'),
+        ApiErrorCode.phoneAlreadyRegistered,
+      );
+      expect(
+        mapCode(400, 'CURRENT_PASSWORD_INCORRECT'),
+        ApiErrorCode.currentPasswordIncorrect,
+      );
+      expect(mapCode(401, 'SESSION_EXPIRED'), ApiErrorCode.unauthorized);
+      expect(mapCode(404, 'NOT_FOUND'), ApiErrorCode.notFound);
+      expect(mapCode(403, 'FORBIDDEN'), ApiErrorCode.forbidden);
+      expect(
+        mapCode(400, 'FARM_COORDINATES_MISSING'),
+        ApiErrorCode.farmCoordinatesMissing,
+      );
+      expect(mapCode(429, 'AI_RATE_LIMITED'), ApiErrorCode.aiRateLimited);
+      expect(mapCode(429, 'TOO_MANY_REQUESTS'), ApiErrorCode.tooManyRequests);
+    });
+
+    test('maps the status codes of the current backend', () {
+      expect(map(400, 'Wrong password'), ApiErrorCode.invalidCredentials);
+      expect(
+        map(409, 'Phone number already exists'),
+        ApiErrorCode.phoneAlreadyRegistered,
+      );
+      expect(map(409, 'Duplicate entry'), ApiErrorCode.phoneAlreadyRegistered);
+      expect(map(404, 'Post not found'), ApiErrorCode.notFound);
+      expect(
+        map(403, 'Unauthorized to delete this post'),
+        ApiErrorCode.forbidden,
+      );
+      expect(map(500, 'Internal Server Error'), ApiErrorCode.server);
     });
   });
 }

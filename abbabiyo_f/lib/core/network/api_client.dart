@@ -16,11 +16,24 @@ import 'json.dart';
 /// * Converts every failure into an [ApiException] (see [ApiErrorMapper]).
 /// * Emits on [unauthorizedEvents] when an authenticated call gets a 401,
 ///   which the auth controller turns into "session expired".
+/// * Retries GET requests after connection failures and gateway errors
+///   (502/503/504, e.g. while the server restarts), waiting [retryDelays].
+///   Other methods are never retried, so nothing is submitted twice.
 final class ApiClient {
-  ApiClient({required this._dio, required this._tokens});
+  ApiClient({
+    required this._dio,
+    required this._tokens,
+    this.retryDelays = defaultRetryDelays,
+  });
+
+  static const defaultRetryDelays = [
+    Duration(seconds: 1),
+    Duration(seconds: 3),
+  ];
 
   final Dio _dio;
   final TokenHolder _tokens;
+  final List<Duration> retryDelays;
   final _unauthorized = StreamController<void>.broadcast();
 
   Stream<void> get unauthorizedEvents => _unauthorized.stream;
@@ -98,20 +111,28 @@ final class ApiClient {
     ProgressCallback? onSendProgress,
   }) async {
     final token = authenticated ? _tokens.token : null;
+    Future<Response<Object?>> request() => _dio.request<Object?>(
+      path,
+      data: body,
+      queryParameters: query,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      options: Options(
+        method: method,
+        receiveTimeout: receiveTimeout,
+        headers: {'Authorization': ?(token == null ? null : 'Bearer $token')},
+      ),
+    );
+
     final Response<Object?> response;
     try {
-      response = await _dio.request<Object?>(
-        path,
-        data: body,
-        queryParameters: query,
-        cancelToken: cancelToken,
-        onSendProgress: onSendProgress,
-        options: Options(
-          method: method,
-          receiveTimeout: receiveTimeout,
-          headers: {'Authorization': ?(token == null ? null : 'Bearer $token')},
-        ),
-      );
+      response = method == 'GET'
+          ? await withRetries(
+              request,
+              delays: retryDelays,
+              cancelToken: cancelToken,
+            )
+          : await request();
     } on DioException catch (error) {
       throw mapDioException(error);
     }
@@ -152,6 +173,39 @@ final class ApiClient {
   }
 
   void dispose() => _unauthorized.close();
+}
+
+/// Runs an idempotent [request] (a GET), retrying after connection failures
+/// and gateway errors (502/503/504), waiting [delays] between attempts. The
+/// last response or error is returned/thrown as is. Requires a Dio whose
+/// `validateStatus` accepts every status (as the app's do).
+Future<Response<T>> withRetries<T>(
+  Future<Response<T>> Function() request, {
+  List<Duration> delays = ApiClient.defaultRetryDelays,
+  CancelToken? cancelToken,
+}) async {
+  for (var attempt = 0; ; attempt++) {
+    final canRetry =
+        attempt < delays.length && !(cancelToken?.isCancelled ?? false);
+    final Response<T> response;
+    try {
+      response = await request();
+    } on DioException catch (error) {
+      final transient = switch (error.type) {
+        DioExceptionType.connectionError ||
+        DioExceptionType.connectionTimeout => true,
+        _ => false,
+      };
+      if (!canRetry || !transient) rethrow;
+      await Future<void>.delayed(delays[attempt]);
+      continue;
+    }
+    if (canRetry && const {502, 503, 504}.contains(response.statusCode)) {
+      await Future<void>.delayed(delays[attempt]);
+      continue;
+    }
+    return response;
+  }
 }
 
 /// Converts transport-level Dio failures to [ApiException]s. Also used by

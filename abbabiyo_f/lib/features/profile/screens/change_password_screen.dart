@@ -11,6 +11,7 @@ import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/state_views.dart';
+import '../../auth/providers/auth_providers.dart';
 import '../providers/profile_providers.dart';
 
 /// Change the account password.
@@ -43,12 +44,15 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() => _saving = true);
     try {
-      await ref
+      final token = await ref
           .read(profileRepositoryProvider)
           .changePassword(
             currentPassword: _current.text,
             newPassword: _password.text,
           );
+      if (token != null) {
+        await ref.read(authControllerProvider.notifier).replaceToken(token);
+      }
       if (!mounted) return;
       showAppSnackBar(
         context,

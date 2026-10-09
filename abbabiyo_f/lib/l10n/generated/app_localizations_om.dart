@@ -1242,6 +1242,14 @@ class AppLocalizationsOm extends AppLocalizations {
   String get settingsDataSource => 'Madda odeeffannoo';
 
   @override
+  String get settingsPrivacyPolicy => 'Imaammata iccitii';
+
+  @override
+  String settingsLinkFailed(String url) {
+    return 'Fuulicha banuun hin danda\'amne. Brawuzarii kee irratti $url bani.';
+  }
+
+  @override
   String get settingsLogout => 'Ba\'i';
 
   @override
@@ -1479,4 +1487,150 @@ class AppLocalizationsOm extends AppLocalizations {
   String authResendCodeIn(int seconds) {
     return 'Irra deebi\'ii erguuf sekondii $seconds eegi';
   }
+
+  @override
+  String get settingsTermsOfUse => 'Haalota itti fayyadamaa';
+
+  @override
+  String legalAgreement(String terms, String privacy) {
+    return 'Herrega uumuudhaan $terms fi $privacy ni fudhatta.';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Haaromsuun barbaachisaadha';
+
+  @override
+  String get updateRequiredMessage =>
+      'Fooyya\'iinsi AbbAbiyo kun deeggarsa hin qabu. Itti fayyadamuu itti fufuuf appicha haaromsi.';
+
+  @override
+  String get updateAvailable => 'Fooyya\'iinsi haaraan AbbAbiyo jira.';
+
+  @override
+  String get updateNow => 'Haaromsi';
+
+  @override
+  String get errorCommunityBanned =>
+      'Seera cabsuu keetiin hawaasa keessatti barreeffama maxxansuu ykn yaada kennuu hin dandeessu. Dogoggora jettee yoo yaadde deeggarsa qunnami.';
+
+  @override
+  String get moderationReportPost => 'Barreeffama gabaasi';
+
+  @override
+  String get moderationReportComment => 'Yaada gabaasi';
+
+  @override
+  String get moderationReportUser => 'Fayyadamaa gabaasi';
+
+  @override
+  String get moderationReportQuestion => 'Maaliif gabaasta?';
+
+  @override
+  String get moderationReasonSpam => 'Ergaa hin barbaachisne ykn gowwoomsa';
+
+  @override
+  String get moderationReasonAbuse => 'Dararaa ykn jibbaa';
+
+  @override
+  String get moderationReasonMisinformation => 'Gorsa sobaa ykn balaa qabu';
+
+  @override
+  String get moderationReasonInappropriate =>
+      'Qabiyyee saalqunnamtii ykn hookkaraa';
+
+  @override
+  String get moderationReasonOther => 'Kan biraa';
+
+  @override
+  String get moderationReportDetailsHint => 'Ibsa dabali (filannoo)';
+
+  @override
+  String get moderationReportSubmit => 'Gabaasa ergi';
+
+  @override
+  String get moderationReportSent => 'Galatoomi. Gabaasa kana ni ilaalla.';
+
+  @override
+  String get moderationBlock => 'Dhorki';
+
+  @override
+  String moderationBlockUser(String name) {
+    return '$name dhorki';
+  }
+
+  @override
+  String moderationBlockConfirmTitle(String name) {
+    return '$name dhorkitaa?';
+  }
+
+  @override
+  String get moderationBlockConfirmMessage =>
+      'Barreeffamootaa fi yaadota isaanii hin argitu. Isaaniif hin himamu.';
+
+  @override
+  String moderationBlocked(String name) {
+    return '$name dhorkameera.';
+  }
+
+  @override
+  String get moderationUnblock => 'Dhorkaa kaasi';
+
+  @override
+  String moderationUnblocked(String name) {
+    return 'Dhorkaan $name kaafameera.';
+  }
+
+  @override
+  String get moderationBlockedUsersTitle => 'Fayyadamtoota dhorkaman';
+
+  @override
+  String get moderationBlockedUsersEmpty => 'Nama tokkollee hin dhorkine';
+
+  @override
+  String get moderationBlockedUsersHint =>
+      'Tarree filannoo barreeffama ykn yaada isaanii irraa dhorkuu dandeessa. Waan isaan barreessan hin argitu.';
+
+  @override
+  String get moderationUnderReview => 'Ilaalamaa jira';
+
+  @override
+  String get moderationUnderReviewHint =>
+      'Erga gabaafamee booda hanga to\'ataan ilaalutti warra biraa jalaa dhokateera.';
+
+  @override
+  String get guidelinesTitle => 'Seera hawaasaa';
+
+  @override
+  String get guidelinesIntro =>
+      'Hawaasni kun qonnaan bultoonni akka wal gargaaraniif. Osoo hin maxxansin dura seerota kana fudhadhu:';
+
+  @override
+  String get guidelinesRuleRespect =>
+      'Kabaja qabaadhu: arrabsoo, doorsisa, dararaa ykn jibbaa hin qabaatin.';
+
+  @override
+  String get guidelinesRuleSafe =>
+      'Qabiyyee saalqunnamtii, hookkaraa ykn naasisaa hin maxxansin.';
+
+  @override
+  String get guidelinesRuleSpam =>
+      'Ergaa hin barbaachisne, gowwoomsa ykn beeksisa hin maxxansin.';
+
+  @override
+  String get guidelinesRuleAdvice =>
+      'Gorsa amanamaa qoodi. Itti fayyadama qoricha farra ilbiisotaa balaa qabu gonkumaa hin gorsin.';
+
+  @override
+  String get guidelinesRulePrivacy =>
+      'Odeeffannoo dhuunfaa ykn suuraa namoota biroo hayyama malee hin qoodin.';
+
+  @override
+  String get guidelinesEnforcement =>
+      'Waan seerota kana cabsu gabaasi. Qabiyyeen cabsu ni haqama; warri maxxansanis ni dhorkamu.';
+
+  @override
+  String get guidelinesReadTerms => 'Haalota itti fayyadamaa guutuu dubbisi';
+
+  @override
+  String get guidelinesAgree => 'Nan fudhadha';
 }

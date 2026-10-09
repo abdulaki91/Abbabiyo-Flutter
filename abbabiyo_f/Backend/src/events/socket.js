@@ -1,6 +1,7 @@
 import { Server } from "socket.io";
+import jwt from "jsonwebtoken";
 import logger from "../utils/logger.js";
-import { SOCKET_EVENTS } from "../config/constants.js";
+import { SOCKET_EVENTS, JWT_SECRET } from "../config/constants.js";
 
 let io = null;
 const userSockets = new Map(); // userId -> socket.id
@@ -22,8 +23,16 @@ export const initializeSocket = (server, corsOrigins) => {
   io.on(SOCKET_EVENTS.CONNECTION, (socket) => {
     logger.info(`Socket connected: ${socket.id}`);
 
-    // Handle user authentication
-    socket.on(SOCKET_EVENTS.AUTHENTICATE, (userId) => {
+    // Handle user authentication: the client sends its JWT (the same token
+    // as the REST API) and joins its own user room only.
+    socket.on(SOCKET_EVENTS.AUTHENTICATE, (token) => {
+      let userId;
+      try {
+        userId = jwt.verify(String(token), JWT_SECRET).userId;
+      } catch {
+        logger.debug(`Socket ${socket.id} sent an invalid token`);
+        return;
+      }
       if (userId) {
         userSockets.set(userId.toString(), socket.id);
         socketUsers.set(socket.id, userId.toString());

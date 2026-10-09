@@ -9,7 +9,7 @@ import '../../../core/widgets/images.dart';
 import '../../../core/widgets/layout.dart';
 import '../models/post.dart';
 
-enum _PostAction { edit, delete }
+enum _PostAction { edit, delete, report, block }
 
 /// A community post with author, text, photo and like/comment actions.
 class PostCard extends ConsumerWidget {
@@ -21,6 +21,8 @@ class PostCard extends ConsumerWidget {
     this.onOpen,
     this.onEdit,
     this.onDelete,
+    this.onReport,
+    this.onBlock,
     this.expanded = false,
   });
 
@@ -33,6 +35,10 @@ class PostCard extends ConsumerWidget {
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
 
+  /// Offered on other users' posts.
+  final VoidCallback? onReport;
+  final VoidCallback? onBlock;
+
   /// Show the full text (detail screen).
   final bool expanded;
 
@@ -43,6 +49,9 @@ class PostCard extends ConsumerWidget {
     final colors = context.colors;
     final isOwner = post.isOwnedBy(currentUserId);
     final liked = post.likedBy(currentUserId);
+    final hasMenu = isOwner
+        ? onEdit != null || onDelete != null
+        : onReport != null || onBlock != null;
 
     return AppCard(
       outlined: true,
@@ -87,15 +96,48 @@ class PostCard extends ConsumerWidget {
                     ],
                   ),
                 ),
-                if (isOwner && (onEdit != null || onDelete != null))
+                if (post.hidden)
+                  Tooltip(
+                    message: l10n.moderationUnderReviewHint,
+                    child: Chip(
+                      avatar: const Icon(Icons.visibility_off_outlined),
+                      label: Text(l10n.moderationUnderReview),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  ),
+                if (hasMenu)
                   PopupMenuButton<_PostAction>(
                     tooltip: l10n.communityPostOptions,
                     onSelected: (action) => switch (action) {
                       _PostAction.edit => onEdit?.call(),
                       _PostAction.delete => onDelete?.call(),
+                      _PostAction.report => onReport?.call(),
+                      _PostAction.block => onBlock?.call(),
                     },
                     itemBuilder: (context) => [
-                      if (onEdit != null)
+                      if (!isOwner && onReport != null)
+                        PopupMenuItem(
+                          value: _PostAction.report,
+                          child: ListTile(
+                            leading: const Icon(Icons.flag_outlined),
+                            title: Text(l10n.moderationReportPost),
+                          ),
+                        ),
+                      if (!isOwner && onBlock != null)
+                        PopupMenuItem(
+                          value: _PostAction.block,
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.block_rounded,
+                              color: colors.error,
+                            ),
+                            title: Text(
+                              l10n.moderationBlockUser(post.author.name),
+                              style: TextStyle(color: colors.error),
+                            ),
+                          ),
+                        ),
+                      if (isOwner && onEdit != null)
                         PopupMenuItem(
                           value: _PostAction.edit,
                           child: ListTile(
@@ -103,7 +145,7 @@ class PostCard extends ConsumerWidget {
                             title: Text(l10n.communityEditPost),
                           ),
                         ),
-                      if (onDelete != null)
+                      if (isOwner && onDelete != null)
                         PopupMenuItem(
                           value: _PostAction.delete,
                           child: ListTile(

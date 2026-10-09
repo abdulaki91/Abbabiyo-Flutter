@@ -139,7 +139,10 @@ void main() {
       }),
     });
     final repository = ApiDiseaseDetectionRepository(
-      client: ApiClient(dio: fakeDio(backend), tokens: TokenHolder()),
+      client: ApiClient(
+        dio: fakeDio(backend),
+        tokens: TokenHolder()..token = 'secret',
+      ),
       dio: fakeDio(classifier, baseUrl: ''),
       detectorUrl: 'https://detector.test/predict',
       // Generous: a busy test machine must not trip the receive timeout.
@@ -162,6 +165,9 @@ void main() {
       'detectedDisease': 'Corn___Common_Rust',
       'language': 'om',
     });
+    expect(backend.requests.single.headers['Authorization'], 'Bearer secret');
+    // The classifier is a third party: it never gets the session token.
+    expect(classifier.requests.single.headers['Authorization'], isNull);
   });
 
   test('history repository copies photos and cleans up', () async {

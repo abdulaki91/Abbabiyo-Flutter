@@ -8,7 +8,8 @@ import 'community_repository.dart';
 
 /// `/api/posts` and `/api/comments` (CONTRACT.md §6). Response wrapping is
 /// inconsistent between endpoints; each method parses what its endpoint
-/// actually returns.
+/// actually returns. Reads are public but send the token, so the backend
+/// leaves out content by users the signed-in user blocked.
 final class ApiCommunityRepository implements CommunityRepository {
   ApiCommunityRepository(this._client);
 
@@ -19,14 +20,13 @@ final class ApiCommunityRepository implements CommunityRepository {
     final data = await _client.get(
       '/posts',
       query: {'limit': limit, 'offset': offset},
-      authenticated: false,
     );
     return asJsonMap(data).readObjectList('posts', Post.fromJson);
   }
 
   @override
   Future<Post> fetchPost(int postId) async {
-    final data = await _client.get('/posts/$postId', authenticated: false);
+    final data = await _client.get('/posts/$postId');
     return Post.fromJson(asJsonMap(data).readMapOrNull('post') ?? const {});
   }
 
@@ -93,10 +93,7 @@ final class ApiCommunityRepository implements CommunityRepository {
 
   @override
   Future<List<Comment>> fetchComments(int postId) async {
-    final data = await _client.get(
-      '/comments/post/$postId',
-      authenticated: false,
-    );
+    final data = await _client.get('/comments/post/$postId');
     return asJsonMap(data).readObjectList('comments', Comment.fromJson);
   }
 

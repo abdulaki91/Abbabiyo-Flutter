@@ -1,6 +1,7 @@
 import PostService from "../services/post.service.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/response.js";
+import { pageParams } from "../middleware/community.middleware.js";
 import {
   emitNewPost,
   emitPostUpdate,
@@ -43,10 +44,9 @@ export const createPost = asyncHandler(async (req, res) => {
  * @access  Public
  */
 export const getAllPosts = asyncHandler(async (req, res) => {
-  const limit = parseInt(req.query.limit) || 50;
-  const offset = parseInt(req.query.offset) || 0;
+  const { limit, offset } = pageParams(req.query, 50);
 
-  const posts = await PostService.getAllPosts(limit, offset);
+  const posts = await PostService.getAllPosts(limit, offset, req.user?.id);
 
   const { response, statusCode } = ApiResponse.success({ posts });
   res.status(statusCode).json(response);
@@ -60,7 +60,7 @@ export const getAllPosts = asyncHandler(async (req, res) => {
 export const getPostById = asyncHandler(async (req, res) => {
   const { postId } = req.params;
 
-  const post = await PostService.getPostById(postId);
+  const post = await PostService.getPostById(postId, req.user?.id);
 
   const { response, statusCode } = ApiResponse.success({ post });
   res.status(statusCode).json(response);
@@ -73,8 +73,7 @@ export const getPostById = asyncHandler(async (req, res) => {
  */
 export const getPostsByAuthor = asyncHandler(async (req, res) => {
   const authorId = req.user.id;
-  const limit = parseInt(req.query.limit) || 50;
-  const offset = parseInt(req.query.offset) || 0;
+  const { limit, offset } = pageParams(req.query, 50);
 
   const posts = await PostService.getPostsByAuthor(authorId, limit, offset);
 

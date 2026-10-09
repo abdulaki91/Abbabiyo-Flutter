@@ -1,4 +1,6 @@
 import { CommentModel, PostModel } from "../models/index.js";
+import { AppError } from "../utils/appError.js";
+import ModerationService from "./moderation.service.js";
 
 const CommentService = {
   /**
@@ -6,13 +8,13 @@ const CommentService = {
    */
   async createComment(postId, authorId, text) {
     if (!text || !postId) {
-      throw new Error("Post ID and text are required");
+      throw AppError.validation("Post ID and text are required");
     }
 
     // Verify post exists
     const post = await PostModel.findById(postId);
     if (!post) {
-      throw new Error("Post not found");
+      throw AppError.notFound("Post not found");
     }
 
     const newComment = await CommentModel.create({
@@ -27,8 +29,13 @@ const CommentService = {
   /**
    * Get comments for a post
    */
-  async getCommentsByPost(postId, limit = 100, offset = 0) {
-    const comments = await CommentModel.findByPostId(postId, limit, offset);
+  async getCommentsByPost(postId, limit = 100, offset = 0, viewerId = null) {
+    const comments = await CommentModel.findByPostId(
+      postId,
+      limit,
+      offset,
+      viewerId,
+    );
     return comments;
   },
 
@@ -45,17 +52,17 @@ const CommentService = {
    */
   async updateComment(commentId, userId, text) {
     if (!text || !text.trim()) {
-      throw new Error("Comment text is required");
+      throw AppError.validation("Comment text is required");
     }
 
     const comment = await CommentModel.findById(commentId);
     if (!comment) {
-      throw new Error("Comment not found");
+      throw AppError.notFound("Comment not found");
     }
 
     // Check authorization
     if (comment.author.id !== userId) {
-      throw new Error("Unauthorized to update this comment");
+      throw AppError.forbidden("Unauthorized to update this comment");
     }
 
     const updatedComment = await CommentModel.update(commentId, text);
@@ -68,15 +75,16 @@ const CommentService = {
   async deleteComment(commentId, userId) {
     const comment = await CommentModel.findById(commentId);
     if (!comment) {
-      throw new Error("Comment not found");
+      throw AppError.notFound("Comment not found");
     }
 
     // Check authorization
     if (comment.author.id !== userId) {
-      throw new Error("Unauthorized to delete this comment");
+      throw AppError.forbidden("Unauthorized to delete this comment");
     }
 
     await CommentModel.delete(commentId);
+    await ModerationService.contentDeleted("comment", comment.id);
     return comment;
   },
 };

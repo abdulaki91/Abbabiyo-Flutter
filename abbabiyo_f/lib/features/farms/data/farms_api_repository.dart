@@ -3,8 +3,8 @@ import '../../../core/network/json.dart';
 import '../models/farm_location.dart';
 import 'farms_repository.dart';
 
-/// `/api/farm-locations` (see CONTRACT.md §3). The backend trusts the
-/// `userId` sent by the client, so it is always the signed-in user's id.
+/// `/api/farm-locations` (see CONTRACT.md §3). The backend acts on the
+/// signed-in user's farms only; the `userId` the app sends must be theirs.
 final class ApiFarmsRepository implements FarmsRepository {
   ApiFarmsRepository(this._client);
 

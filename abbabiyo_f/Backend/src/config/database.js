@@ -20,6 +20,25 @@ const config = {
 // Create connection pool
 export const pool = mysql.createPool(config);
 
+/**
+ * Adds a column to an existing table unless it is already there (works on
+ * MySQL and MariaDB, which differ in `ADD COLUMN IF NOT EXISTS` support).
+ * Only called with fixed names from this file.
+ */
+const addColumnIfMissing = async (connection, table, column, definition) => {
+  const [rows] = await connection.query(
+    `SELECT 1 FROM information_schema.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?`,
+    [table, column],
+  );
+  if (rows.length === 0) {
+    await connection.query(
+      `ALTER TABLE \`${table}\` ADD COLUMN \`${column}\` ${definition}`,
+    );
+    logger.info(`Added column ${table}.${column}`);
+  }
+};
+
 // Create all tables
 export const createTables = async () => {
   const connection = await pool.getConnection();
@@ -119,6 +138,88 @@ export const createTables = async () => {
         createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE,
         INDEX idx_userId_createdAt (userId, createdAt)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    // Account deletion requests from the web form, processed by hand
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS account_deletion_requests (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        phoneNumber VARCHAR(20) NOT NULL,
+        reason TEXT NULL,
+        ip VARCHAR(64) NULL,
+        processedAt DATETIME NULL,
+        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_processedAt (processedAt)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    // Moderation: hidden content (auto-hidden after enough reports, or by a
+    // moderator) and users banned from posting in the community
+    await addColumnIfMissing(connection, "posts", "hiddenAt", "DATETIME NULL");
+    await addColumnIfMissing(connection, "comments", "hiddenAt", "DATETIME NULL");
+    await addColumnIfMissing(
+      connection,
+      "users",
+      "communityBannedAt",
+      "DATETIME NULL",
+    );
+
+    // Reports of posts, comments and users (one per reporter and target)
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS content_reports (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        reporterId INT NOT NULL,
+        targetType ENUM('post', 'comment', 'user') NOT NULL,
+        targetId INT NOT NULL,
+        reportedUserId INT NULL,
+        reason VARCHAR(32) NOT NULL,
+        details VARCHAR(1000) NULL,
+        status ENUM('open', 'dismissed', 'actioned') NOT NULL DEFAULT 'open',
+        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        resolvedAt DATETIME NULL,
+        FOREIGN KEY (reporterId) REFERENCES users(id) ON DELETE CASCADE,
+        FOREIGN KEY (reportedUserId) REFERENCES users(id) ON DELETE CASCADE,
+        UNIQUE KEY unique_report (reporterId, targetType, targetId),
+        INDEX idx_status_target (status, targetType, targetId)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    // Users a user has blocked (their posts and comments are hidden from them)
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS user_blocks (
+        blockerId INT NOT NULL,
+        blockedId INT NOT NULL,
+        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (blockerId, blockedId),
+        FOREIGN KEY (blockerId) REFERENCES users(id) ON DELETE CASCADE,
+        FOREIGN KEY (blockedId) REFERENCES users(id) ON DELETE CASCADE,
+        INDEX idx_blockedId (blockedId)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    // Errors reported by the app, grouped by fingerprint and app build
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS client_errors (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        fingerprint CHAR(40) NOT NULL,
+        appVersion VARCHAR(32) NOT NULL DEFAULT '',
+        buildNumber VARCHAR(16) NOT NULL DEFAULT '',
+        platform VARCHAR(16) NULL,
+        osVersion VARCHAR(160) NULL,
+        locale VARCHAR(16) NULL,
+        errorType VARCHAR(200) NULL,
+        message VARCHAR(1000) NULL,
+        stack TEXT NULL,
+        context VARCHAR(300) NULL,
+        fatal TINYINT(1) NOT NULL DEFAULT 0,
+        userId INT NULL,
+        count INT NOT NULL DEFAULT 1,
+        firstSeenAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        lastSeenAt DATETIME NOT NULL,
+        FOREIGN KEY (userId) REFERENCES users(id) ON DELETE SET NULL,
+        UNIQUE KEY unique_error (fingerprint, appVersion, buildNumber),
+        INDEX idx_lastSeenAt (lastSeenAt)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 

@@ -29,8 +29,11 @@ final class FakeProfileRepository implements ProfileRepository {
     return _current;
   }
 
+  /// The token returned by a successful [changePassword].
+  static const tokenAfterPasswordChange = 'token-after-password-change';
+
   @override
-  Future<void> changePassword({
+  Future<String?> changePassword({
     required String currentPassword,
     required String newPassword,
   }) async {
@@ -40,6 +43,7 @@ final class FakeProfileRepository implements ProfileRepository {
         message: 'Current password is incorrect',
       );
     }
+    return tokenAfterPasswordChange;
   }
 
   @override

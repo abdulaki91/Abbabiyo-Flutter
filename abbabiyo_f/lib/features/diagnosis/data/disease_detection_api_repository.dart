@@ -67,7 +67,7 @@ final class ApiDiseaseDetectionRepository
     return prediction;
   }
 
-  /// `POST /api/gemini/prescribe` (public).
+  /// `POST /api/gemini/prescribe` (signed-in users, rate limited).
   @override
   Future<Prescription> prescribe(
     String label, {
@@ -77,7 +77,6 @@ final class ApiDiseaseDetectionRepository
     final data = await _client.post(
       '/gemini/prescribe',
       body: {'detectedDisease': label, 'language': languageCode},
-      authenticated: false,
       receiveTimeout: aiTimeout,
       cancelToken: cancelToken,
     );

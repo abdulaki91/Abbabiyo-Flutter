@@ -14,6 +14,8 @@ AbbAbiyo is an AI-powered agricultural assistant for Ethiopian farmers, in **Afa
 | Farm locations | Farms with GPS coordinates; the active farm drives weather and recommendations |
 | Profile & settings | Edit profile and photo, change password, delete account, language, theme, calendar |
 | Notifications | On-device inbox: weather alerts, diagnosis results, activity on your posts |
+| Moderation | Report posts, comments and users; block users; community rules; reported content hidden until reviewed on the admin page (`/admin`) |
+| Reliability | Error reports to the backend (admin page), update check (optional or required updates), retries on flaky connections |
 
 ## Run it
 
@@ -71,6 +73,19 @@ flutter test              # unit + widget tests (offline, with fakes)
 flutter test test/live --dart-define=LIVE_API_URL=https://abbabiyobackflut.abdulaki.com
 ```
 
+## Release
+
+[docs/RELEASE.md](docs/RELEASE.md) covers:
+- deploying the backend (required environment variables);
+- the Play Store signing key (`android/key.properties`);
+- versioning;
+- the obfuscated release build;
+- the privacy policy, account deletion and Data safety entries for the store listing.
+
+```bash
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols/<version>
+```
+
 ## Project structure
 
 ```
@@ -91,7 +106,8 @@ test/                        mirrors lib/; in-memory fakes of every repository i
 
 Read more:
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): layers, state management, routing, theming, localization, how to add a feature.
-- [docs/BACKEND_INTEGRATION.md](docs/BACKEND_INTEGRATION.md): which screen calls which endpoint, the backend gaps (what is kept on-device), and backend issues found while integrating.
+- [docs/BACKEND_INTEGRATION.md](docs/BACKEND_INTEGRATION.md): which screen calls which endpoint, sessions and rate limits, the backend gaps (what is kept on-device), and backend issues found while integrating.
+- [docs/RELEASE.md](docs/RELEASE.md): deploying and publishing.
 
 ## Localization
 

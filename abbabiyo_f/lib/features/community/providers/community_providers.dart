@@ -149,6 +149,10 @@ final class CommunityFeedNotifier extends AsyncNotifier<FeedState> {
     }
   }
 
+  /// Removes the posts of a user the signed-in user just blocked.
+  void removeAuthor(int authorId) =>
+      _update((posts) => posts.where((p) => p.author.id != authorId).toList());
+
   void adjustCommentCount(int postId, int delta) {
     _update(
       (posts) => [

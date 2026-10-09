@@ -12,6 +12,7 @@ import {
   validateForgotPassword,
   validateResetPassword,
 } from "../middleware/validation.middleware.js";
+import { loginLimiter } from "../middleware/rateLimit.middleware.js";
 
 const router = express.Router();
 
@@ -33,7 +34,7 @@ const resetLimiter = (limit) =>
   });
 
 router.post("/signup", validateSignup, signup);
-router.post("/login", validateLogin, login);
+router.post("/login", loginLimiter, validateLogin, login);
 router.post(
   "/forgot-password",
   resetLimiter(10),

@@ -1229,6 +1229,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDataSource => 'Data source';
 
   @override
+  String get settingsPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String settingsLinkFailed(String url) {
+    return 'Couldn\'t open the page. Visit $url in your browser.';
+  }
+
+  @override
   String get settingsLogout => 'Log out';
 
   @override
@@ -1463,4 +1471,147 @@ class AppLocalizationsEn extends AppLocalizations {
   String authResendCodeIn(int seconds) {
     return 'Resend code in $seconds s';
   }
+
+  @override
+  String get settingsTermsOfUse => 'Terms of use';
+
+  @override
+  String legalAgreement(String terms, String privacy) {
+    return 'By creating an account, you agree to the $terms and the $privacy.';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Update required';
+
+  @override
+  String get updateRequiredMessage =>
+      'This version of Abbabiyo is no longer supported. Update the app to keep using it.';
+
+  @override
+  String get updateAvailable => 'A new version of Abbabiyo is available.';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get errorCommunityBanned =>
+      'You can no longer post or comment in the community because of rule violations. Contact support if you think this is a mistake.';
+
+  @override
+  String get moderationReportPost => 'Report post';
+
+  @override
+  String get moderationReportComment => 'Report comment';
+
+  @override
+  String get moderationReportUser => 'Report user';
+
+  @override
+  String get moderationReportQuestion => 'Why are you reporting this?';
+
+  @override
+  String get moderationReasonSpam => 'Spam or scam';
+
+  @override
+  String get moderationReasonAbuse => 'Harassment or hate';
+
+  @override
+  String get moderationReasonMisinformation => 'False or dangerous advice';
+
+  @override
+  String get moderationReasonInappropriate => 'Sexual or violent content';
+
+  @override
+  String get moderationReasonOther => 'Something else';
+
+  @override
+  String get moderationReportDetailsHint => 'Add details (optional)';
+
+  @override
+  String get moderationReportSubmit => 'Send report';
+
+  @override
+  String get moderationReportSent => 'Thank you. We will review this report.';
+
+  @override
+  String get moderationBlock => 'Block';
+
+  @override
+  String moderationBlockUser(String name) {
+    return 'Block $name';
+  }
+
+  @override
+  String moderationBlockConfirmTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get moderationBlockConfirmMessage =>
+      'You won\'t see their posts and comments. They won\'t be told.';
+
+  @override
+  String moderationBlocked(String name) {
+    return '$name is blocked.';
+  }
+
+  @override
+  String get moderationUnblock => 'Unblock';
+
+  @override
+  String moderationUnblocked(String name) {
+    return '$name is unblocked.';
+  }
+
+  @override
+  String get moderationBlockedUsersTitle => 'Blocked users';
+
+  @override
+  String get moderationBlockedUsersEmpty => 'You haven\'t blocked anyone';
+
+  @override
+  String get moderationBlockedUsersHint =>
+      'Block someone from the menu on their post or comment. You won\'t see what they write.';
+
+  @override
+  String get moderationUnderReview => 'Under review';
+
+  @override
+  String get moderationUnderReviewHint =>
+      'Hidden from others after reports, until a moderator reviews it.';
+
+  @override
+  String get guidelinesTitle => 'Community rules';
+
+  @override
+  String get guidelinesIntro =>
+      'The community is for farmers to help each other. Please agree to these rules before you post:';
+
+  @override
+  String get guidelinesRuleRespect =>
+      'Be respectful: no insults, threats, harassment or hate.';
+
+  @override
+  String get guidelinesRuleSafe => 'No sexual, violent or shocking content.';
+
+  @override
+  String get guidelinesRuleSpam => 'No spam, scams or advertising.';
+
+  @override
+  String get guidelinesRuleAdvice =>
+      'Share honest advice. Never recommend unsafe pesticide use.';
+
+  @override
+  String get guidelinesRulePrivacy =>
+      'Don\'t share other people\'s personal information or photos without permission.';
+
+  @override
+  String get guidelinesEnforcement =>
+      'Report anything that breaks these rules. Content that breaks them is removed, and users who post it are banned.';
+
+  @override
+  String get guidelinesReadTerms => 'Read the full terms of use';
+
+  @override
+  String get guidelinesAgree => 'I agree';
 }

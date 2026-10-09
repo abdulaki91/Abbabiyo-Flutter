@@ -42,12 +42,14 @@ const UserModel = {
   /**
    * Find user by ID
    */
-  async findById(id) {
-    const [rows] = await pool.query(
-      `SELECT id, name, phoneNumber, profilePicture, expoPushToken, region, zone, woreda, createdAt, updatedAt
-       FROM users WHERE id = ?`,
-      [id],
-    );
+  async findById(id, includePassword = false) {
+    const fields = includePassword
+      ? "id, name, phoneNumber, password, profilePicture, expoPushToken, region, zone, woreda, communityBannedAt, createdAt, updatedAt"
+      : "id, name, phoneNumber, profilePicture, expoPushToken, region, zone, woreda, communityBannedAt, createdAt, updatedAt";
+
+    const [rows] = await pool.query(`SELECT ${fields} FROM users WHERE id = ?`, [
+      id,
+    ]);
     return rows[0] || null;
   },
 
@@ -116,6 +118,29 @@ const UserModel = {
   async delete(id) {
     const [result] = await pool.query("DELETE FROM users WHERE id = ?", [id]);
     return result.affectedRows > 0;
+  },
+
+  /**
+   * Ban a user from posting and commenting in the community, or lift the ban
+   */
+  async setCommunityBan(id, banned) {
+    const [result] = await pool.query(
+      `UPDATE users SET communityBannedAt = ${banned ? "COALESCE(communityBannedAt, NOW())" : "NULL"} WHERE id = ?`,
+      [id],
+    );
+    return result.affectedRows > 0;
+  },
+
+  /**
+   * Users banned from the community, most recent first
+   */
+  async findCommunityBanned() {
+    const [rows] = await pool.query(
+      `SELECT id, name, phoneNumber, profilePicture, communityBannedAt
+       FROM users WHERE communityBannedAt IS NOT NULL
+       ORDER BY communityBannedAt DESC`,
+    );
+    return rows;
   },
 
   /**

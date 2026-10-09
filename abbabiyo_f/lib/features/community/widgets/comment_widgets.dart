@@ -11,7 +11,7 @@ import '../models/post.dart';
 /// Maximum comment length in the UI.
 const maxCommentLength = 500;
 
-enum _CommentAction { edit, delete }
+enum _CommentAction { edit, delete, report, block }
 
 class CommentTile extends ConsumerWidget {
   const CommentTile({
@@ -20,12 +20,18 @@ class CommentTile extends ConsumerWidget {
     required this.isOwner,
     required this.onEdit,
     required this.onDelete,
+    this.onReport,
+    this.onBlock,
   });
 
   final Comment comment;
   final bool isOwner;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
+
+  /// Offered on other users' comments.
+  final VoidCallback? onReport;
+  final VoidCallback? onBlock;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -84,35 +90,61 @@ class CommentTile extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  if (isOwner)
+                  if (isOwner || onReport != null || onBlock != null)
                     PopupMenuButton<_CommentAction>(
                       tooltip: l10n.communityCommentOptions,
                       iconSize: 20,
                       onSelected: (action) => switch (action) {
                         _CommentAction.edit => onEdit(),
                         _CommentAction.delete => onDelete(),
+                        _CommentAction.report => onReport?.call(),
+                        _CommentAction.block => onBlock?.call(),
                       },
                       itemBuilder: (context) => [
-                        PopupMenuItem(
-                          value: _CommentAction.edit,
-                          child: ListTile(
-                            leading: const Icon(Icons.edit_outlined),
-                            title: Text(l10n.commonEdit),
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: _CommentAction.delete,
-                          child: ListTile(
-                            leading: Icon(
-                              Icons.delete_outline,
-                              color: colors.error,
-                            ),
-                            title: Text(
-                              l10n.commonDelete,
-                              style: TextStyle(color: colors.error),
+                        if (!isOwner && onReport != null)
+                          PopupMenuItem(
+                            value: _CommentAction.report,
+                            child: ListTile(
+                              leading: const Icon(Icons.flag_outlined),
+                              title: Text(l10n.moderationReportComment),
                             ),
                           ),
-                        ),
+                        if (!isOwner && onBlock != null)
+                          PopupMenuItem(
+                            value: _CommentAction.block,
+                            child: ListTile(
+                              leading: Icon(
+                                Icons.block_rounded,
+                                color: colors.error,
+                              ),
+                              title: Text(
+                                l10n.moderationBlockUser(comment.author.name),
+                                style: TextStyle(color: colors.error),
+                              ),
+                            ),
+                          ),
+                        if (isOwner) ...[
+                          PopupMenuItem(
+                            value: _CommentAction.edit,
+                            child: ListTile(
+                              leading: const Icon(Icons.edit_outlined),
+                              title: Text(l10n.commonEdit),
+                            ),
+                          ),
+                          PopupMenuItem(
+                            value: _CommentAction.delete,
+                            child: ListTile(
+                              leading: Icon(
+                                Icons.delete_outline,
+                                color: colors.error,
+                              ),
+                              title: Text(
+                                l10n.commonDelete,
+                                style: TextStyle(color: colors.error),
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                 ],
@@ -127,10 +159,14 @@ class CommentTile extends ConsumerWidget {
 
 /// Bottom composer for writing a comment.
 class CommentComposer extends StatefulWidget {
-  const CommentComposer({super.key, required this.onSubmit});
+  const CommentComposer({super.key, required this.onSubmit, this.canSubmit});
 
   /// Returns true when the comment was posted (the field is then cleared).
   final Future<bool> Function(String text) onSubmit;
+
+  /// Asked before sending (e.g. agreeing to the community rules); false
+  /// keeps the text and sends nothing.
+  final Future<bool> Function()? canSubmit;
 
   @override
   State<CommentComposer> createState() => _CommentComposerState();
@@ -149,6 +185,9 @@ class _CommentComposerState extends State<CommentComposer> {
   Future<void> _submit() async {
     final text = _controller.text.trim();
     if (text.isEmpty || _sending) return;
+    final canSubmit = widget.canSubmit;
+    if (canSubmit != null && !await canSubmit()) return;
+    if (!mounted) return;
     setState(() => _sending = true);
     final ok = await widget.onSubmit(text);
     if (!mounted) return;

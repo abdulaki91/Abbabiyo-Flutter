@@ -1,11 +1,20 @@
 import FarmLocationService from "../services/farmLocation.service.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/response.js";
+import { AppError } from "../utils/appError.js";
 import {
   emitNewFarm,
   emitFarmUpdate,
   emitFarmDelete,
 } from "../events/socket.js";
+
+// Farms always belong to the signed-in user. A `userId` in the path (kept
+// for compatibility) must be theirs; one in the body is ignored.
+const assertOwnUserId = (req) => {
+  if (String(req.params.userId) !== String(req.user.id)) {
+    throw AppError.forbidden("Unauthorized to access these farm locations");
+  }
+};
 
 /**
  * @route   POST /api/farm-locations
@@ -13,11 +22,12 @@ import {
  * @access  Private
  */
 export const addFarmLocation = asyncHandler(async (req, res) => {
-  const { userId, name, lat, lon } = req.body;
+  const userId = req.user.id;
+  const { name, lat, lon } = req.body;
 
   const result = await FarmLocationService.addFarmLocation(
     userId,
-    name,
+    name.trim(),
     lat,
     lon,
   );
@@ -39,17 +49,13 @@ export const addFarmLocation = asyncHandler(async (req, res) => {
  */
 export const updateFarmLocation = asyncHandler(async (req, res) => {
   const { farmLocationId } = req.params;
-  const { userId, name, lat, lon } = req.body;
-
-  const updates = {};
-  if (name) updates.name = name;
-  if (lat) updates.lat = lat;
-  if (lon) updates.lon = lon;
+  const userId = req.user.id;
+  const { name, lat, lon } = req.body;
 
   const result = await FarmLocationService.updateFarmLocation(
     userId,
     farmLocationId,
-    updates,
+    { name: name.trim(), lat, lon },
   );
 
   // Emit WebSocket event
@@ -68,7 +74,9 @@ export const updateFarmLocation = asyncHandler(async (req, res) => {
  * @access  Private
  */
 export const deleteFarmLocation = asyncHandler(async (req, res) => {
-  const { userId, farmLocationId } = req.params;
+  assertOwnUserId(req);
+  const userId = req.user.id;
+  const { farmLocationId } = req.params;
 
   const farmLocations = await FarmLocationService.deleteFarmLocation(
     userId,
@@ -87,13 +95,15 @@ export const deleteFarmLocation = asyncHandler(async (req, res) => {
 
 /**
  * @route   GET /api/farm-locations/:userId
- * @desc    Get all farm locations for a user
- * @access  Public
+ * @desc    Get all farm locations of the signed-in user
+ * @access  Private
  */
 export const getAllFarmLocations = asyncHandler(async (req, res) => {
-  const { userId } = req.params;
+  assertOwnUserId(req);
 
-  const farmLocations = await FarmLocationService.getAllFarmLocations(userId);
+  const farmLocations = await FarmLocationService.getAllFarmLocations(
+    req.user.id,
+  );
 
   const { response, statusCode } = ApiResponse.success({ farmLocations });
   res.status(statusCode).json(response);

@@ -1,4 +1,5 @@
 import { FarmLocationModel } from "../models/index.js";
+import { AppError } from "../utils/appError.js";
 
 /**
  * Helper function to ensure lat/lon are numbers
@@ -51,7 +52,7 @@ const FarmLocationService = {
     );
 
     if (!belongsToUser) {
-      throw new Error("Farm location not found or unauthorized");
+      throw AppError.notFound("Farm location not found or unauthorized");
     }
 
     const updatedFarmLocation = await FarmLocationModel.update(
@@ -79,7 +80,7 @@ const FarmLocationService = {
     );
 
     if (!belongsToUser) {
-      throw new Error("Farm location not found or unauthorized");
+      throw AppError.notFound("Farm location not found or unauthorized");
     }
 
     await FarmLocationModel.delete(farmLocationId);

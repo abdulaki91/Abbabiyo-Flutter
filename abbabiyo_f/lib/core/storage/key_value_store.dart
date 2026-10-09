@@ -27,6 +27,7 @@ abstract final class StorageKeys {
   static const chatConversations = 'chat.conversations';
   static const notifications = 'notifications.items';
   static const notificationsState = 'notifications.state';
+  static const communityGuidelinesAccepted = 'community.guidelinesAccepted';
 
   /// Namespaces on-device data per user, e.g. `chat.conversations.42`, so a
   /// shared phone never shows another farmer's history.

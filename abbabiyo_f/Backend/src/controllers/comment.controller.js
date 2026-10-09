@@ -1,6 +1,7 @@
 import CommentService from "../services/comment.service.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/response.js";
+import { pageParams } from "../middleware/community.middleware.js";
 import { emitNewComment, emitCommentDelete } from "../events/socket.js";
 
 /**
@@ -32,13 +33,13 @@ export const createComment = asyncHandler(async (req, res) => {
  */
 export const getCommentsByPost = asyncHandler(async (req, res) => {
   const { postId } = req.params;
-  const limit = parseInt(req.query.limit) || 100;
-  const offset = parseInt(req.query.offset) || 0;
+  const { limit, offset } = pageParams(req.query, 100);
 
   const comments = await CommentService.getCommentsByPost(
     postId,
     limit,
     offset,
+    req.user?.id,
   );
 
   const { response, statusCode } = ApiResponse.success({ comments });
@@ -52,8 +53,7 @@ export const getCommentsByPost = asyncHandler(async (req, res) => {
  */
 export const getCommentByAuthor = asyncHandler(async (req, res) => {
   const authorId = req.user.id;
-  const limit = parseInt(req.query.limit) || 100;
-  const offset = parseInt(req.query.offset) || 0;
+  const { limit, offset } = pageParams(req.query, 100);
 
   const comments = await CommentService.getCommentsByAuthor(
     authorId,

@@ -45,6 +45,7 @@ abstract final class AppRoutes {
   static String editFarm(int id) => '/farms/$id/edit';
   static const editProfile = '/account/edit';
   static const changePassword = '/account/password';
+  static const blockedUsers = '/account/blocked';
   static const settings = '/settings';
 }
 
@@ -98,5 +99,6 @@ extension AppNavigation on BuildContext {
   Future<void> pushEditFarm(int farmId) => push(AppRoutes.editFarm(farmId));
   Future<void> pushEditProfile() => push(AppRoutes.editProfile);
   Future<void> pushChangePassword() => push(AppRoutes.changePassword);
+  Future<void> pushBlockedUsers() => push(AppRoutes.blockedUsers);
   Future<void> pushSettings() => push(AppRoutes.settings);
 }

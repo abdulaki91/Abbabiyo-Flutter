@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/config/app_config.dart';
+import '../../../core/config/app_info.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -10,10 +11,8 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/images.dart';
 import '../../../core/widgets/layout.dart';
+import '../../../core/widgets/links.dart';
 import '../../auth/providers/auth_providers.dart';
-
-/// App version shown in About (keep in sync with pubspec.yaml).
-const appVersion = '2.0.0';
 
 /// Language, appearance, calendar, alerts and about.
 class SettingsScreen extends ConsumerWidget {
@@ -37,6 +36,7 @@ class SettingsScreen extends ConsumerWidget {
     final notifier = ref.read(appSettingsProvider.notifier);
     final formatters = ref.watch(formattersProvider);
     final config = ref.watch(appConfigProvider);
+    final appInfo = ref.watch(appInfoProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
@@ -164,12 +164,18 @@ class SettingsScreen extends ConsumerWidget {
                                   'AbbAbiyo',
                                   style: context.textTheme.titleMedium,
                                 ),
-                                Text(
-                                  l10n.settingsVersion(appVersion),
-                                  style: context.textTheme.bodySmall?.copyWith(
-                                    color: context.colors.onSurfaceVariant,
+                                if (appInfo.isKnown)
+                                  Text(
+                                    l10n.settingsVersion(
+                                      '${appInfo.version} '
+                                      '(${appInfo.buildNumber})',
+                                    ),
+                                    style: context.textTheme.bodySmall
+                                        ?.copyWith(
+                                          color:
+                                              context.colors.onSurfaceVariant,
+                                        ),
                                   ),
-                                ),
                               ],
                             ),
                           ),
@@ -184,6 +190,32 @@ class SettingsScreen extends ConsumerWidget {
                         style: context.textTheme.bodySmall?.copyWith(
                           color: context.colors.onSurfaceVariant,
                         ),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Wrap(
+                        spacing: AppSpacing.lg,
+                        children: [
+                          TextButton.icon(
+                            style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                            ),
+                            onPressed: () => openExternalLink(
+                              context,
+                              config.privacyPolicyUrl,
+                            ),
+                            icon: const Icon(Icons.privacy_tip_outlined),
+                            label: Text(l10n.settingsPrivacyPolicy),
+                          ),
+                          TextButton.icon(
+                            style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                            ),
+                            onPressed: () =>
+                                openExternalLink(context, config.termsUrl),
+                            icon: const Icon(Icons.gavel_outlined),
+                            label: Text(l10n.settingsTermsOfUse),
+                          ),
+                        ],
                       ),
                     ],
                   ),

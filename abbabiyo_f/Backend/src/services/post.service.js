@@ -1,4 +1,9 @@
 import { PostModel } from "../models/index.js";
+import { removeUpload } from "../middleware/upload.middleware.js";
+import { AppError } from "../utils/appError.js";
+import ModerationService from "./moderation.service.js";
+
+const postNotFound = () => AppError.notFound("Post not found");
 
 const PostService = {
   /**
@@ -15,20 +20,24 @@ const PostService = {
   },
 
   /**
-   * Get all posts with comment count
+   * The feed for [viewerId] (null when not signed in)
    */
-  async getAllPosts(limit = 50, offset = 0) {
-    const posts = await PostModel.findAllWithCommentCount(limit, offset);
+  async getAllPosts(limit = 50, offset = 0, viewerId = null) {
+    const posts = await PostModel.findAllWithCommentCount(
+      limit,
+      offset,
+      viewerId,
+    );
     return posts || [];
   },
 
   /**
-   * Get post by ID
+   * Get post by ID. Hidden posts are only shown to their author.
    */
-  async getPostById(postId) {
+  async getPostById(postId, viewerId = null) {
     const post = await PostModel.findById(postId);
-    if (!post) {
-      throw new Error("Post not found");
+    if (!post || (post.hidden && post.author.id !== viewerId)) {
+      throw postNotFound();
     }
     return post;
   },
@@ -42,38 +51,42 @@ const PostService = {
   },
 
   /**
-   * Update post
+   * Update post. A replaced image is deleted.
    */
   async updatePost(postId, userId, updates) {
     const post = await PostModel.findById(postId);
     if (!post) {
-      throw new Error("Post not found");
+      throw postNotFound();
     }
 
     // Check authorization
     if (post.author.id !== userId) {
-      throw new Error("Unauthorized to update this post");
+      throw AppError.forbidden("Unauthorized to update this post");
     }
 
     const updatedPost = await PostModel.update(postId, updates);
+    if (updates.image && post.image && updates.image !== post.image) {
+      await removeUpload(post.image);
+    }
     return updatedPost;
   },
 
   /**
-   * Delete post
+   * Delete post (author only), with its image
    */
   async deletePost(postId, userId) {
     const post = await PostModel.findById(postId);
     if (!post) {
-      throw new Error("Post not found");
+      throw postNotFound();
     }
 
-    // Check authorization (optional - you can add this check)
-    // if (post.author.id !== userId) {
-    //   throw new Error("Unauthorized to delete this post");
-    // }
+    if (post.author.id !== userId) {
+      throw AppError.forbidden("Unauthorized to delete this post");
+    }
 
     const deleted = await PostModel.delete(postId);
+    await removeUpload(post.image);
+    await ModerationService.contentDeleted("post", post.id);
     return deleted;
   },
 
@@ -83,7 +96,7 @@ const PostService = {
   async toggleLike(postId, userId) {
     const post = await PostModel.findById(postId);
     if (!post) {
-      throw new Error("Post not found");
+      throw postNotFound();
     }
 
     const hasLiked = await PostModel.isLikedBy(postId, userId);

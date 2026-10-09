@@ -177,7 +177,21 @@ void main() {
     await tester.tap(find.byTooltip(enL10n.communitySendComment));
     await tester.pumpAndSettle();
 
+    // The first comment asks the user to agree to the community rules.
+    expect(find.text(enL10n.guidelinesTitle), findsOneWidget);
+    await tester.tap(find.text(enL10n.guidelinesAgree));
+    await tester.pumpAndSettle();
+
     expect(find.text('Thanks, I will try it!'), findsOneWidget);
     expect(find.text(enL10n.communityCommentPosted), findsOneWidget);
+  });
+
+  test('Post reads the hidden flag', () {
+    expect(Post.fromJson(_postJson).hidden, isFalse);
+    expect(Post.fromJson({..._postJson, 'hidden': true}).hidden, isTrue);
+    expect(
+      Post.fromJson({..._postJson, 'hidden': true}).copyWith(text: 'x').hidden,
+      isTrue,
+    );
   });
 }

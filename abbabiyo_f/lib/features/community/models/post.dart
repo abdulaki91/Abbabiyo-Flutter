@@ -33,6 +33,7 @@ final class Post {
     this.likes = const [],
     this.commentCount,
     this.updatedAt,
+    this.hidden = false,
   });
 
   factory Post.fromJson(JsonMap json) => Post(
@@ -45,6 +46,7 @@ final class Post {
     commentCount: json.readIntOrNull('commentCount'),
     createdAt: json.readDateTimeOrNull('createdAt') ?? DateTime.now(),
     updatedAt: json.readDateTimeOrNull('updatedAt'),
+    hidden: json.readBool('hidden'),
   );
 
   final int id;
@@ -59,6 +61,10 @@ final class Post {
   final int? commentCount;
   final DateTime createdAt;
   final DateTime? updatedAt;
+
+  /// Hidden after reports, until a moderator reviews it. Only its author
+  /// still sees it (in "My posts").
+  final bool hidden;
 
   bool get hasImage => imageUrl.trim().isNotEmpty;
   int get likeCount => likes.length;
@@ -94,6 +100,7 @@ final class Post {
       commentCount: commentCount ?? this.commentCount,
       createdAt: createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      hidden: hidden,
     );
   }
 

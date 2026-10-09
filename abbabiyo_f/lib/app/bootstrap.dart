@@ -4,7 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
+import '../core/config/app_info.dart';
+import '../core/errors/error_reporter.dart';
 import '../core/storage/key_value_store.dart';
 import 'app.dart';
 
@@ -12,10 +15,8 @@ import 'app.dart';
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  FlutterError.onError = (details) {
-    FlutterError.presentError(details);
-    // Hook a crash reporter in here (e.g. Crashlytics/Sentry) when added.
-  };
+  // Until the reporter is ready: print only.
+  FlutterError.onError = FlutterError.presentError;
   PlatformDispatcher.instance.onError = (error, stack) {
     debugPrint('Uncaught error: $error\n$stack');
     return true;
@@ -24,13 +25,41 @@ Future<void> bootstrap() async {
   // Date symbols for `intl` (English and Amharic; Oromo uses built-in names).
   await initializeDateFormatting();
   final keyValueStore = await SharedPreferencesStore.create();
+  final appInfo = await _readAppInfo();
+
+  final container = ProviderContainer(
+    // Errors surface immediately; screens offer an explicit retry.
+    retry: (_, _) => null,
+    overrides: [
+      keyValueStoreProvider.overrideWithValue(keyValueStore),
+      appInfoProvider.overrideWithValue(appInfo),
+    ],
+  );
+
+  // Unexpected errors go to the backend (see ErrorReporter).
+  final reporter = container.read(errorReporterProvider);
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    reporter.reportFlutterError(details);
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    debugPrint('Uncaught error: $error\n$stack');
+    reporter.report(error, stack, fatal: true);
+    return true;
+  };
 
   runApp(
-    ProviderScope(
-      // Errors surface immediately; screens offer an explicit retry.
-      retry: (_, _) => null,
-      overrides: [keyValueStoreProvider.overrideWithValue(keyValueStore)],
-      child: const AbbAbiyoApp(),
-    ),
+    UncontrolledProviderScope(container: container, child: const AbbAbiyoApp()),
   );
+
+  // Reports kept from earlier sessions (sent while the app starts).
+  unawaited(reporter.flushQueue());
+}
+
+Future<AppInfo> _readAppInfo() async {
+  try {
+    return AppInfo.fromPackageInfo(await PackageInfo.fromPlatform());
+  } on Object {
+    return AppInfo.unknown;
+  }
 }

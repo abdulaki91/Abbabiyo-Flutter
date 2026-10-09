@@ -2,8 +2,26 @@ import axios from "axios";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { UserModel } from "../models/index.js";
 import { GEMINI_API_KEY } from "../config/constants.js";
+import { AppError, ERROR_CODES } from "../utils/appError.js";
 
 const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
+
+/**
+ * GET with two retries (after 1 s and 2 s) on network errors and 5xx
+ * answers: Open-Meteo occasionally answers 503 for a moment.
+ */
+const getWithRetries = async (url, options, attempts = 3) => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await axios.get(url, options);
+    } catch (error) {
+      const status = error.response?.status;
+      const transient = status === undefined || status >= 500;
+      if (!transient || attempt >= attempts) throw error;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+    }
+  }
+};
 
 const RecommendationService = {
   /**
@@ -11,13 +29,13 @@ const RecommendationService = {
    */
   async getRecommendations(farmerId, farmId, language = "en") {
     if (!farmerId || !farmId) {
-      throw new Error("Farmer ID and Farm ID are required");
+      throw AppError.validation("Farmer ID and Farm ID are required");
     }
 
     // Get farmer with farm locations
     const farmer = await UserModel.findByIdWithFarmLocations(farmerId);
     if (!farmer) {
-      throw new Error("Farmer not found");
+      throw AppError.notFound("Farmer not found");
     }
 
     // Find the specific farm
@@ -25,17 +43,19 @@ const RecommendationService = {
     const farm = farmer.farmLocations.find((f) => f.id === farmIdInt);
 
     if (!farm) {
-      throw new Error(`Farm location with ID ${farmId} not found`);
+      throw AppError.notFound(`Farm location with ID ${farmId} not found`);
     }
 
     if (farm.lat == null || farm.lon == null) {
-      throw new Error(
+      throw new AppError(
         "Farm location coordinates are missing. Please update the farm location with valid coordinates.",
+        400,
+        ERROR_CODES.FARM_COORDINATES_MISSING,
       );
     }
 
     // Get weather forecast
-    const forecastRes = await axios.get(
+    const forecastRes = await getWithRetries(
       "https://api.open-meteo.com/v1/forecast",
       {
         params: {
@@ -46,6 +66,7 @@ const RecommendationService = {
           forecast_days: 16,
           timezone: "auto",
         },
+        timeout: 15000,
       },
     );
 

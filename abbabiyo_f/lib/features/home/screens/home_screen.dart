@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/update/update_widgets.dart';
 import '../../../core/widgets/layout.dart';
 import '../../community/providers/community_providers.dart';
 import '../../farms/providers/farms_providers.dart';
@@ -49,6 +50,7 @@ class HomeScreen extends ConsumerWidget {
                   children: [
                     const HomeHeader(),
                     const SizedBox(height: AppSpacing.xl),
+                    const UpdateAvailableBanner(),
                     const WeatherSummaryCard(),
                     SectionHeader(title: context.l10n.homeQuickActions),
                     const QuickActionsGrid(),

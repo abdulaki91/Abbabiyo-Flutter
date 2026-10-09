@@ -6,6 +6,11 @@ import {
   updateExpoPushToken,
   deleteAccount,
 } from "../controllers/user.controller.js";
+import {
+  getBlockedUsers,
+  blockUser,
+  unblockUser,
+} from "../controllers/moderation.controller.js";
 import { authenticateUser } from "../middleware/auth.middleware.js";
 import { upload } from "../middleware/upload.middleware.js";
 
@@ -21,5 +26,10 @@ router.put(
 router.put("/change-password", authenticateUser, changePassword);
 router.post("/push-token", authenticateUser, updateExpoPushToken);
 router.delete("/account", authenticateUser, deleteAccount);
+
+// Blocking (the blocked user's posts and comments are hidden from the caller)
+router.get("/blocked", authenticateUser, getBlockedUsers);
+router.post("/:userId/block", authenticateUser, blockUser);
+router.delete("/:userId/block", authenticateUser, unblockUser);
 
 export default router;

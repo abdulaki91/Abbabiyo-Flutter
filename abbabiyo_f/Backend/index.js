@@ -4,9 +4,12 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import app from "./src/app.js";
+import { checkConfig } from "./src/config/checkConfig.js";
 import { connectDB, pool } from "./src/config/database.js";
 import { initializeSocket } from "./src/events/socket.js";
 import logger from "./src/utils/logger.js";
+
+checkConfig();
 
 const server = http.createServer(app);
 
