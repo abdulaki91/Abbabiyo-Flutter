@@ -131,7 +131,7 @@ flutter build ipa --release --obfuscate --split-debug-info=build/symbols/ios-<na
    - at least 2 phone screenshots;
    - a short description (80 characters) and a full description.
 
-   Material from the earlier React Native project may help (`Abbabiyo-Mobile-App/Frontend/store-listing-content.md`).
+   The icon, feature graphic and listing text are in `store-listing/`, which also covers publishing on APKPure. Don't reuse the React Native project's `store-listing-content.md`: it lists features this app doesn't have (offline mode, voice, market prices).
 
 ### App content forms
 

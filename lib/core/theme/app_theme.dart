@@ -21,6 +21,10 @@ abstract final class AppTheme {
     final geometry = Typography.material2021(colorScheme: scheme).englishLike;
     final text = _textTheme(geometry.merge(base.textTheme), scheme);
     final isDark = scheme.brightness == Brightness.dark;
+    // Shapes are shared by both themes: soft, rounded cards and pill
+    // buttons. Light surfaces are white on cream with soft shadows (see
+    // AppCard); dark surfaces keep their tonal colors and outlines.
+    const pill = StadiumBorder();
 
     return base.copyWith(
       textTheme: text,
@@ -33,7 +37,7 @@ abstract final class AppTheme {
         foregroundColor: scheme.onSurface,
         surfaceTintColor: scheme.surfaceTint,
         elevation: 0,
-        scrolledUnderElevation: 2,
+        scrolledUnderElevation: isDark ? 2 : 0,
         centerTitle: false,
         titleTextStyle: text.titleLarge,
         systemOverlayStyle: isDark
@@ -41,25 +45,30 @@ abstract final class AppTheme {
             : SystemUiOverlayStyle.dark,
       ),
       cardTheme: CardThemeData(
-        color: scheme.surfaceContainerLow,
+        color: isDark
+            ? scheme.surfaceContainerLow
+            : scheme.surfaceContainerLowest,
         elevation: 0,
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.xlAll),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: const Size(64, 52),
-          shape: const RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
+          minimumSize: const Size(64, 54),
+          shape: pill,
           textStyle: text.labelLarge,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(64, 52),
-          shape: const RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
-          side: BorderSide(color: scheme.outlineVariant),
+          minimumSize: const Size(64, 54),
+          shape: pill,
+          backgroundColor: isDark ? null : scheme.surfaceContainerLowest,
+          side: BorderSide(
+            color: isDark ? scheme.outlineVariant : scheme.outline,
+          ),
           textStyle: text.labelLarge,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
         ),
@@ -67,37 +76,46 @@ abstract final class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           minimumSize: const Size(48, 48),
-          shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
+          shape: pill,
           textStyle: text.labelLarge,
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          shape: pill,
+          backgroundColor: isDark ? null : scheme.surfaceContainerLowest,
+          selectedBackgroundColor: scheme.primaryContainer,
+          selectedForegroundColor: scheme.onPrimaryContainer,
+          side: BorderSide(color: scheme.outlineVariant),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: scheme.surfaceContainerHighest.withValues(
-          alpha: isDark ? 0.6 : 0.5,
-        ),
+        fillColor: isDark
+            ? scheme.surfaceContainerHighest.withValues(alpha: 0.6)
+            : scheme.surfaceContainerLowest,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.lg,
+          horizontal: AppSpacing.xl,
           vertical: AppSpacing.lg,
         ),
         border: const OutlineInputBorder(
-          borderRadius: AppRadius.mdAll,
+          borderRadius: AppRadius.lgAll,
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: AppRadius.mdAll,
+          borderRadius: AppRadius.lgAll,
           borderSide: BorderSide(color: scheme.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: AppRadius.mdAll,
+          borderRadius: AppRadius.lgAll,
           borderSide: BorderSide(color: scheme.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: AppRadius.mdAll,
+          borderRadius: AppRadius.lgAll,
           borderSide: BorderSide(color: scheme.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: AppRadius.mdAll,
+          borderRadius: AppRadius.lgAll,
           borderSide: BorderSide(color: scheme.error, width: 2),
         ),
         errorMaxLines: 3,
@@ -105,24 +123,31 @@ abstract final class AppTheme {
       ),
       chipTheme: ChipThemeData(
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.pillAll),
-        side: BorderSide(color: scheme.outlineVariant),
+        side: isDark
+            ? BorderSide(color: scheme.outlineVariant)
+            : BorderSide.none,
+        backgroundColor: isDark ? null : scheme.surfaceContainer,
+        selectedColor: scheme.primaryContainer,
         labelStyle: text.labelLarge,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       ),
-      // Main navigation in the brand colors (navy + gold, like the logo) in
-      // both themes. Read by AppNavigationBar and NavigationRail.
+      // Main navigation. Dark: the brand colors (navy + gold, like the logo).
+      // Light: a white dock with a coral pill. Read by AppNavigationBar and
+      // NavigationRail.
       navigationBarTheme: NavigationBarThemeData(
         height: 68,
-        backgroundColor: AppColors.brandNavy,
-        indicatorColor: AppColors.brandGold,
-        shadowColor: AppColors.brandNavy,
+        backgroundColor: isDark
+            ? AppColors.brandNavy
+            : scheme.surfaceContainerLowest,
+        indicatorColor: isDark ? AppColors.brandGold : scheme.primary,
+        shadowColor: isDark ? AppColors.brandNavy : scheme.shadow,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             size: 24,
             color: states.contains(WidgetState.selected)
-                ? AppColors.brandNavy
-                : _navUnselected,
+                ? (isDark ? AppColors.brandNavy : scheme.onPrimary)
+                : (isDark ? _navUnselected : scheme.onSurfaceVariant),
           ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -131,46 +156,59 @@ abstract final class AppTheme {
             fontSize: 11.5,
             letterSpacing: 0.2,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? AppColors.brandGold : _navUnselected,
+            color: selected
+                ? (isDark ? AppColors.brandGold : scheme.primary)
+                : (isDark ? _navUnselected : scheme.onSurfaceVariant),
           );
         }),
       ),
       navigationRailTheme: NavigationRailThemeData(
-        backgroundColor: AppColors.brandNavy,
-        indicatorColor: AppColors.brandGold,
-        selectedIconTheme: const IconThemeData(color: AppColors.brandNavy),
-        unselectedIconTheme: const IconThemeData(color: _navUnselected),
+        backgroundColor: isDark
+            ? AppColors.brandNavy
+            : scheme.surfaceContainerLowest,
+        indicatorColor: isDark ? AppColors.brandGold : scheme.primary,
+        selectedIconTheme: IconThemeData(
+          color: isDark ? AppColors.brandNavy : scheme.onPrimary,
+        ),
+        unselectedIconTheme: IconThemeData(
+          color: isDark ? _navUnselected : scheme.onSurfaceVariant,
+        ),
         selectedLabelTextStyle: text.labelMedium?.copyWith(
           fontWeight: FontWeight.w700,
-          color: AppColors.brandGold,
+          color: isDark ? AppColors.brandGold : scheme.primary,
         ),
         unselectedLabelTextStyle: text.labelMedium?.copyWith(
-          color: _navUnselected,
+          color: isDark ? _navUnselected : scheme.onSurfaceVariant,
         ),
         labelType: NavigationRailLabelType.all,
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: scheme.primaryContainer,
         foregroundColor: scheme.onPrimaryContainer,
-        elevation: 2,
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
+        elevation: isDark ? 2 : 4,
+        highlightElevation: isDark ? 4 : 6,
+        shape: pill,
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: scheme.surfaceContainerLow,
+        backgroundColor: isDark
+            ? scheme.surfaceContainerLow
+            : scheme.surfaceContainerLowest,
         showDragHandle: true,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
-            top: Radius.circular(AppRadius.xl),
+            top: Radius.circular(AppRadius.xxl),
           ),
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: scheme.surfaceContainerHigh,
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.xlAll),
+        backgroundColor: isDark
+            ? scheme.surfaceContainerHigh
+            : scheme.surfaceContainerLowest,
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.xxlAll),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
         backgroundColor: scheme.inverseSurface,
         contentTextStyle: text.bodyMedium?.copyWith(
           color: scheme.onInverseSurface,

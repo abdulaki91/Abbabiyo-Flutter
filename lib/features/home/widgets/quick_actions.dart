@@ -4,6 +4,7 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/extensions.dart';
+import '../../../core/widgets/layout.dart';
 
 /// Grid of shortcuts to the main features.
 class QuickActionsGrid extends StatelessWidget {
@@ -102,37 +103,45 @@ class _ActionTile extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
-      child: Material(
-        color: context.colors.surfaceContainerLow,
-        borderRadius: AppRadius.lgAll,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: AppRadius.lgAll,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppSpacing.md,
-              horizontal: AppSpacing.xs,
-            ),
-            child: Column(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.14),
-                    shape: BoxShape.circle,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: AppRadius.xlAll,
+          boxShadow: AppCard.softShadow(context),
+        ),
+        child: Material(
+          color: context.isDarkMode
+              ? context.colors.surfaceContainerLow
+              : context.colors.surfaceContainerLowest,
+          borderRadius: AppRadius.xlAll,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: AppRadius.xlAll,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: AppSpacing.md,
+                horizontal: AppSpacing.xs,
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.14),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(icon, color: color),
                   ),
-                  child: Icon(icon, color: color),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.textTheme.labelMedium,
-                ),
-              ],
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.labelMedium,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

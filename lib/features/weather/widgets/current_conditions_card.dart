@@ -22,7 +22,7 @@ class CurrentConditionsCard extends ConsumerWidget {
     final current = forecast.current;
     final today = forecast.today;
     final textTheme = context.textTheme;
-    const onSky = Colors.white;
+    final onSky = context.semanticColors.onWeatherGradient;
 
     return Semantics(
       container: true,
@@ -45,7 +45,7 @@ class CurrentConditionsCard extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.place_rounded, color: onSky, size: 18),
+                  Icon(Icons.place_rounded, color: onSky, size: 18),
                   const SizedBox(width: AppSpacing.xs),
                   Expanded(
                     child: Text(
@@ -114,7 +114,9 @@ class CurrentConditionsCard extends ConsumerWidget {
                   horizontal: AppSpacing.sm,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.16),
+                  color: Colors.white.withValues(
+                    alpha: context.isDarkMode ? 0.16 : 0.5,
+                  ),
                   borderRadius: AppRadius.lgAll,
                 ),
                 child: Row(
@@ -172,7 +174,7 @@ class _Metric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const onSky = Colors.white;
+    final onSky = context.semanticColors.onWeatherGradient;
     final textTheme = context.textTheme;
     return Expanded(
       child: Column(
@@ -186,11 +188,7 @@ class _Metric extends StatelessWidget {
                 Transform.rotate(
                   // Arrow points where the wind blows to.
                   angle: (direction! + 180) * math.pi / 180,
-                  child: const Icon(
-                    Icons.navigation_rounded,
-                    size: 14,
-                    color: onSky,
-                  ),
+                  child: Icon(Icons.navigation_rounded, size: 14, color: onSky),
                 ),
               ],
             ],

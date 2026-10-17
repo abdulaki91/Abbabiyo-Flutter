@@ -67,7 +67,7 @@ final class AppConfig {
   String get termsUrl => '${_trimTrailingSlash(apiBaseUrl)}/terms';
 
   /// The hosted backend (Backend/ deployed on cPanel).
-  static const productionApiBaseUrl = 'https://abbabiyobackflut.abdulaki.com';
+  static const productionApiBaseUrl = 'https://abbabiyo-backe.abdulaki.com';
 
   static String _trimTrailingSlash(String value) =>
       value.endsWith('/') ? value.substring(0, value.length - 1) : value;

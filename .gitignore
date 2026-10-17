@@ -49,3 +49,8 @@ app.*.map.json
 
 # Release builds and their debug symbols (docs/RELEASE.md)
 /dist/
+
+# Temporary, on the server only: a stuck Node.js process still reads
+# abbabiyo_f/Backend/public and uploads from before the repo was flattened.
+# Remove this entry (and the folder) once the host has restarted the app.
+/abbabiyo_f/

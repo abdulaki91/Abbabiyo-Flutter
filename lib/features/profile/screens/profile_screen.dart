@@ -210,7 +210,7 @@ class _ProfileHeader extends ConsumerWidget {
     final l10n = context.l10n;
     final formatters = ref.watch(formattersProvider);
     final textTheme = context.textTheme;
-    const onBrand = Colors.white;
+    final onBrand = context.semanticColors.onBrandGradient;
     final createdAt = user.createdAt;
 
     return Container(
@@ -235,7 +235,7 @@ class _ProfileHeader extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(3),
                 decoration: const BoxDecoration(
-                  color: onBrand,
+                  color: Colors.white,
                   shape: BoxShape.circle,
                 ),
                 child: UserAvatar(

@@ -21,27 +21,34 @@ final class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     required this.severityMedium,
     required this.severityHigh,
     required this.weatherGradient,
+    required this.onWeatherGradient,
     required this.brandGradient,
+    required this.onBrandGradient,
+    required this.cardShadow,
   });
 
   static const light = AppSemanticColors(
-    success: Color(0xFF1E7B47),
+    success: Color(0xFF2E7D55),
     onSuccess: Color(0xFFFFFFFF),
-    successContainer: Color(0xFFC9F0D6),
-    onSuccessContainer: Color(0xFF00210F),
+    successContainer: Color(0xFFD3EFDF),
+    onSuccessContainer: Color(0xFF163B27),
     warning: Color(0xFF9A5800),
     onWarning: Color(0xFFFFFFFF),
-    warningContainer: Color(0xFFFFDCBC),
+    warningContainer: Color(0xFFFFE3C2),
     onWarningContainer: Color(0xFF2F1500),
-    info: Color(0xFF1F6FB2),
+    info: Color(0xFF3D6E9E),
     onInfo: Color(0xFFFFFFFF),
-    infoContainer: Color(0xFFD3E4FF),
-    onInfoContainer: Color(0xFF001C38),
+    infoContainer: Color(0xFFD6E6F6),
+    onInfoContainer: Color(0xFF15314F),
     severityLow: Color(0xFF2E9E5E),
     severityMedium: Color(0xFFD08A00),
     severityHigh: Color(0xFFC62828),
-    weatherGradient: [Color(0xFF4FA3E0), Color(0xFF2B6CB0)],
-    brandGradient: [Color(0xFF1E7B47), Color(0xFF2E9E5E)],
+    // Pastel sky and peach, with dark text (as in soft pastel designs).
+    weatherGradient: [Color(0xFFDDEDFA), Color(0xFFB7D2EC)],
+    onWeatherGradient: Color(0xFF1F3550),
+    brandGradient: [Color(0xFFFFE6D7), Color(0xFFFBC4A6)],
+    onBrandGradient: Color(0xFF4A2414),
+    cardShadow: Color(0x249A5B3A),
   );
 
   static const dark = AppSemanticColors(
@@ -61,7 +68,11 @@ final class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     severityMedium: Color(0xFFFFB95C),
     severityHigh: Color(0xFFFF8A80),
     weatherGradient: [Color(0xFF1E3A5F), Color(0xFF0F2238)],
+    onWeatherGradient: Color(0xFFFFFFFF),
     brandGradient: [Color(0xFF0F3D24), Color(0xFF1E5B37)],
+    onBrandGradient: Color(0xFFFFFFFF),
+    // Dark cards use an outline instead of a shadow.
+    cardShadow: Color(0x00000000),
   );
 
   final Color success;
@@ -80,11 +91,16 @@ final class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   final Color severityMedium;
   final Color severityHigh;
 
-  /// Sky gradient for weather hero cards (white text on top).
+  /// Sky gradient for weather hero cards, with [onWeatherGradient] text.
   final List<Color> weatherGradient;
+  final Color onWeatherGradient;
 
-  /// Green brand gradient for hero headers (white text on top).
+  /// Brand gradient for hero headers, with [onBrandGradient] text.
   final List<Color> brandGradient;
+  final Color onBrandGradient;
+
+  /// Soft shadow under cards (transparent where cards are outlined).
+  final Color cardShadow;
 
   @override
   AppSemanticColors copyWith({
@@ -104,7 +120,10 @@ final class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     Color? severityMedium,
     Color? severityHigh,
     List<Color>? weatherGradient,
+    Color? onWeatherGradient,
     List<Color>? brandGradient,
+    Color? onBrandGradient,
+    Color? cardShadow,
   }) {
     return AppSemanticColors(
       success: success ?? this.success,
@@ -123,7 +142,10 @@ final class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
       severityMedium: severityMedium ?? this.severityMedium,
       severityHigh: severityHigh ?? this.severityHigh,
       weatherGradient: weatherGradient ?? this.weatherGradient,
+      onWeatherGradient: onWeatherGradient ?? this.onWeatherGradient,
       brandGradient: brandGradient ?? this.brandGradient,
+      onBrandGradient: onBrandGradient ?? this.onBrandGradient,
+      cardShadow: cardShadow ?? this.cardShadow,
     );
   }
 
@@ -151,7 +173,10 @@ final class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
       severityMedium: mix(severityMedium, other.severityMedium),
       severityHigh: mix(severityHigh, other.severityHigh),
       weatherGradient: mixAll(weatherGradient, other.weatherGradient),
+      onWeatherGradient: mix(onWeatherGradient, other.onWeatherGradient),
       brandGradient: mixAll(brandGradient, other.brandGradient),
+      onBrandGradient: mix(onBrandGradient, other.onBrandGradient),
+      cardShadow: mix(cardShadow, other.cardShadow),
     );
   }
 }

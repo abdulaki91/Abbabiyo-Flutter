@@ -97,7 +97,7 @@ class _Summary extends ConsumerWidget {
     final current = forecast.current;
     final today = forecast.today;
     final textTheme = context.textTheme;
-    const onSky = Colors.white;
+    final onSky = context.semanticColors.onWeatherGradient;
     final secondary = onSky.withValues(alpha: 0.85);
 
     return Semantics(
@@ -127,7 +127,7 @@ class _Summary extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.place_rounded, size: 16, color: onSky),
+                        Icon(Icons.place_rounded, size: 16, color: onSky),
                         const SizedBox(width: AppSpacing.xs),
                         Expanded(
                           child: Text(
@@ -233,7 +233,7 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const onSky = Colors.white;
+    final onSky = context.semanticColors.onWeatherGradient;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

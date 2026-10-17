@@ -55,15 +55,18 @@ class AppNavigationBar extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: [Color.lerp(background, Colors.white, 0.07)!, background],
           ),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: isDark ? 0.12 : 0.06),
-          ),
+          // Dark: a navy dock with a faint light edge. Light: a white dock
+          // that floats on a soft warm shadow.
+          border: isDark
+              ? Border.all(color: Colors.white.withValues(alpha: 0.12))
+              : null,
           boxShadow: [
             BoxShadow(
               color: (theme.shadowColor ?? background).withValues(
-                alpha: isDark ? 0.5 : 0.3,
+                alpha: isDark ? 0.5 : 0.16,
               ),
-              blurRadius: 24,
+              blurRadius: isDark ? 24 : 28,
+              spreadRadius: isDark ? 0 : -4,
               offset: const Offset(0, 10),
             ),
           ],

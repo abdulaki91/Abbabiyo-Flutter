@@ -121,11 +121,15 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final card = Card(
-      color: color ?? (outlined ? colors.surface : null),
-      shape: outlined
+    final isDark = context.isDarkMode;
+    // Dark: tonal or outlined cards. Light: white cards floating on the cream
+    // background with a soft shadow (outlined cards look the same).
+    final bordered = outlined && isDark;
+    Widget card = Card(
+      color: color ?? (bordered ? colors.surface : null),
+      shape: bordered
           ? RoundedRectangleBorder(
-              borderRadius: AppRadius.lgAll,
+              borderRadius: AppRadius.xlAll,
               side: BorderSide(color: colors.outlineVariant),
             )
           : null,
@@ -134,8 +138,31 @@ class AppCard extends StatelessWidget {
         child: Padding(padding: padding, child: child),
       ),
     );
+    if (!isDark) {
+      card = DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: AppRadius.xlAll,
+          boxShadow: softShadow(context),
+        ),
+        child: card,
+      );
+    }
     if (semanticLabel == null) return card;
     return Semantics(button: onTap != null, label: semanticLabel, child: card);
+  }
+
+  /// The soft shadow under light-theme cards (none in the dark theme).
+  static List<BoxShadow> softShadow(BuildContext context) {
+    final color = context.semanticColors.cardShadow;
+    if (color.a == 0) return const [];
+    return [
+      BoxShadow(
+        color: color,
+        blurRadius: 24,
+        spreadRadius: -6,
+        offset: const Offset(0, 10),
+      ),
+    ];
   }
 }
 
