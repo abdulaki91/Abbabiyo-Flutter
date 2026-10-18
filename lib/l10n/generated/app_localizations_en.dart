@@ -1614,4 +1614,301 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidelinesAgree => 'I agree';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String get shareSheetTitle => 'Share';
+
+  @override
+  String get shareFormatText => 'Text';
+
+  @override
+  String get shareFormatImage => 'Image';
+
+  @override
+  String get shareTelegram => 'Telegram';
+
+  @override
+  String get shareWhatsApp => 'WhatsApp';
+
+  @override
+  String get shareSms => 'SMS';
+
+  @override
+  String get shareMoreApps => 'More apps';
+
+  @override
+  String get shareImageButton => 'Share image';
+
+  @override
+  String get shareImageHint =>
+      'Pick Telegram, WhatsApp or another app in the next step.';
+
+  @override
+  String get shareFailed => 'Couldn\'t share. Please try again.';
+
+  @override
+  String shareFooter(String url) {
+    return 'Sent from AbbAbiyo, the free AI farming assistant: $url';
+  }
+
+  @override
+  String get shareGetApp => 'Get AbbAbiyo free on Google Play';
+
+  @override
+  String get shareAiDisclaimer =>
+      'AI advice. Check with your local extension officer before using any chemical.';
+
+  @override
+  String get shareKindDiagnosis => 'Crop diagnosis';
+
+  @override
+  String get shareKindTreatment => 'Treatment';
+
+  @override
+  String get shareKindAnswer => 'Answer from AbbAbiyo AI';
+
+  @override
+  String shareQuestion(String question) {
+    return 'Question: $question';
+  }
+
+  @override
+  String shareConfidence(String percent) {
+    return 'Confidence: $percent';
+  }
+
+  @override
+  String get widgetSignedOut =>
+      'Sign in to AbbAbiyo to see your farm\'s weather here.';
+
+  @override
+  String get widgetOutOfDate =>
+      'This weather is out of date. Tap ↻ to update it.';
+
+  @override
+  String get calculatorTitle => 'Fertilizer & seed calculator';
+
+  @override
+  String get calculatorShortcutSubtitle =>
+      'Urea, NPS and seed for your field, from Ministry of Agriculture rates';
+
+  @override
+  String get calculatorCrop => 'Crop';
+
+  @override
+  String get calculatorFieldSize => 'Field size';
+
+  @override
+  String get calculatorAreaLabel => 'Size';
+
+  @override
+  String get calculatorHectares => 'Hectares';
+
+  @override
+  String get calculatorTimad => 'Timad';
+
+  @override
+  String get calculatorTimadNote =>
+      '1 timad is counted as ¼ hectare. Timad size differs between areas. If yours is different, enter the size in hectares.';
+
+  @override
+  String get calculatorAreaInvalid => 'Enter a size greater than 0.';
+
+  @override
+  String calculatorAreaTooLarge(String max) {
+    return 'Enter a size up to $max.';
+  }
+
+  @override
+  String get calculatorFieldCondition => 'Your field';
+
+  @override
+  String get calculatorSeedType => 'Sowing method or seed size';
+
+  @override
+  String get calculatorEnterArea =>
+      'Enter your field size to see how much you need.';
+
+  @override
+  String get calculatorResultsTitle => 'What you need';
+
+  @override
+  String get calculatorSeed => 'Seed';
+
+  @override
+  String get calculatorNps => 'NPS fertilizer';
+
+  @override
+  String get calculatorUrea => 'Urea fertilizer';
+
+  @override
+  String calculatorKg(String amount) {
+    return '$amount kg';
+  }
+
+  @override
+  String calculatorGrams(String amount) {
+    return '$amount g';
+  }
+
+  @override
+  String calculatorKgPerHectare(String amount) {
+    return '$amount kg per hectare';
+  }
+
+  @override
+  String calculatorBags(String count) {
+    return 'About $count bags of 50 kg';
+  }
+
+  @override
+  String get calculatorUreaNotNeeded => 'Not needed for this crop';
+
+  @override
+  String get calculatorWhenToApply => 'When to apply';
+
+  @override
+  String calculatorSourceLabel(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get calculatorDisclaimer =>
+      'These are the Ministry of Agriculture\'s general rates for areas without a local recommendation. If your woreda has a soil-test recommendation, or your extension officer gives you different rates, use those.';
+
+  @override
+  String get cropTeff => 'Teff';
+
+  @override
+  String get cropWheat => 'Wheat';
+
+  @override
+  String get cropMaize => 'Maize';
+
+  @override
+  String get cropSorghum => 'Sorghum';
+
+  @override
+  String get cropFabaBean => 'Faba bean';
+
+  @override
+  String get cropFieldPea => 'Field pea';
+
+  @override
+  String get cropChickpea => 'Chickpea';
+
+  @override
+  String get cropLentil => 'Lentil';
+
+  @override
+  String get cropHaricotBean => 'Haricot bean';
+
+  @override
+  String get calcTeffBlackSoil => 'Black (koticha) or alluvial soil';
+
+  @override
+  String get calcTeffRedSoil => 'Red or gombore soil';
+
+  @override
+  String get calcTeffAfterPulse =>
+      'After a pulse crop such as faba bean or field pea, with its stubble left in the field';
+
+  @override
+  String get calcWheatBlackSoil => 'Black (koticha) soil, sown on broad beds';
+
+  @override
+  String get calcWheatRedSoil => 'Red (light) soil, sown in rows';
+
+  @override
+  String get calcMaizeOromiaSouth =>
+      'Enough rain, mid-altitude or lowland, in Oromia or the southern regions';
+
+  @override
+  String get calcMaizeAmhara =>
+      'Enough rain, mid-altitude or lowland, in Amhara';
+
+  @override
+  String get calcMaizeDryAreas => 'Low-rainfall areas';
+
+  @override
+  String get calcFabaMostSoils => 'Most soils';
+
+  @override
+  String get calcFabaAcidSoil =>
+      'Acidic soil, as around Welmera or Debre Markos';
+
+  @override
+  String get calcTeffHandSowing => 'Broadcast, or sown in rows by hand';
+
+  @override
+  String get calcTeffRowPlanter => 'Sown with a row planter machine';
+
+  @override
+  String get calcSmallSeeds => 'Small-seeded variety';
+
+  @override
+  String get calcMediumSeeds => 'Medium-seeded variety';
+
+  @override
+  String get calcLargeSeeds => 'Large-seeded variety';
+
+  @override
+  String get calcMediumOrLargeSeeds => 'Medium- or large-seeded variety';
+
+  @override
+  String get calcSourceTeff =>
+      'Ministry of Agriculture, Teff Production Package (February 2024)';
+
+  @override
+  String get calcSourceMaize =>
+      'Ministry of Agriculture, Rain-fed and Irrigated Maize Production Package (September 2023)';
+
+  @override
+  String get calcSourceSorghum =>
+      'Ministry of Agriculture, Sorghum Production Manual (February 2024)';
+
+  @override
+  String get calcSourcePulses =>
+      'Ministry of Agriculture, Pulse Crops Production Package (February 2024)';
+
+  @override
+  String get calcSourceCropPackage =>
+      'Ministry of Agriculture and Livestock Resources, Crop Production Package (June 2018)';
+
+  @override
+  String get calcTimingTeff =>
+      'Put all the NPS in the furrow at sowing. Give half the urea 15–18 days after the teff comes up, after the first weeding, and the other half 35–40 days after it comes up.';
+
+  @override
+  String get calcTimingWheat =>
+      'Put all the NPS in at sowing. Give one third of the urea at sowing, and two thirds 30–35 days after sowing, after weeding.';
+
+  @override
+  String get calcTimingMaize =>
+      'Put all the NPS in at sowing, beside the seed without touching it. Medium and late varieties: one third of the urea 20–25 days after sowing and two thirds at 40–45 days. Early varieties in low-rainfall areas: half at 20–25 days and half at 40–45 days. Weed before adding urea, and add it only when the soil is moist.';
+
+  @override
+  String get calcTimingSorghum =>
+      'Put all the NPS in at sowing. When the soil is moist, give half the urea at sowing and half after the second weeding, 35–40 days later.';
+
+  @override
+  String get calcTimingPulse =>
+      'Put all the NPS in at sowing. Pulses make their own nitrogen, so they usually don\'t need urea.';
+
+  @override
+  String calcExtraUreaFabaBean(String amount) {
+    return 'On very poor soil, if the crop looks weak, you can add $amount of urea at the first cultivation, about 4 weeks after it comes up.';
+  }
+
+  @override
+  String calcExtraUreaHaricotBean(String amount) {
+    return 'On very poor soil sown without inoculant (rhizobium), if the leaves turn yellow, add $amount of urea 15–21 days after sowing.';
+  }
+
+  @override
+  String get calcTimingPulseLowFertility =>
+      'The Ministry gives this NPS rate for low-fertility soils. Put all of it in at sowing. Pulses make their own nitrogen, so they usually don\'t need urea.';
 }

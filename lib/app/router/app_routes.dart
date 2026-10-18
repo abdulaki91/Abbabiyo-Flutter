@@ -34,6 +34,7 @@ abstract final class AppRoutes {
   static String treatment(String diagnosisId, int index) =>
       '/treatments/$diagnosisId/$index';
   static const weather = '/weather';
+  static const calculator = '/calculator';
   static const notifications = '/notifications';
   static const chats = '/chats';
   static const newPost = '/posts/new';
@@ -88,6 +89,7 @@ extension AppNavigation on BuildContext {
   Future<void> pushTreatment(String diagnosisId, int index) =>
       push(AppRoutes.treatment(diagnosisId, index));
   Future<void> pushWeather() => push(AppRoutes.weather);
+  Future<void> pushCalculator() => push(AppRoutes.calculator);
   Future<void> pushNotifications() => push(AppRoutes.notifications);
   Future<void> pushChatHistory() => push(AppRoutes.chats);
   Future<void> pushNewPost() => push(AppRoutes.newPost);

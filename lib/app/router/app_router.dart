@@ -11,6 +11,7 @@ import '../../features/auth/screens/register_screen.dart';
 import '../../features/auth/screens/reset_password_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
 import '../../features/auth/screens/welcome_screen.dart';
+import '../../features/calculator/screens/fertilizer_calculator_screen.dart';
 import '../../features/chat/screens/chat_history_screen.dart';
 import '../../features/chat/screens/chat_screen.dart';
 import '../../features/community/screens/community_screen.dart';
@@ -190,6 +191,10 @@ final _routes = <RouteBase>[
     ],
   ),
   GoRoute(path: AppRoutes.weather, builder: (_, _) => const WeatherScreen()),
+  GoRoute(
+    path: AppRoutes.calculator,
+    builder: (_, _) => const FertilizerCalculatorScreen(),
+  ),
   GoRoute(
     path: AppRoutes.notifications,
     builder: (_, _) => const NotificationsScreen(),

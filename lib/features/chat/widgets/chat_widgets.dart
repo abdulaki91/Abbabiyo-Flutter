@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/share/share_sheet.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/extensions.dart';
 import '../../../core/utils/formatters.dart';
@@ -11,6 +12,7 @@ import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/images.dart';
 import '../../../core/widgets/simple_markdown.dart';
 import '../models/chat_models.dart';
+import 'chat_share.dart';
 
 /// Circular AbbAbiyo AI avatar.
 class AiAvatar extends StatelessWidget {
@@ -33,10 +35,18 @@ class AiAvatar extends StatelessWidget {
 
 /// A chat message bubble (user right, assistant left).
 class MessageBubble extends ConsumerWidget {
-  const MessageBubble({super.key, required this.message, this.onRetry});
+  const MessageBubble({
+    super.key,
+    required this.message,
+    this.onRetry,
+    this.question,
+  });
 
   final ChatMessage message;
   final VoidCallback? onRetry;
+
+  /// For answers: the question it answers, included when shared.
+  final String? question;
 
   Future<void> _copy(BuildContext context) async {
     await Clipboard.setData(ClipboardData(text: message.text));
@@ -140,7 +150,7 @@ class MessageBubble extends ConsumerWidget {
                             color: colors.onSurfaceVariant,
                           ),
                         ),
-                      if (!isUser)
+                      if (!isUser) ...[
                         IconButton(
                           tooltip: l10n.chatCopy,
                           iconSize: 16,
@@ -148,6 +158,21 @@ class MessageBubble extends ConsumerWidget {
                           onPressed: () => _copy(context),
                           icon: const Icon(Icons.copy_rounded),
                         ),
+                        IconButton(
+                          tooltip: l10n.shareAction,
+                          iconSize: 16,
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => showShareSheet(
+                            context,
+                            chatAnswerShareContent(
+                              message,
+                              l10n,
+                              question: question,
+                            ),
+                          ),
+                          icon: const Icon(Icons.share_rounded),
+                        ),
+                      ],
                     ],
                   ),
                 ],

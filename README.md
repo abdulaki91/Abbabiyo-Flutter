@@ -8,7 +8,10 @@ AbbAbiyo is an AI-powered agricultural assistant for Ethiopian farmers, in **Afa
 | Home dashboard | Greeting, local weather, Ethiopian season, quick actions, AI farming recommendations, recent activity |
 | AI crop disease detection | Take or choose a maize leaf photo → disease, confidence, description, treatment and prevention advice, history |
 | Treatments | Recommended medicines with usage text, related disease, farming advice and pesticide-safety warnings |
+| Sharing | Share a diagnosis, treatment or AI answer to Telegram, WhatsApp or SMS, as text or as an image card, with the app's Play Store link |
 | Weather | Current conditions, 24-hour and 14-day forecasts, season tips, per farm |
+| Home screen widget (Android) | Today's weather and the first alert for the active farm, refreshed in the background every 2 hours |
+| Fertilizer & seed calculator | Urea, NPS and seed for a field in hectares or timad, from the Ministry of Agriculture's published rates ([sources](docs/FERTILIZER_RATES.md)) |
 | AI farmer chat | Conversations with AbbAbiyo AI, suggested questions, typing indicator, retry, history |
 | Community | Feed, posts with photos, likes, comments, my posts |
 | Farm locations | Farms with GPS coordinates; the active farm drives weather and recommendations |
@@ -21,7 +24,7 @@ AbbAbiyo is an AI-powered agricultural assistant for Ethiopian farmers, in **Afa
 
 Requirements: Flutter 3.47+ (Dart 3.13), Android SDK or Xcode.
 
-The app talks to the hosted backend, **https://abbabiyobackflut.abdulaki.com**, by default:
+The app talks to the hosted backend, **https://abbabiyo-backe.abdulaki.com**, by default:
 
 ```bash
 flutter pub get
@@ -43,7 +46,7 @@ VS Code users can pick either setup from **Run and Debug** (`.vscode/launch.json
 
 | `--dart-define` | Default | Purpose |
 |---|---|---|
-| `API_BASE_URL` | `https://abbabiyobackflut.abdulaki.com` | Backend origin (REST under `/api`) |
+| `API_BASE_URL` | `https://abbabiyo-backe.abdulaki.com` | Backend origin (REST under `/api`) |
 | `DISEASE_DETECTOR_URL` | Hugging Face maize classifier | Image classifier used for disease detection |
 | `OPEN_METEO_BASE_URL` | `https://api.open-meteo.com/v1` | Weather API |
 
@@ -70,7 +73,7 @@ flutter analyze           # must report: No issues found!
 flutter test              # unit + widget tests (offline, with fakes)
 
 # End-to-end check against a running backend (creates and then deletes a test account):
-flutter test test/live --dart-define=LIVE_API_URL=https://abbabiyobackflut.abdulaki.com
+flutter test test/live --dart-define=LIVE_API_URL=https://abbabiyo-backe.abdulaki.com
 ```
 
 ## Release
@@ -91,7 +94,7 @@ flutter build appbundle --release --obfuscate --split-debug-info=build/symbols/<
 ```
 lib/
   main.dart, app/            bootstrap, MaterialApp, go_router (routes, auth redirects, bottom-nav shell)
-  core/                      config, network (Dio API client, errors), storage, settings,
+  core/                      config, network (Dio API client, errors), storage, settings, share,
                              theme, l10n, utils (formatters, Ethiopian calendar, validators), shared widgets
   features/<feature>/
     models/                  immutable models with tolerant JSON parsing
@@ -107,6 +110,7 @@ test/                        mirrors lib/; in-memory fakes of every repository i
 Read more:
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): layers, state management, routing, theming, localization, how to add a feature.
 - [docs/BACKEND_INTEGRATION.md](docs/BACKEND_INTEGRATION.md): which screen calls which endpoint, sessions and rate limits, the backend gaps (what is kept on-device), and backend issues found while integrating.
+- [docs/FERTILIZER_RATES.md](docs/FERTILIZER_RATES.md): the Ministry of Agriculture documents behind every calculator number, with quotes, and how to change a rate.
 - [docs/RELEASE.md](docs/RELEASE.md): deploying and publishing.
 
 ## Localization

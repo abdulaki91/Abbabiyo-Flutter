@@ -69,6 +69,10 @@ final class AppConfig {
   /// The hosted backend (Backend/ deployed on cPanel).
   static const productionApiBaseUrl = 'https://abbabiyo-backe.abdulaki.com';
 
+  /// The app's Play Store listing, added to everything a farmer shares.
+  static const playStoreUrl =
+      'https://play.google.com/store/apps/details?id=com.abdulaki.Abbabiyo';
+
   static String _trimTrailingSlash(String value) =>
       value.endsWith('/') ? value.substring(0, value.length - 1) : value;
 }

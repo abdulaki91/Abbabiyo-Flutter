@@ -148,8 +148,9 @@ class _MessageList extends StatelessWidget {
       itemCount: count,
       itemBuilder: (context, index) {
         if (isSending && index == 0) return const TypingIndicator();
-        final message =
-            messages[messages.length - 1 - (index - (isSending ? 1 : 0))];
+        final position = messages.length - 1 - (index - (isSending ? 1 : 0));
+        final message = messages[position];
+        final previous = position > 0 ? messages[position - 1] : null;
         return Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
@@ -159,6 +160,9 @@ class _MessageList extends StatelessWidget {
             child: MessageBubble(
               key: ValueKey(message.id),
               message: message,
+              question: previous != null && previous.isUser
+                  ? previous.text
+                  : null,
               onRetry: message.status == MessageStatus.failed && !isSending
                   ? () => onRetry(message.id)
                   : null,

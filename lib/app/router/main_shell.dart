@@ -6,6 +6,7 @@ import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/images.dart';
 import '../../features/notifications/providers/notifications_providers.dart';
+import '../../features/weather_widget/widgets/widget_launch_handler.dart';
 import 'app_navigation_bar.dart';
 
 /// Bottom navigation (phones) / navigation rail (tablets) around the five
@@ -52,45 +53,46 @@ class MainShell extends ConsumerWidget {
     ];
     final width = MediaQuery.sizeOf(context).width;
 
-    if (width >= AppBreakpoints.medium) {
-      return Scaffold(
-        body: SafeArea(
-          child: Row(
-            children: [
-              NavigationRail(
-                selectedIndex: shell.currentIndex,
-                onDestinationSelected: _select,
-                extended: width >= AppBreakpoints.expanded,
-                labelType: width >= AppBreakpoints.expanded
-                    ? NavigationRailLabelType.none
-                    : NavigationRailLabelType.all,
-                leading: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
-                  child: BrandMark(size: 44),
-                ),
-                destinations: [
-                  for (final d in destinations)
-                    NavigationRailDestination(
-                      icon: Icon(d.icon),
-                      selectedIcon: Icon(d.selectedIcon),
-                      label: Text(d.label),
+    // Taps on the home screen widget open the weather screen.
+    return WidgetLaunchHandler(
+      child: width >= AppBreakpoints.medium
+          ? Scaffold(
+              body: SafeArea(
+                child: Row(
+                  children: [
+                    NavigationRail(
+                      selectedIndex: shell.currentIndex,
+                      onDestinationSelected: _select,
+                      extended: width >= AppBreakpoints.expanded,
+                      labelType: width >= AppBreakpoints.expanded
+                          ? NavigationRailLabelType.none
+                          : NavigationRailLabelType.all,
+                      leading: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+                        child: BrandMark(size: 44),
+                      ),
+                      destinations: [
+                        for (final d in destinations)
+                          NavigationRailDestination(
+                            icon: Icon(d.icon),
+                            selectedIcon: Icon(d.selectedIcon),
+                            label: Text(d.label),
+                          ),
+                      ],
                     ),
-                ],
+                    Expanded(child: shell),
+                  ],
+                ),
               ),
-              Expanded(child: shell),
-            ],
-          ),
-        ),
-      );
-    }
-
-    return Scaffold(
-      body: shell,
-      bottomNavigationBar: AppNavigationBar(
-        destinations: destinations,
-        selectedIndex: shell.currentIndex,
-        onSelected: _select,
-      ),
+            )
+          : Scaffold(
+              body: shell,
+              bottomNavigationBar: AppNavigationBar(
+                destinations: destinations,
+                selectedIndex: shell.currentIndex,
+                onSelected: _select,
+              ),
+            ),
     );
   }
 }

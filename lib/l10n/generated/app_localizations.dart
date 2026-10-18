@@ -2839,6 +2839,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I agree'**
   String get guidelinesAgree;
+
+  /// No description provided for @shareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareAction;
+
+  /// No description provided for @shareSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareSheetTitle;
+
+  /// No description provided for @shareFormatText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get shareFormatText;
+
+  /// No description provided for @shareFormatImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get shareFormatImage;
+
+  /// No description provided for @shareTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get shareTelegram;
+
+  /// No description provided for @shareWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get shareWhatsApp;
+
+  /// No description provided for @shareSms.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS'**
+  String get shareSms;
+
+  /// No description provided for @shareMoreApps.
+  ///
+  /// In en, this message translates to:
+  /// **'More apps'**
+  String get shareMoreApps;
+
+  /// No description provided for @shareImageButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share image'**
+  String get shareImageButton;
+
+  /// No description provided for @shareImageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Telegram, WhatsApp or another app in the next step.'**
+  String get shareImageHint;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share. Please try again.'**
+  String get shareFailed;
+
+  /// Last line of every shared text; url is the Google Play link of the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent from AbbAbiyo, the free AI farming assistant: {url}'**
+  String shareFooter(String url);
+
+  /// Footer of a shared image.
+  ///
+  /// In en, this message translates to:
+  /// **'Get AbbAbiyo free on Google Play'**
+  String get shareGetApp;
+
+  /// No description provided for @shareAiDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI advice. Check with your local extension officer before using any chemical.'**
+  String get shareAiDisclaimer;
+
+  /// No description provided for @shareKindDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop diagnosis'**
+  String get shareKindDiagnosis;
+
+  /// No description provided for @shareKindTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment'**
+  String get shareKindTreatment;
+
+  /// No description provided for @shareKindAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer from AbbAbiyo AI'**
+  String get shareKindAnswer;
+
+  /// No description provided for @shareQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question: {question}'**
+  String shareQuestion(String question);
+
+  /// No description provided for @shareConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence: {percent}'**
+  String shareConfidence(String percent);
+
+  /// Shown on the home screen widget while nobody is signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to AbbAbiyo to see your farm\'s weather here.'**
+  String get widgetSignedOut;
+
+  /// Shown on the home screen widget when its data is too old; ↻ is the refresh button.
+  ///
+  /// In en, this message translates to:
+  /// **'This weather is out of date. Tap ↻ to update it.'**
+  String get widgetOutOfDate;
+
+  /// No description provided for @calculatorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertilizer & seed calculator'**
+  String get calculatorTitle;
+
+  /// No description provided for @calculatorShortcutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea, NPS and seed for your field, from Ministry of Agriculture rates'**
+  String get calculatorShortcutSubtitle;
+
+  /// No description provided for @calculatorCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get calculatorCrop;
+
+  /// No description provided for @calculatorFieldSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Field size'**
+  String get calculatorFieldSize;
+
+  /// No description provided for @calculatorAreaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get calculatorAreaLabel;
+
+  /// No description provided for @calculatorHectares.
+  ///
+  /// In en, this message translates to:
+  /// **'Hectares'**
+  String get calculatorHectares;
+
+  /// Traditional Ethiopian land measure (ጥማድ), the area a pair of oxen ploughs in a day.
+  ///
+  /// In en, this message translates to:
+  /// **'Timad'**
+  String get calculatorTimad;
+
+  /// No description provided for @calculatorTimadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'1 timad is counted as ¼ hectare. Timad size differs between areas. If yours is different, enter the size in hectares.'**
+  String get calculatorTimadNote;
+
+  /// No description provided for @calculatorAreaInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a size greater than 0.'**
+  String get calculatorAreaInvalid;
+
+  /// No description provided for @calculatorAreaTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a size up to {max}.'**
+  String calculatorAreaTooLarge(String max);
+
+  /// No description provided for @calculatorFieldCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Your field'**
+  String get calculatorFieldCondition;
+
+  /// No description provided for @calculatorSeedType.
+  ///
+  /// In en, this message translates to:
+  /// **'Sowing method or seed size'**
+  String get calculatorSeedType;
+
+  /// No description provided for @calculatorEnterArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your field size to see how much you need.'**
+  String get calculatorEnterArea;
+
+  /// No description provided for @calculatorResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you need'**
+  String get calculatorResultsTitle;
+
+  /// No description provided for @calculatorSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get calculatorSeed;
+
+  /// No description provided for @calculatorNps.
+  ///
+  /// In en, this message translates to:
+  /// **'NPS fertilizer'**
+  String get calculatorNps;
+
+  /// No description provided for @calculatorUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea fertilizer'**
+  String get calculatorUrea;
+
+  /// No description provided for @calculatorKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} kg'**
+  String calculatorKg(String amount);
+
+  /// No description provided for @calculatorGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} g'**
+  String calculatorGrams(String amount);
+
+  /// No description provided for @calculatorKgPerHectare.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} kg per hectare'**
+  String calculatorKgPerHectare(String amount);
+
+  /// No description provided for @calculatorBags.
+  ///
+  /// In en, this message translates to:
+  /// **'About {count} bags of 50 kg'**
+  String calculatorBags(String count);
+
+  /// No description provided for @calculatorUreaNotNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed for this crop'**
+  String get calculatorUreaNotNeeded;
+
+  /// No description provided for @calculatorWhenToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'When to apply'**
+  String get calculatorWhenToApply;
+
+  /// No description provided for @calculatorSourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String calculatorSourceLabel(String source);
+
+  /// No description provided for @calculatorDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the Ministry of Agriculture\'s general rates for areas without a local recommendation. If your woreda has a soil-test recommendation, or your extension officer gives you different rates, use those.'**
+  String get calculatorDisclaimer;
+
+  /// No description provided for @cropTeff.
+  ///
+  /// In en, this message translates to:
+  /// **'Teff'**
+  String get cropTeff;
+
+  /// No description provided for @cropWheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get cropWheat;
+
+  /// No description provided for @cropMaize.
+  ///
+  /// In en, this message translates to:
+  /// **'Maize'**
+  String get cropMaize;
+
+  /// No description provided for @cropSorghum.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorghum'**
+  String get cropSorghum;
+
+  /// No description provided for @cropFabaBean.
+  ///
+  /// In en, this message translates to:
+  /// **'Faba bean'**
+  String get cropFabaBean;
+
+  /// No description provided for @cropFieldPea.
+  ///
+  /// In en, this message translates to:
+  /// **'Field pea'**
+  String get cropFieldPea;
+
+  /// No description provided for @cropChickpea.
+  ///
+  /// In en, this message translates to:
+  /// **'Chickpea'**
+  String get cropChickpea;
+
+  /// No description provided for @cropLentil.
+  ///
+  /// In en, this message translates to:
+  /// **'Lentil'**
+  String get cropLentil;
+
+  /// No description provided for @cropHaricotBean.
+  ///
+  /// In en, this message translates to:
+  /// **'Haricot bean'**
+  String get cropHaricotBean;
+
+  /// No description provided for @calcTeffBlackSoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Black (koticha) or alluvial soil'**
+  String get calcTeffBlackSoil;
+
+  /// No description provided for @calcTeffRedSoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Red or gombore soil'**
+  String get calcTeffRedSoil;
+
+  /// No description provided for @calcTeffAfterPulse.
+  ///
+  /// In en, this message translates to:
+  /// **'After a pulse crop such as faba bean or field pea, with its stubble left in the field'**
+  String get calcTeffAfterPulse;
+
+  /// No description provided for @calcWheatBlackSoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Black (koticha) soil, sown on broad beds'**
+  String get calcWheatBlackSoil;
+
+  /// No description provided for @calcWheatRedSoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Red (light) soil, sown in rows'**
+  String get calcWheatRedSoil;
+
+  /// No description provided for @calcMaizeOromiaSouth.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough rain, mid-altitude or lowland, in Oromia or the southern regions'**
+  String get calcMaizeOromiaSouth;
+
+  /// No description provided for @calcMaizeAmhara.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough rain, mid-altitude or lowland, in Amhara'**
+  String get calcMaizeAmhara;
+
+  /// No description provided for @calcMaizeDryAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-rainfall areas'**
+  String get calcMaizeDryAreas;
+
+  /// No description provided for @calcFabaMostSoils.
+  ///
+  /// In en, this message translates to:
+  /// **'Most soils'**
+  String get calcFabaMostSoils;
+
+  /// No description provided for @calcFabaAcidSoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Acidic soil, as around Welmera or Debre Markos'**
+  String get calcFabaAcidSoil;
+
+  /// No description provided for @calcTeffHandSowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast, or sown in rows by hand'**
+  String get calcTeffHandSowing;
+
+  /// No description provided for @calcTeffRowPlanter.
+  ///
+  /// In en, this message translates to:
+  /// **'Sown with a row planter machine'**
+  String get calcTeffRowPlanter;
+
+  /// No description provided for @calcSmallSeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Small-seeded variety'**
+  String get calcSmallSeeds;
+
+  /// No description provided for @calcMediumSeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium-seeded variety'**
+  String get calcMediumSeeds;
+
+  /// No description provided for @calcLargeSeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Large-seeded variety'**
+  String get calcLargeSeeds;
+
+  /// No description provided for @calcMediumOrLargeSeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium- or large-seeded variety'**
+  String get calcMediumOrLargeSeeds;
+
+  /// No description provided for @calcSourceTeff.
+  ///
+  /// In en, this message translates to:
+  /// **'Ministry of Agriculture, Teff Production Package (February 2024)'**
+  String get calcSourceTeff;
+
+  /// No description provided for @calcSourceMaize.
+  ///
+  /// In en, this message translates to:
+  /// **'Ministry of Agriculture, Rain-fed and Irrigated Maize Production Package (September 2023)'**
+  String get calcSourceMaize;
+
+  /// No description provided for @calcSourceSorghum.
+  ///
+  /// In en, this message translates to:
+  /// **'Ministry of Agriculture, Sorghum Production Manual (February 2024)'**
+  String get calcSourceSorghum;
+
+  /// No description provided for @calcSourcePulses.
+  ///
+  /// In en, this message translates to:
+  /// **'Ministry of Agriculture, Pulse Crops Production Package (February 2024)'**
+  String get calcSourcePulses;
+
+  /// No description provided for @calcSourceCropPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Ministry of Agriculture and Livestock Resources, Crop Production Package (June 2018)'**
+  String get calcSourceCropPackage;
+
+  /// No description provided for @calcTimingTeff.
+  ///
+  /// In en, this message translates to:
+  /// **'Put all the NPS in the furrow at sowing. Give half the urea 15–18 days after the teff comes up, after the first weeding, and the other half 35–40 days after it comes up.'**
+  String get calcTimingTeff;
+
+  /// No description provided for @calcTimingWheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Put all the NPS in at sowing. Give one third of the urea at sowing, and two thirds 30–35 days after sowing, after weeding.'**
+  String get calcTimingWheat;
+
+  /// No description provided for @calcTimingMaize.
+  ///
+  /// In en, this message translates to:
+  /// **'Put all the NPS in at sowing, beside the seed without touching it. Medium and late varieties: one third of the urea 20–25 days after sowing and two thirds at 40–45 days. Early varieties in low-rainfall areas: half at 20–25 days and half at 40–45 days. Weed before adding urea, and add it only when the soil is moist.'**
+  String get calcTimingMaize;
+
+  /// No description provided for @calcTimingSorghum.
+  ///
+  /// In en, this message translates to:
+  /// **'Put all the NPS in at sowing. When the soil is moist, give half the urea at sowing and half after the second weeding, 35–40 days later.'**
+  String get calcTimingSorghum;
+
+  /// No description provided for @calcTimingPulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Put all the NPS in at sowing. Pulses make their own nitrogen, so they usually don\'t need urea.'**
+  String get calcTimingPulse;
+
+  /// No description provided for @calcExtraUreaFabaBean.
+  ///
+  /// In en, this message translates to:
+  /// **'On very poor soil, if the crop looks weak, you can add {amount} of urea at the first cultivation, about 4 weeks after it comes up.'**
+  String calcExtraUreaFabaBean(String amount);
+
+  /// No description provided for @calcExtraUreaHaricotBean.
+  ///
+  /// In en, this message translates to:
+  /// **'On very poor soil sown without inoculant (rhizobium), if the leaves turn yellow, add {amount} of urea 15–21 days after sowing.'**
+  String calcExtraUreaHaricotBean(String amount);
+
+  /// No description provided for @calcTimingPulseLowFertility.
+  ///
+  /// In en, this message translates to:
+  /// **'The Ministry gives this NPS rate for low-fertility soils. Put all of it in at sowing. Pulses make their own nitrogen, so they usually don\'t need urea.'**
+  String get calcTimingPulseLowFertility;
 }
 
 class _AppLocalizationsDelegate

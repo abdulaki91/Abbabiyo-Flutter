@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="farm_weather_widget_label">Haala qilleensaa qonnaa</string>
+    <string name="farm_weather_widget_description">Haala qilleensaa har\'aa fi akeekkachiisa qonna keetii</string>
+    <string name="farm_weather_widget_open_app">Haala qilleensaa qonna keetii asitti arguuf AbbAbiyo bani.</string>
+    <string name="farm_weather_widget_refresh">Haala qilleensaa haaromsi</string>
+</resources>

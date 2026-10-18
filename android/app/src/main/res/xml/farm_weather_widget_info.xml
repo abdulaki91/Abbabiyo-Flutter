@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- updatePeriodMillis: every 2 hours FarmWeatherWidgetProvider redraws and,
+     when the forecast is old, asks Dart for a new one. Android only runs it
+     while a widget is on the home screen. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/farm_weather_widget_description"
+    android:initialLayout="@layout/farm_weather_widget"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="110dp"
+    android:previewLayout="@layout/farm_weather_widget"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="7200000"
+    android:widgetCategory="home_screen" />

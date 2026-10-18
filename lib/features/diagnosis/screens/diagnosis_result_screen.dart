@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/share/share_sheet.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/extensions.dart';
 import '../../../core/utils/formatters.dart';
@@ -15,6 +16,7 @@ import '../../../core/widgets/simple_markdown.dart';
 import '../../../core/widgets/state_views.dart';
 import '../models/diagnosis.dart';
 import '../providers/diagnosis_providers.dart';
+import '../widgets/diagnosis_share.dart';
 import '../widgets/diagnosis_widgets.dart';
 
 /// Result of a crop analysis: disease, confidence, treatment and advice.
@@ -93,6 +95,13 @@ class _Result extends ConsumerWidget {
             foregroundColor: Colors.white,
             backgroundColor: colors.primary,
             actions: [
+              ShareIconButton(
+                content: () => diagnosisShareContent(
+                  diagnosis,
+                  context.l10n,
+                  ref.read(formattersProvider),
+                ),
+              ),
               IconButton(
                 tooltip: l10n.commonDelete,
                 onPressed: () => _delete(context, ref),

@@ -1,6 +1,12 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Required to reach the AbbAbiyo backend API in release builds. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Added by WorkManager (home_widget's background refresh), which never
+         runs a foreground service here; neither does anything else. -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:node="remove" />
     <!-- Used to capture farm coordinates (farm locations drive weather and recommendations). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
@@ -30,11 +36,38 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- The app has no deep links. Without this, Flutter would hand the
+                 home screen widget's launch link (abbabiyo://weather) to the
+                 router as a route; WidgetLaunchHandler opens the screen instead. -->
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Farm weather home screen widget. -->
+        <receiver
+            android:name=".FarmWeatherWidgetProvider"
+            android:exported="false"
+            android:label="@string/farm_weather_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/farm_weather_widget_info" />
+        </receiver>
+        <!-- Runs the widget's Dart background refresh. Not exported: only the
+             app's own PendingIntents (refresh button, stale forecast) use it. -->
+        <receiver
+            android:name="es.antonborri.home_widget.HomeWidgetBackgroundReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="es.antonborri.home_widget.action.BACKGROUND" />
+            </intent-filter>
+        </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

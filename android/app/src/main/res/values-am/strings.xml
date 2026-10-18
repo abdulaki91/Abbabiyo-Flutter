@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="farm_weather_widget_label">የእርሻ የአየር ሁኔታ</string>
+    <string name="farm_weather_widget_description">የእርሻዎ የዛሬ የአየር ሁኔታና ማስጠንቀቂያዎች</string>
+    <string name="farm_weather_widget_open_app">የእርሻዎን የአየር ሁኔታ እዚህ ለማየት አባቢዮን ይክፈቱ።</string>
+    <string name="farm_weather_widget_refresh">የአየር ሁኔታውን አድስ</string>
+</resources>

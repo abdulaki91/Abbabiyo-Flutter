@@ -844,5 +844,190 @@
   "guidelinesRulePrivacy": "Don't share other people's personal information or photos without permission.",
   "guidelinesEnforcement": "Report anything that breaks these rules. Content that breaks them is removed, and users who post it are banned.",
   "guidelinesReadTerms": "Read the full terms of use",
-  "guidelinesAgree": "I agree"
+  "guidelinesAgree": "I agree",
+  "shareAction": "Share",
+  "shareSheetTitle": "Share",
+  "shareFormatText": "Text",
+  "shareFormatImage": "Image",
+  "shareTelegram": "Telegram",
+  "shareWhatsApp": "WhatsApp",
+  "shareSms": "SMS",
+  "shareMoreApps": "More apps",
+  "shareImageButton": "Share image",
+  "shareImageHint": "Pick Telegram, WhatsApp or another app in the next step.",
+  "shareFailed": "Couldn't share. Please try again.",
+  "shareFooter": "Sent from AbbAbiyo, the free AI farming assistant: {url}",
+  "@shareFooter": {
+    "description": "Last line of every shared text; url is the Google Play link of the app.",
+    "placeholders": {
+      "url": {
+        "type": "String",
+        "example": "https://play.google.com/store/apps/details?id=com.abdulaki.Abbabiyo"
+      }
+    }
+  },
+  "shareGetApp": "Get AbbAbiyo free on Google Play",
+  "@shareGetApp": {
+    "description": "Footer of a shared image."
+  },
+  "shareAiDisclaimer": "AI advice. Check with your local extension officer before using any chemical.",
+  "shareKindDiagnosis": "Crop diagnosis",
+  "shareKindTreatment": "Treatment",
+  "shareKindAnswer": "Answer from AbbAbiyo AI",
+  "shareQuestion": "Question: {question}",
+  "@shareQuestion": {
+    "placeholders": {
+      "question": {
+        "type": "String",
+        "example": "How do I control fall armyworm?"
+      }
+    }
+  },
+  "shareConfidence": "Confidence: {percent}",
+  "@shareConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "94%"
+      }
+    }
+  },
+  "widgetSignedOut": "Sign in to AbbAbiyo to see your farm's weather here.",
+  "@widgetSignedOut": {
+    "description": "Shown on the home screen widget while nobody is signed in."
+  },
+  "widgetOutOfDate": "This weather is out of date. Tap ↻ to update it.",
+  "@widgetOutOfDate": {
+    "description": "Shown on the home screen widget when its data is too old; ↻ is the refresh button."
+  },
+  "calculatorTitle": "Fertilizer & seed calculator",
+  "calculatorShortcutSubtitle": "Urea, NPS and seed for your field, from Ministry of Agriculture rates",
+  "calculatorCrop": "Crop",
+  "calculatorFieldSize": "Field size",
+  "calculatorAreaLabel": "Size",
+  "calculatorHectares": "Hectares",
+  "calculatorTimad": "Timad",
+  "@calculatorTimad": {
+    "description": "Traditional Ethiopian land measure (ጥማድ), the area a pair of oxen ploughs in a day."
+  },
+  "calculatorTimadNote": "1 timad is counted as ¼ hectare. Timad size differs between areas. If yours is different, enter the size in hectares.",
+  "calculatorAreaInvalid": "Enter a size greater than 0.",
+  "calculatorAreaTooLarge": "Enter a size up to {max}.",
+  "@calculatorAreaTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "1,000"
+      }
+    }
+  },
+  "calculatorFieldCondition": "Your field",
+  "calculatorSeedType": "Sowing method or seed size",
+  "calculatorEnterArea": "Enter your field size to see how much you need.",
+  "calculatorResultsTitle": "What you need",
+  "calculatorSeed": "Seed",
+  "calculatorNps": "NPS fertilizer",
+  "calculatorUrea": "Urea fertilizer",
+  "calculatorKg": "{amount} kg",
+  "@calculatorKg": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "100–150"
+      }
+    }
+  },
+  "calculatorGrams": "{amount} g",
+  "@calculatorGrams": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "150–250"
+      }
+    }
+  },
+  "calculatorKgPerHectare": "{amount} kg per hectare",
+  "@calculatorKgPerHectare": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "100–150"
+      }
+    }
+  },
+  "calculatorBags": "About {count} bags of 50 kg",
+  "@calculatorBags": {
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "2–3"
+      }
+    }
+  },
+  "calculatorUreaNotNeeded": "Not needed for this crop",
+  "calculatorWhenToApply": "When to apply",
+  "calculatorSourceLabel": "Source: {source}",
+  "@calculatorSourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "Ministry of Agriculture, Teff Production Package (February 2024)"
+      }
+    }
+  },
+  "calculatorDisclaimer": "These are the Ministry of Agriculture's general rates for areas without a local recommendation. If your woreda has a soil-test recommendation, or your extension officer gives you different rates, use those.",
+  "cropTeff": "Teff",
+  "cropWheat": "Wheat",
+  "cropMaize": "Maize",
+  "cropSorghum": "Sorghum",
+  "cropFabaBean": "Faba bean",
+  "cropFieldPea": "Field pea",
+  "cropChickpea": "Chickpea",
+  "cropLentil": "Lentil",
+  "cropHaricotBean": "Haricot bean",
+  "calcTeffBlackSoil": "Black (koticha) or alluvial soil",
+  "calcTeffRedSoil": "Red or gombore soil",
+  "calcTeffAfterPulse": "After a pulse crop such as faba bean or field pea, with its stubble left in the field",
+  "calcWheatBlackSoil": "Black (koticha) soil, sown on broad beds",
+  "calcWheatRedSoil": "Red (light) soil, sown in rows",
+  "calcMaizeOromiaSouth": "Enough rain, mid-altitude or lowland, in Oromia or the southern regions",
+  "calcMaizeAmhara": "Enough rain, mid-altitude or lowland, in Amhara",
+  "calcMaizeDryAreas": "Low-rainfall areas",
+  "calcFabaMostSoils": "Most soils",
+  "calcFabaAcidSoil": "Acidic soil, as around Welmera or Debre Markos",
+  "calcTeffHandSowing": "Broadcast, or sown in rows by hand",
+  "calcTeffRowPlanter": "Sown with a row planter machine",
+  "calcSmallSeeds": "Small-seeded variety",
+  "calcMediumSeeds": "Medium-seeded variety",
+  "calcLargeSeeds": "Large-seeded variety",
+  "calcMediumOrLargeSeeds": "Medium- or large-seeded variety",
+  "calcSourceTeff": "Ministry of Agriculture, Teff Production Package (February 2024)",
+  "calcSourceMaize": "Ministry of Agriculture, Rain-fed and Irrigated Maize Production Package (September 2023)",
+  "calcSourceSorghum": "Ministry of Agriculture, Sorghum Production Manual (February 2024)",
+  "calcSourcePulses": "Ministry of Agriculture, Pulse Crops Production Package (February 2024)",
+  "calcSourceCropPackage": "Ministry of Agriculture and Livestock Resources, Crop Production Package (June 2018)",
+  "calcTimingTeff": "Put all the NPS in the furrow at sowing. Give half the urea 15–18 days after the teff comes up, after the first weeding, and the other half 35–40 days after it comes up.",
+  "calcTimingWheat": "Put all the NPS in at sowing. Give one third of the urea at sowing, and two thirds 30–35 days after sowing, after weeding.",
+  "calcTimingMaize": "Put all the NPS in at sowing, beside the seed without touching it. Medium and late varieties: one third of the urea 20–25 days after sowing and two thirds at 40–45 days. Early varieties in low-rainfall areas: half at 20–25 days and half at 40–45 days. Weed before adding urea, and add it only when the soil is moist.",
+  "calcTimingSorghum": "Put all the NPS in at sowing. When the soil is moist, give half the urea at sowing and half after the second weeding, 35–40 days later.",
+  "calcTimingPulse": "Put all the NPS in at sowing. Pulses make their own nitrogen, so they usually don't need urea.",
+  "calcExtraUreaFabaBean": "On very poor soil, if the crop looks weak, you can add {amount} of urea at the first cultivation, about 4 weeks after it comes up.",
+  "@calcExtraUreaFabaBean": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "12.5 kg"
+      }
+    }
+  },
+  "calcExtraUreaHaricotBean": "On very poor soil sown without inoculant (rhizobium), if the leaves turn yellow, add {amount} of urea 15–21 days after sowing.",
+  "@calcExtraUreaHaricotBean": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "25 kg"
+      }
+    }
+  },
+  "calcTimingPulseLowFertility": "The Ministry gives this NPS rate for low-fertility soils. Put all of it in at sowing. Pulses make their own nitrogen, so they usually don't need urea."
 }

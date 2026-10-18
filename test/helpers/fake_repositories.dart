@@ -1,3 +1,4 @@
+import 'package:abbabiyo/core/share/share_service.dart';
 import 'package:abbabiyo/core/update/app_update.dart';
 import 'package:abbabiyo/features/auth/data/auth_repository.dart';
 import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
@@ -19,6 +20,8 @@ import 'package:abbabiyo/features/profile/data/profile_repository.dart';
 import 'package:abbabiyo/features/profile/providers/profile_providers.dart';
 import 'package:abbabiyo/features/weather/data/weather_repository.dart';
 import 'package:abbabiyo/features/weather/providers/weather_providers.dart';
+import 'package:abbabiyo/features/weather_widget/data/weather_widget_store.dart';
+import 'package:abbabiyo/features/weather_widget/providers/weather_widget_providers.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../fakes/auth/auth_test_data.dart';
@@ -30,6 +33,8 @@ import '../fakes/fake_app_update_repository.dart';
 import '../fakes/farms/fake_farms_repository.dart';
 import '../fakes/home/fake_recommendations_repository.dart';
 import '../fakes/moderation/fake_moderation_repository.dart';
+import '../fakes/fake_share_service.dart';
+import '../fakes/fake_weather_widget_store.dart';
 import '../fakes/profile/fake_profile_repository.dart';
 import '../fakes/weather/fake_weather_repository.dart';
 
@@ -49,6 +54,8 @@ List<Override> fakeRepositoryOverrides({
   WeatherRepository? weather,
   ModerationRepository? moderation,
   AppUpdateRepository? appUpdate,
+  ShareService? share,
+  WeatherWidgetStore? weatherWidget,
 }) {
   return [
     authRepositoryProvider.overrideWith((ref) => auth ?? FakeAuthRepository()),
@@ -97,6 +104,10 @@ List<Override> fakeRepositoryOverrides({
     ),
     appUpdateRepositoryProvider.overrideWith(
       (ref) => appUpdate ?? const FakeAppUpdateRepository(),
+    ),
+    shareServiceProvider.overrideWith((ref) => share ?? FakeShareService()),
+    weatherWidgetStoreProvider.overrideWith(
+      (ref) => weatherWidget ?? FakeWeatherWidgetStore(),
     ),
   ];
 }

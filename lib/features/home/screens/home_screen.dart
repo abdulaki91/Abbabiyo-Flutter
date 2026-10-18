@@ -5,6 +5,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/update/update_widgets.dart';
 import '../../../core/widgets/layout.dart';
+import '../../calculator/widgets/calculator_shortcut_card.dart';
 import '../../community/providers/community_providers.dart';
 import '../../farms/providers/farms_providers.dart';
 import '../../weather/providers/weather_providers.dart';
@@ -54,6 +55,8 @@ class HomeScreen extends ConsumerWidget {
                     const WeatherSummaryCard(),
                     SectionHeader(title: context.l10n.homeQuickActions),
                     const QuickActionsGrid(),
+                    const SizedBox(height: AppSpacing.md),
+                    const CalculatorShortcutCard(),
                     const RecommendationsSection(),
                     const RecentActivitySection(),
                     const SizedBox(height: AppSpacing.xxl),

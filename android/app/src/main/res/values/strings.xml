@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Farm weather home screen widget. Android picks these by the phone's
+     language; inside the widget the app writes texts in the app's language. -->
+<resources>
+    <string name="farm_weather_widget_label">Farm weather</string>
+    <string name="farm_weather_widget_description">Today\'s weather and alerts for your active farm</string>
+    <string name="farm_weather_widget_open_app">Open Abbabiyo to see your farm\'s weather here.</string>
+    <string name="farm_weather_widget_refresh">Refresh the weather</string>
+</resources>

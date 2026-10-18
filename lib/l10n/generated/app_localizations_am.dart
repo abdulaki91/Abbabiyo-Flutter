@@ -1583,4 +1583,294 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get guidelinesAgree => 'እስማማለሁ';
+
+  @override
+  String get shareAction => 'አጋራ';
+
+  @override
+  String get shareSheetTitle => 'አጋራ';
+
+  @override
+  String get shareFormatText => 'ጽሑፍ';
+
+  @override
+  String get shareFormatImage => 'ምስል';
+
+  @override
+  String get shareTelegram => 'ቴሌግራም';
+
+  @override
+  String get shareWhatsApp => 'ዋትስአፕ';
+
+  @override
+  String get shareSms => 'አጭር መልዕክት';
+
+  @override
+  String get shareMoreApps => 'ሌሎች መተግበሪያዎች';
+
+  @override
+  String get shareImageButton => 'ምስሉን አጋራ';
+
+  @override
+  String get shareImageHint => 'በሚቀጥለው ደረጃ ቴሌግራምን፣ ዋትስአፕን ወይም ሌላ መተግበሪያ ይምረጡ።';
+
+  @override
+  String get shareFailed => 'ማጋራት አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String shareFooter(String url) {
+    return 'ከአባቢዮ የተላከ፣ ነፃ የAI የግብርና ረዳት፦ $url';
+  }
+
+  @override
+  String get shareGetApp => 'አባቢዮን ከGoogle Play በነፃ ያውርዱ';
+
+  @override
+  String get shareAiDisclaimer =>
+      'የAI ምክር ነው። ማንኛውንም ኬሚካል ከመጠቀምዎ በፊት ከአካባቢዎ የግብርና ባለሙያ ጋር ያረጋግጡ።';
+
+  @override
+  String get shareKindDiagnosis => 'የሰብል ምርመራ';
+
+  @override
+  String get shareKindTreatment => 'ሕክምና';
+
+  @override
+  String get shareKindAnswer => 'ከአባቢዮ AI የተሰጠ መልስ';
+
+  @override
+  String shareQuestion(String question) {
+    return 'ጥያቄ፦ $question';
+  }
+
+  @override
+  String shareConfidence(String percent) {
+    return 'የእርግጠኝነት መጠን፦ $percent';
+  }
+
+  @override
+  String get widgetSignedOut => 'የእርሻዎን የአየር ሁኔታ እዚህ ለማየት ወደ አባቢዮ ይግቡ።';
+
+  @override
+  String get widgetOutOfDate => 'ይህ የአየር ሁኔታ መረጃ የቆየ ነው። ለማደስ ↻ን ይንኩ።';
+
+  @override
+  String get calculatorTitle => 'የማዳበሪያና የዘር ማስሊያ';
+
+  @override
+  String get calculatorShortcutSubtitle =>
+      'ለማሳዎ የሚያስፈልገውን ዩሪያ፣ NPS እና ዘር በግብርና ሚኒስቴር ምክረ ሀሳብ መሠረት ያስሉ';
+
+  @override
+  String get calculatorCrop => 'ሰብል';
+
+  @override
+  String get calculatorFieldSize => 'የማሳ ስፋት';
+
+  @override
+  String get calculatorAreaLabel => 'ስፋት';
+
+  @override
+  String get calculatorHectares => 'ሄክታር';
+
+  @override
+  String get calculatorTimad => 'ጥማድ';
+
+  @override
+  String get calculatorTimadNote =>
+      '1 ጥማድ እንደ ¼ ሄክታር ተቆጥሯል። የጥማድ ስፋት ከአካባቢ አካባቢ ይለያያል። የእርስዎ የተለየ ከሆነ ስፋቱን በሄክታር ያስገቡ።';
+
+  @override
+  String get calculatorAreaInvalid => 'ከ0 የሚበልጥ ስፋት ያስገቡ።';
+
+  @override
+  String calculatorAreaTooLarge(String max) {
+    return 'እስከ $max የሚደርስ ስፋት ያስገቡ።';
+  }
+
+  @override
+  String get calculatorFieldCondition => 'የማሳዎ ሁኔታ';
+
+  @override
+  String get calculatorSeedType => 'የአዘራር ዘዴ ወይም የዘር ፍሬ መጠን';
+
+  @override
+  String get calculatorEnterArea => 'ምን ያህል እንደሚያስፈልግዎ ለማየት የማሳዎን ስፋት ያስገቡ።';
+
+  @override
+  String get calculatorResultsTitle => 'የሚያስፈልግዎ';
+
+  @override
+  String get calculatorSeed => 'ዘር';
+
+  @override
+  String get calculatorNps => 'NPS ማዳበሪያ';
+
+  @override
+  String get calculatorUrea => 'ዩሪያ ማዳበሪያ';
+
+  @override
+  String calculatorKg(String amount) {
+    return '$amount ኪ.ግ';
+  }
+
+  @override
+  String calculatorGrams(String amount) {
+    return '$amount ግራም';
+  }
+
+  @override
+  String calculatorKgPerHectare(String amount) {
+    return 'በሄክታር $amount ኪ.ግ';
+  }
+
+  @override
+  String calculatorBags(String count) {
+    return 'ወደ $count ከረጢት (50 ኪ.ግ) ገደማ';
+  }
+
+  @override
+  String get calculatorUreaNotNeeded => 'ለዚህ ሰብል አያስፈልግም';
+
+  @override
+  String get calculatorWhenToApply => 'መቼ እንደሚጨመር';
+
+  @override
+  String calculatorSourceLabel(String source) {
+    return 'ምንጭ፦ $source';
+  }
+
+  @override
+  String get calculatorDisclaimer =>
+      'እነዚህ የግብርና ሚኒስቴር አጠቃላይ ምክረ ሀሳቦች ሲሆኑ የአካባቢ ምክረ ሀሳብ ለሌላቸው ቦታዎች ያገለግላሉ። ወረዳዎ በአፈር ምርመራ ላይ የተመሠረተ ምክረ ሀሳብ ካለው ወይም የግብርና ባለሙያዎ የተለየ መጠን ከሰጠዎት እሱን ይጠቀሙ።';
+
+  @override
+  String get cropTeff => 'ጤፍ';
+
+  @override
+  String get cropWheat => 'ስንዴ';
+
+  @override
+  String get cropMaize => 'በቆሎ';
+
+  @override
+  String get cropSorghum => 'ማሽላ';
+
+  @override
+  String get cropFabaBean => 'ባቄላ';
+
+  @override
+  String get cropFieldPea => 'አተር';
+
+  @override
+  String get cropChickpea => 'ሽምብራ';
+
+  @override
+  String get cropLentil => 'ምስር';
+
+  @override
+  String get cropHaricotBean => 'ቦሎቄ';
+
+  @override
+  String get calcTeffBlackSoil => 'ኮትቻ (ጥቁር) ወይም ደለላማ አፈር';
+
+  @override
+  String get calcTeffRedSoil => 'ቀይ ወይም ገምቦሬ አፈር';
+
+  @override
+  String get calcTeffAfterPulse =>
+      'እንደ ባቄላ ወይም አተር ካሉ የጥራጥሬ ሰብሎች በኋላ፣ ቃርሚያው በማሳው ላይ ሲቀር';
+
+  @override
+  String get calcWheatBlackSoil => 'ኮትቻ (ጥቁር) አፈር፣ በመደብ ላይ የሚዘራ';
+
+  @override
+  String get calcWheatRedSoil => 'ቀይ (ቀላል) አፈር፣ በመስመር የሚዘራ';
+
+  @override
+  String get calcMaizeOromiaSouth =>
+      'በቂ ዝናብ የሚያገኝ ወይና ደጋ ወይም ቆላ፣ በኦሮሚያ ወይም በደቡብ ክልሎች';
+
+  @override
+  String get calcMaizeAmhara => 'በቂ ዝናብ የሚያገኝ ወይና ደጋ ወይም ቆላ፣ በአማራ ክልል';
+
+  @override
+  String get calcMaizeDryAreas => 'ዝናብ አጠር አካባቢዎች';
+
+  @override
+  String get calcFabaMostSoils => 'አብዛኛው አፈር';
+
+  @override
+  String get calcFabaAcidSoil => 'አሲዳማ አፈር፣ እንደ ወልመራ ወይም ደብረ ማርቆስ አካባቢ';
+
+  @override
+  String get calcTeffHandSowing => 'በብተና ወይም በእጅ በመስመር የሚዘራ';
+
+  @override
+  String get calcTeffRowPlanter => 'በመስመር መዝሪያ ማሽን የሚዘራ';
+
+  @override
+  String get calcSmallSeeds => 'ትንሽ ፍሬ ያለው ዝርያ';
+
+  @override
+  String get calcMediumSeeds => 'መካከለኛ ፍሬ ያለው ዝርያ';
+
+  @override
+  String get calcLargeSeeds => 'ትልቅ ፍሬ ያለው ዝርያ';
+
+  @override
+  String get calcMediumOrLargeSeeds => 'መካከለኛ ወይም ትልቅ ፍሬ ያለው ዝርያ';
+
+  @override
+  String get calcSourceTeff => 'ግብርና ሚኒስቴር፣ የጤፍ አመራረት ፓኬጅ (የካቲት 2016 ዓ.ም.)';
+
+  @override
+  String get calcSourceMaize =>
+      'ግብርና ሚኒስቴር፣ በዝናብና በመስኖ የበቆሎ ሰብል አመራረት ፓኬጅ (መስከረም 2016 ዓ.ም.)';
+
+  @override
+  String get calcSourceSorghum =>
+      'ግብርና ሚኒስቴር፣ የማሽላ አመራረት ማንዋል (የካቲት 2016 ዓ.ም.)';
+
+  @override
+  String get calcSourcePulses =>
+      'ግብርና ሚኒስቴር፣ የጥራጥሬ ሰብሎች አመራረት ፓኬጅ (የካቲት 2016 ዓ.ም.)';
+
+  @override
+  String get calcSourceCropPackage =>
+      'ግብርና እና እንስሳት ሀብት ሚኒስቴር፣ የሰብል አመራረት ፓኬጅ (ሰኔ 2010 ዓ.ም.)';
+
+  @override
+  String get calcTimingTeff =>
+      'NPSን በሙሉ በዘር ወቅት በቦዩ ውስጥ ያስቀምጡ። ግማሹን ዩሪያ ጤፉ ከበቀለ ከ15–18 ቀናት በኋላ የመጀመሪያው አረም እንደታረመ፣ ቀሪውን ግማሽ ደግሞ ከበቀለ ከ35–40 ቀናት በኋላ ይጨምሩ።';
+
+  @override
+  String get calcTimingWheat =>
+      'NPSን በሙሉ በዘር ወቅት ይጨምሩ። የዩሪያውን አንድ ሦስተኛ በዘር ወቅት፣ ሁለት ሦስተኛውን ደግሞ ከተዘራ ከ30–35 ቀናት በኋላ አረሙ ከታረመ በኋላ ይጨምሩ።';
+
+  @override
+  String get calcTimingMaize =>
+      'NPSን በሙሉ በዘር ወቅት ከዘሩ ጎን ሳይነካካ ያስቀምጡ። መካከለኛና ዘግይተው ለሚደርሱ ዝርያዎች፦ የዩሪያውን አንድ ሦስተኛ ከተዘራ ከ20–25 ቀናት፣ ሁለት ሦስተኛውን ደግሞ ከ40–45 ቀናት በኋላ። ዝናብ አጠር አካባቢ ቀድመው ለሚደርሱ ዝርያዎች፦ ግማሹን ከ20–25 ቀናት፣ ግማሹን ከ40–45 ቀናት በኋላ። ዩሪያ ከመጨመርዎ በፊት ያርሙ፤ የሚጨመረውም አፈሩ እርጥበት ሲኖረው ብቻ ነው።';
+
+  @override
+  String get calcTimingSorghum =>
+      'NPSን በሙሉ በዘር ወቅት ይጨምሩ። አፈሩ እርጥበት ሲኖረው ግማሹን ዩሪያ በዘር ወቅት፣ ግማሹን ደግሞ ከሁለተኛው አረም በኋላ (ከ35–40 ቀናት) ይጨምሩ።';
+
+  @override
+  String get calcTimingPulse =>
+      'NPSን በሙሉ በዘር ወቅት ይጨምሩ። ጥራጥሬዎች ናይትሮጅንን ራሳቸው ስለሚያመርቱ ብዙውን ጊዜ ዩሪያ አያስፈልጋቸውም።';
+
+  @override
+  String calcExtraUreaFabaBean(String amount) {
+    return 'ለምነቱ በጣም አነስተኛ በሆነ አፈር ላይ ሰብሉ ደካማ ከሆነ በኩትኳቶ ወቅት (ከበቀለ በአራተኛው ሳምንት ገደማ) $amount ዩሪያ መጨመር ይችላሉ።';
+  }
+
+  @override
+  String calcExtraUreaHaricotBean(String amount) {
+    return 'ለምነቱ በጣም አነስተኛ በሆነና ሕያው ማዳበሪያ (ራይዞቢየም) ባልተጨመረበት ማሳ ላይ ቅጠሎቹ ቢጫ ከሆኑ ከተዘራ ከ15–21 ቀናት በኋላ $amount ዩሪያ ይጨምሩ።';
+  }
+
+  @override
+  String get calcTimingPulseLowFertility =>
+      'ሚኒስቴሩ ይህንን የNPS መጠን የሰጠው ለምነታቸው አነስተኛ ለሆኑ አፈሮች ነው። በሙሉ በዘር ወቅት ይጨምሩ። ጥራጥሬዎች ናይትሮጅንን ራሳቸው ስለሚያመርቱ ብዙውን ጊዜ ዩሪያ አያስፈልጋቸውም።';
 }

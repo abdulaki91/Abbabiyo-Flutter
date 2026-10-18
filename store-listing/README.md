@@ -38,9 +38,9 @@ Widening only works when nothing touches the left or right edge. On the weather 
 | Requires | Android 7.0 (API 24) or later, internet connection |
 | Languages | Afaan Oromoo, Amharic, English |
 | Age / audience | Adults (18+), the same as Play. Content rating: no objectionable content; users interact (community). |
-| Privacy policy | https://abbabiyobackflut.abdulaki.com/privacy |
-| Terms of use | https://abbabiyobackflut.abdulaki.com/terms |
-| Account deletion | https://abbabiyobackflut.abdulaki.com/delete-account (in the app: Profile → Delete account) |
+| Privacy policy | https://abbabiyo-backe.abdulaki.com/privacy |
+| Terms of use | https://abbabiyo-backe.abdulaki.com/terms |
+| Account deletion | https://abbabiyo-backe.abdulaki.com/delete-account (in the app: Profile → Delete account) |
 | Support email | *your support address* |
 | Tags | farming, agriculture, Ethiopia, crop disease, plant doctor, maize, AI assistant, weather, Afaan Oromoo, Amharic |
 
@@ -94,8 +94,8 @@ GOOD TO KNOW
 • You can delete your account and your data at any time: Profile → Delete account.
 
 Weather data: Open-Meteo.com
-Privacy policy: https://abbabiyobackflut.abdulaki.com/privacy
-Terms of use: https://abbabiyobackflut.abdulaki.com/terms
+Privacy policy: https://abbabiyo-backe.abdulaki.com/privacy
+Terms of use: https://abbabiyo-backe.abdulaki.com/terms
 ```
 
 ## Afaan Oromoo and Amharic
@@ -134,6 +134,14 @@ Full description:
 • የአካባቢ የአየር ሁኔታና የእርሻ ምክር
 ```
 
+## What's new (2.1)
+
+```text
+• Fertilizer & seed calculator: Urea, NPS and seed for your field, in hectares or timad, from Ministry of Agriculture rates
+• Home screen widget: today's weather and alerts for your farm, without opening the app
+• Share a diagnosis, treatment or AI answer to Telegram, WhatsApp or SMS, as text or a picture
+```
+
 ## What's new (2.0)
 
 ```text
@@ -152,6 +160,7 @@ Abbabiyo 2.0 is rebuilt from the ground up:
 |---|---|
 | Internet | Everything: sign-in, AI, weather, community |
 | Location (approximate and precise) | Only while you add a farm and tap "Use my current location", to fill in its coordinates |
+| Network state, run at startup, prevent sleeping | Since 2.1, added by Android's WorkManager for the home screen widget: it refreshes the farm's weather in the background, only when online, and keeps doing so after a restart |
 
 There is no camera or storage permission: photos are taken with the phone's camera app or picked from the gallery.
 

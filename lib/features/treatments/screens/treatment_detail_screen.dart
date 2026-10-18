@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/share/share_sheet.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/extensions.dart';
 import '../../../core/widgets/app_button.dart';
@@ -15,6 +16,7 @@ import '../../diagnosis/providers/diagnosis_providers.dart';
 import '../../diagnosis/widgets/diagnosis_widgets.dart';
 import '../providers/treatments_providers.dart';
 import '../widgets/safety_widgets.dart';
+import '../widgets/treatment_share.dart';
 
 /// One recommended medicine: usage, related disease, advice and warnings.
 class TreatmentDetailScreen extends ConsumerWidget {
@@ -33,7 +35,19 @@ class TreatmentDetailScreen extends ConsumerWidget {
     final entry = ref.watch(treatmentProvider((diagnosisId, index)));
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.treatmentsTitle)),
+      appBar: AppBar(
+        title: Text(l10n.treatmentsTitle),
+        actions: [
+          if (entry.value case final value?)
+            ShareIconButton(
+              content: () => treatmentShareContent(
+                value.diagnosis,
+                value.treatment,
+                context.l10n,
+              ),
+            ),
+        ],
+      ),
       body: switch (entry) {
         AsyncData(value: final value?) => _Detail(
           diagnosis: value.diagnosis,

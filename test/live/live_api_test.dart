@@ -1,7 +1,7 @@
 // End-to-end checks against a running backend, through the same providers
 // and repositories the app uses. Skipped unless LIVE_API_URL is set:
 //
-//   flutter test test/live --dart-define=LIVE_API_URL=https://abbabiyobackflut.abdulaki.com
+//   flutter test test/live --dart-define=LIVE_API_URL=https://abbabiyo-backe.abdulaki.com
 //   flutter test test/live --dart-define=LIVE_API_URL=http://localhost:6000
 //
 // Creates a throwaway account (deleted at the end). Completing a password

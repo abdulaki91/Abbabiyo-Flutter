@@ -1633,4 +1633,305 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get guidelinesAgree => 'Nan fudhadha';
+
+  @override
+  String get shareAction => 'Qoodi';
+
+  @override
+  String get shareSheetTitle => 'Qoodi';
+
+  @override
+  String get shareFormatText => 'Barreeffama';
+
+  @override
+  String get shareFormatImage => 'Suuraa';
+
+  @override
+  String get shareTelegram => 'Telegram';
+
+  @override
+  String get shareWhatsApp => 'WhatsApp';
+
+  @override
+  String get shareSms => 'SMS';
+
+  @override
+  String get shareMoreApps => 'Appiiwwan biroo';
+
+  @override
+  String get shareImageButton => 'Suuraa qoodi';
+
+  @override
+  String get shareImageHint =>
+      'Tarkaanfii itti aanu irratti Telegram, WhatsApp ykn app biraa filadhu.';
+
+  @override
+  String get shareFailed => 'Qooduun hin danda\'amne. Irra deebi\'ii yaali.';
+
+  @override
+  String shareFooter(String url) {
+    return 'AbbAbiyo irraa kan ergame, gargaaraa qonnaa AI bilisaa: $url';
+  }
+
+  @override
+  String get shareGetApp => 'AbbAbiyo Google Play irraa bilisaan buufadhu';
+
+  @override
+  String get shareAiDisclaimer =>
+      'Gorsa AI ti. Keemikaala kamiyyuu osoo itti hin fayyadamin dura ogeessa misooma qonnaa naannoo kee waliin mirkaneeffadhu.';
+
+  @override
+  String get shareKindDiagnosis => 'Qorannoo midhaanii';
+
+  @override
+  String get shareKindTreatment => 'Yaala';
+
+  @override
+  String get shareKindAnswer => 'Deebii AbbAbiyo AI';
+
+  @override
+  String shareQuestion(String question) {
+    return 'Gaaffii: $question';
+  }
+
+  @override
+  String shareConfidence(String percent) {
+    return 'Sadarkaa amanamummaa: $percent';
+  }
+
+  @override
+  String get widgetSignedOut =>
+      'Haala qilleensaa qonna keetii asitti arguuf AbbAbiyo seeni.';
+
+  @override
+  String get widgetOutOfDate =>
+      'Odeeffannoon haala qilleensaa kun dulloomeera. Haaromsuuf ↻ tuqi.';
+
+  @override
+  String get calculatorTitle => 'Herrega xaa\'oo fi sanyii';
+
+  @override
+  String get calculatorShortcutSubtitle =>
+      'Yuuriyaa, NPS fi sanyii lafa keetiif barbaachisu, akka gorsa Ministeera Qonnaatti';
+
+  @override
+  String get calculatorCrop => 'Midhaan';
+
+  @override
+  String get calculatorFieldSize => 'Bal\'ina lafaa';
+
+  @override
+  String get calculatorAreaLabel => 'Bal\'ina';
+
+  @override
+  String get calculatorHectares => 'Hektaara';
+
+  @override
+  String get calculatorTimad => 'Qindii (timaad)';
+
+  @override
+  String get calculatorTimadNote =>
+      'Qindiin 1 akka ¼ hektaaraatti lakkaa\'ame. Bal\'inni qindii naannoon garaagara. Kan kee adda yoo ta\'e, bal\'ina isaa hektaaraan galchi.';
+
+  @override
+  String get calculatorAreaInvalid => 'Bal\'ina 0 caalu galchi.';
+
+  @override
+  String calculatorAreaTooLarge(String max) {
+    return 'Bal\'ina hanga $max hin caalle galchi.';
+  }
+
+  @override
+  String get calculatorFieldCondition => 'Haala lafa keetii';
+
+  @override
+  String get calculatorSeedType => 'Akkaataa facaasuu ykn guddina sanyii';
+
+  @override
+  String get calculatorEnterArea =>
+      'Hammam akka si barbaachisu arguuf bal\'ina lafa keetii galchi.';
+
+  @override
+  String get calculatorResultsTitle => 'Kan si barbaachisu';
+
+  @override
+  String get calculatorSeed => 'Sanyii';
+
+  @override
+  String get calculatorNps => 'Xaa\'oo NPS';
+
+  @override
+  String get calculatorUrea => 'Xaa\'oo Yuuriyaa';
+
+  @override
+  String calculatorKg(String amount) {
+    return '$amount kg';
+  }
+
+  @override
+  String calculatorGrams(String amount) {
+    return '$amount g';
+  }
+
+  @override
+  String calculatorKgPerHectare(String amount) {
+    return 'Hektaara tokkotti $amount kg';
+  }
+
+  @override
+  String calculatorBags(String count) {
+    return 'Gara kiisha $count (kg 50)';
+  }
+
+  @override
+  String get calculatorUreaNotNeeded => 'Midhaan kanaaf hin barbaachisu';
+
+  @override
+  String get calculatorWhenToApply => 'Yeroo itti naqamu';
+
+  @override
+  String calculatorSourceLabel(String source) {
+    return 'Madda: $source';
+  }
+
+  @override
+  String get calculatorDisclaimer =>
+      'Kunniin gorsa waliigalaa Ministeera Qonnaa kan naannoo gorsa naannoo hin qabneef ta\'anii dha. Aanaan kee gorsa qorannoo biyyoo irratti hundaa\'e yoo qabaate, ykn ogeessi misooma qonnaa kee hamma biraa yoo siif kenne, isa fayyadami.';
+
+  @override
+  String get cropTeff => 'Xaafii';
+
+  @override
+  String get cropWheat => 'Qamadii';
+
+  @override
+  String get cropMaize => 'Boqqolloo';
+
+  @override
+  String get cropSorghum => 'Mishingaa';
+
+  @override
+  String get cropFabaBean => 'Baaqelaa';
+
+  @override
+  String get cropFieldPea => 'Atara';
+
+  @override
+  String get cropChickpea => 'Shumburaa';
+
+  @override
+  String get cropLentil => 'Misira';
+
+  @override
+  String get cropHaricotBean => 'Boloqqee';
+
+  @override
+  String get calcTeffBlackSoil =>
+      'Biyyoo gurraacha (kootichaa) ykn biyyoo laggeen fidan';
+
+  @override
+  String get calcTeffRedSoil => 'Biyyoo diimaa ykn gomboree';
+
+  @override
+  String get calcTeffAfterPulse =>
+      'Midhaan akka baaqelaa ykn atara booda, haftee isaa lafa irratti dhiisuun';
+
+  @override
+  String get calcWheatBlackSoil =>
+      'Biyyoo gurraacha (kootichaa), siree bal\'aa irratti kan facaafamu';
+
+  @override
+  String get calcWheatRedSoil =>
+      'Biyyoo diimaa (salphaa), sararaan kan facaafamu';
+
+  @override
+  String get calcMaizeOromiaSouth =>
+      'Rooba gahaa, badda-daree ykn gammoojjii, Oromiyaa ykn naannolee kibbaa keessatti';
+
+  @override
+  String get calcMaizeAmhara =>
+      'Rooba gahaa, badda-daree ykn gammoojjii, Amaaraa keessatti';
+
+  @override
+  String get calcMaizeDryAreas => 'Naannoowwan rooba xiqqaa qaban';
+
+  @override
+  String get calcFabaMostSoils => 'Biyyoo hedduu';
+
+  @override
+  String get calcFabaAcidSoil =>
+      'Biyyoo asiidii, akka naannoo Walmaraa ykn Dabra Maarqosii';
+
+  @override
+  String get calcTeffHandSowing => 'Facaasuu, ykn harkaan sararaan facaasuu';
+
+  @override
+  String get calcTeffRowPlanter => 'Maashinii sararaan facaasuun';
+
+  @override
+  String get calcSmallSeeds => 'Gosa sanyii xixiqqaa';
+
+  @override
+  String get calcMediumSeeds => 'Gosa sanyii giddu-galeessaa';
+
+  @override
+  String get calcLargeSeeds => 'Gosa sanyii gurguddaa';
+
+  @override
+  String get calcMediumOrLargeSeeds =>
+      'Gosa sanyii giddu-galeessaa ykn gurguddaa';
+
+  @override
+  String get calcSourceTeff =>
+      'Ministeera Qonnaa, Paakeejii Oomisha Xaafii (Guraandhala 2016 A.L.I.)';
+
+  @override
+  String get calcSourceMaize =>
+      'Ministeera Qonnaa, Paakeejii Oomisha Boqqolloo Roobaa fi Jallisii (Fulbaana 2016 A.L.I.)';
+
+  @override
+  String get calcSourceSorghum =>
+      'Ministeera Qonnaa, Maanuwaalii Oomisha Mishingaa (Guraandhala 2016 A.L.I.)';
+
+  @override
+  String get calcSourcePulses =>
+      'Ministeera Qonnaa, Paakeejii Oomisha Midhaan Ashaboo (Guraandhala 2016 A.L.I.)';
+
+  @override
+  String get calcSourceCropPackage =>
+      'Ministeera Qonnaa fi Qabeenya Beeyiladaa, Paakeejii Oomisha Midhaanii (Waxabajjii 2010 A.L.I.)';
+
+  @override
+  String get calcTimingTeff =>
+      'NPS hunda yeroo facaasaa boolla sararaa keessa kaa\'i. Walakkaa Yuuriyaa xaafiin erga biqilee guyyaa 15–18 booda, aramaa jalqabaa booda, walakkaa hafe immoo erga biqilee guyyaa 35–40 booda naqi.';
+
+  @override
+  String get calcTimingWheat =>
+      'NPS hunda yeroo facaasaa naqi. Yuuriyaa keessaa harka sadii keessaa tokko yeroo facaasaa, harka sadii keessaa lama immoo erga facaafamee guyyaa 30–35 booda, aramaa booda naqi.';
+
+  @override
+  String get calcTimingMaize =>
+      'NPS hunda yeroo facaasaa cinaa sanyii osoo isa hin tuqin kaa\'i. Gosoota giddu-galeessaa fi turanii bilchaatan: Yuuriyaa harka sadii keessaa tokko erga facaafamee guyyaa 20–25, harka sadii keessaa lama immoo guyyaa 40–45 booda. Gosoota dafanii bilchaatan naannoo rooba xiqqaa: walakkaa guyyaa 20–25, walakkaa guyyaa 40–45 booda. Yuuriyaa osoo hin naqin dura arami; yeroo biyyoon jiidhina qabu qofa naqi.';
+
+  @override
+  String get calcTimingSorghum =>
+      'NPS hunda yeroo facaasaa naqi. Yeroo biyyoon jiidhina qabutti walakkaa Yuuriyaa yeroo facaasaa, walakkaa immoo aramaa lammaffaa booda (guyyaa 35–40) naqi.';
+
+  @override
+  String get calcTimingPulse =>
+      'NPS hunda yeroo facaasaa naqi. Midhaan ashaboo naayitiroojiinii ofii isaaniitii waan oomishaniif, yeroo baay\'ee Yuuriyaa hin barbaadan.';
+
+  @override
+  String calcExtraUreaFabaBean(String amount) {
+    return 'Biyyoo gabbina baay\'ee xiqqaa qabu irratti, midhaan sun dadhabaa yoo ta\'e, yeroo qotiinsa jalqabaa (erga biqilee torban 4 gara) Yuuriyaa $amount dabaluu dandeessa.';
+  }
+
+  @override
+  String calcExtraUreaHaricotBean(String amount) {
+    return 'Biyyoo gabbina baay\'ee xiqqaa qabu, xaa\'oo lubbu-qabeessaa (rhizobium) malee facaafame irratti, baalli yoo keelloofte, erga facaafamee guyyaa 15–21 booda Yuuriyaa $amount naqi.';
+  }
+
+  @override
+  String get calcTimingPulseLowFertility =>
+      'Ministeerri hamma NPS kana kan kenne biyyoo gabbina xiqqaa qabuuf. Hunda isaa yeroo facaasaa naqi. Midhaan ashaboo naayitiroojiinii ofii isaaniitii waan oomishaniif, yeroo baay\'ee Yuuriyaa hin barbaadan.';
 }

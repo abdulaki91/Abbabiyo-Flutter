@@ -92,7 +92,7 @@ flutter gen-l10n
 flutter analyze                       # No issues found!
 flutter test                          # all pass
 # Once, against the deployed backend (creates and deletes a test account, uses AI quota):
-flutter test test/live --dart-define=LIVE_API_URL=https://abbabiyobackflut.abdulaki.com
+flutter test test/live --dart-define=LIVE_API_URL=https://abbabiyo-backe.abdulaki.com
 
 # Android App Bundle for the Play Store
 flutter build appbundle --release --obfuscate --split-debug-info=build/symbols/<name>+<code>
@@ -137,9 +137,9 @@ flutter build ipa --release --obfuscate --split-debug-info=build/symbols/ios-<na
 
 | Item | Value |
 |---|---|
-| Privacy policy URL | `https://abbabiyobackflut.abdulaki.com/privacy` (also linked in the app: Settings → About) |
-| Terms of use | `https://abbabiyobackflut.abdulaki.com/terms` (accepted when registering; Settings → About) |
-| Account deletion URL | `https://abbabiyobackflut.abdulaki.com/delete-account` (in the app: Profile → Delete account) |
+| Privacy policy URL | `https://abbabiyo-backe.abdulaki.com/privacy` (also linked in the app: Settings → About) |
+| Terms of use | `https://abbabiyo-backe.abdulaki.com/terms` (accepted when registering; Settings → About) |
+| Account deletion URL | `https://abbabiyo-backe.abdulaki.com/delete-account` (in the app: Profile → Delete account) |
 | Location permission | Foreground only, used to fill in a farm's coordinates |
 | User-generated content | Yes: the community. Users can report posts, comments and users and block users; reported content is hidden after `REPORT_HIDE_THRESHOLD` reports and reviewed on `/admin`. |
 
@@ -166,7 +166,7 @@ For every row: encrypted in transit, and users can request deletion. No data is 
 
 ## 6. Moderating and monitoring (`/admin`)
 
-Sign in to `https://abbabiyobackflut.abdulaki.com/admin` with `ADMIN_TOKEN`. It works on a phone browser.
+Sign in to `https://abbabiyo-backe.abdulaki.com/admin` with `ADMIN_TOKEN`. It works on a phone browser.
 
 - **Reports.** The stores expect reports to be handled within 24 hours, and the terms promise to aim for that. Check at least daily.
   - *Keep* dismisses the reports and shows the content again.

@@ -1,6 +1,6 @@
 # Backend integration
 
-The app talks to the Node.js backend in `Backend/`, hosted at `https://abbabiyobackflut.abdulaki.com`. REST base: `${API_BASE_URL}/api` (see the README to use a local backend). Health checks: `GET /health`, `/health/db`, `/health/ai`.
+The app talks to the Node.js backend in `Backend/`, hosted at `https://abbabiyo-backe.abdulaki.com`. REST base: `${API_BASE_URL}/api` (see the README to use a local backend). Health checks: `GET /health`, `/health/db`, `/health/ai`.
 
 - Responses use the envelope `{success, data, message?}`.
 - Errors use `{success: false, error: {message, code?}}`.

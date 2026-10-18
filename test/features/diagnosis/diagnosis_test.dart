@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:abbabiyo/core/config/app_config.dart';
 import 'package:abbabiyo/core/network/api_client.dart';
 import 'package:abbabiyo/core/network/api_exception.dart';
+import 'package:abbabiyo/core/share/share_service.dart';
 import 'package:abbabiyo/core/storage/key_value_store.dart';
 import 'package:abbabiyo/core/storage/session_store.dart';
 import 'package:abbabiyo/features/auth/providers/auth_providers.dart';
@@ -17,6 +19,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/fake_share_service.dart';
 import '../../helpers/fake_http_adapter.dart';
 import '../../helpers/pump_app.dart';
 
@@ -263,7 +266,11 @@ void main() {
       languageCode: 'en',
     );
 
-    Future<void> pumpWithHistory(WidgetTester tester, Widget screen) async {
+    Future<void> pumpWithHistory(
+      WidgetTester tester,
+      Widget screen, {
+      ShareService? share,
+    }) async {
       final store = InMemoryKeyValueStore();
       // Real file I/O must run outside the widget test's fake async zone.
       await tester.runAsync(
@@ -275,6 +282,7 @@ void main() {
       await pumpApp(
         tester,
         screen,
+        repositories: fakeRepositoryOverrides(share: share),
         overrides: [
           currentUserIdProvider.overrideWithValue(1),
           diagnosisHistoryRepositoryProvider.overrideWithValue(
@@ -326,6 +334,60 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text(enL10n.treatmentsWarningPpe), findsOneWidget);
+    });
+
+    testWidgets('shares a diagnosis to Telegram with the store link', (
+      tester,
+    ) async {
+      final share = FakeShareService(installed: {ShareTarget.telegram});
+      await pumpWithHistory(
+        tester,
+        const DiagnosisResultScreen(diagnosisId: 'd42'),
+        share: share,
+      );
+      await tester.tap(find.byTooltip(enL10n.shareAction));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(enL10n.shareTelegram));
+      await tester.pumpAndSettle();
+
+      final (target, text) = share.opened.single;
+      expect(target, ShareTarget.telegram);
+      expect(
+        text,
+        startsWith(
+          [
+            enL10n.shareKindDiagnosis,
+            '${enL10n.diagnosisCommonRust} · ${enL10n.diagnosisCropMaize}',
+            enL10n.shareConfidence('55%'),
+          ].join('\n'),
+        ),
+      );
+      expect(text, contains('• Mancozeb 80% WP: 2.5 kg/ha'));
+      expect(text, contains('• Rotate with legumes.'));
+      expect(text, contains(enL10n.shareAiDisclaimer));
+      expect(text, endsWith(enL10n.shareFooter(AppConfig.playStoreUrl)));
+      // The sheet closes once the app opened.
+      expect(find.text(enL10n.shareSheetTitle), findsNothing);
+    });
+
+    testWidgets('shares a treatment with the safety warnings', (tester) async {
+      final share = FakeShareService(installed: const {});
+      await pumpWithHistory(
+        tester,
+        const TreatmentDetailScreen(diagnosisId: 'd42', index: 0),
+        share: share,
+      );
+      await tester.tap(find.byTooltip(enL10n.shareAction));
+      await tester.pumpAndSettle();
+      // WhatsApp isn't installed: the system share sheet opens instead.
+      await tester.tap(find.text(enL10n.shareWhatsApp));
+      await tester.pumpAndSettle();
+
+      final text = share.sharedTexts.single;
+      expect(text, contains('Mancozeb 80% WP'));
+      expect(text, contains(enL10n.treatmentsFor(enL10n.diagnosisCommonRust)));
+      expect(text, contains('2.5 kg/ha'));
+      expect(text, contains('• ${enL10n.treatmentsWarningPpe}'));
     });
   });
 }

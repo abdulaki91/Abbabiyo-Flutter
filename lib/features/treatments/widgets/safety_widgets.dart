@@ -6,27 +6,29 @@ import '../../../core/utils/extensions.dart';
 import '../../../core/widgets/layout.dart';
 import '../../diagnosis/widgets/diagnosis_widgets.dart';
 
-/// Standard pesticide-safety guidance shown with every treatment.
+/// Standard pesticide-safety guidance given with every treatment (also
+/// included when a treatment is shared).
+List<(IconData, String)> safetyWarnings(AppLocalizations l10n) => [
+  (Icons.masks_outlined, l10n.treatmentsWarningPpe),
+  (Icons.straighten_rounded, l10n.treatmentsWarningLabel),
+  (Icons.schedule_rounded, l10n.treatmentsWarningHarvest),
+  (Icons.child_care_rounded, l10n.treatmentsWarningChildren),
+  (Icons.water_rounded, l10n.treatmentsWarningWater),
+  (Icons.air_rounded, l10n.treatmentsWarningWind),
+  (Icons.support_agent_rounded, l10n.treatmentsWarningExpert),
+];
+
+/// [safetyWarnings] as a list of rows.
 class SafetyWarningsList extends StatelessWidget {
   const SafetyWarningsList({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final color = context.semanticColors.warning;
-    final warnings = [
-      (Icons.masks_outlined, l10n.treatmentsWarningPpe),
-      (Icons.straighten_rounded, l10n.treatmentsWarningLabel),
-      (Icons.schedule_rounded, l10n.treatmentsWarningHarvest),
-      (Icons.child_care_rounded, l10n.treatmentsWarningChildren),
-      (Icons.water_rounded, l10n.treatmentsWarningWater),
-      (Icons.air_rounded, l10n.treatmentsWarningWind),
-      (Icons.support_agent_rounded, l10n.treatmentsWarningExpert),
-    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (icon, text) in warnings)
+        for (final (icon, text) in safetyWarnings(context.l10n))
           IconTextRow(icon: icon, text: text, iconColor: color),
       ],
     );
